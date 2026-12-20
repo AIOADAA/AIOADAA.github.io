@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 에이전트 & MCP 생태계 보안 실태 연구 2027 — Dohyeon Kim · Chosun Univ. InfoSec</title>
+  <meta name="description" content="8개 플래그십 공개 AI 스킬·MCP 저장소(총 스타 884,011개, 1,340유닛, 4,308파일) 정적 전용 전수 감사 및 오탐(FP) 분석 리포트." />
+  <link rel="canonical" href="https://aioadaa.github.io/research/empirical-study-2027/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="State of AI Agent & MCP Ecosystem Security 2027 — Dohyeon Kim" />
+  <meta property="og:description" content="884,082 GitHub stars, 1,340 audited units, 82.4% hygiene-noise ablation, real vendor hardening findings, and honest static-scanner false-positive analysis." />
+  <link rel="stylesheet" href="../../assets/tool-base.css" />
+  <link rel="stylesheet" href="../research.css" />
+  <link rel="stylesheet" href="./study.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand" aria-label="홈으로">
+        <span class="brand-mark" aria-hidden="true">DK</span>
+        <span class="brand-text">
+          <strong>Dohyeon Kim</strong>
+          <span class="brand-sub">Chosun Univ · InfoSec</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="사이트 이동">
+        <a href="../../">포트폴리오</a>
+        <a href="./" aria-current="page">2027 실증 연구</a>
+        <a href="../../scanner/">스킬 스캐너</a>
+        <a href="../../mcp-runtime/">MCP 런타임 가드</a>
+        <a href="../../workbench/">CTF 워크벤치</a>
+      </nav>
+      <div class="header-actions" style="display:flex;gap:0.5rem;align-items:center;">
+        <button type="button" class="btn btn-outline" id="btn-lang" style="min-height:38px;padding:0.35rem 0.75rem;">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="study-hero">
+      <p class="eyebrow mono" data-i18n="eyebrow">EMPIRICAL SECURITY STUDY // STATIC-ONLY · NON-EXECUTING</p>
+      <h1 data-i18n="title">AI 에이전트 & MCP 생태계 보안 실태 연구 2027</h1>
+      <p class="study-byline" data-i18n="byline">
+        <strong>Dohyeon Kim (김도현, @AIOADAA)</strong> · Dept. of Information Security, Chosun University (조선대학교 정보보안전공) · <strong>Award:</strong> 2026 호남지역 정보보호 해커톤 대회 광주정보보호지원센터장상 (Team <code>0xDEADBEEF</code>, 2026.11.07) · 엔진: <code>skill-audit-guard v4.4.0</code> + <code>mcp-runtime-guard v0.2.0</code>
+      </p>
+      <p class="lead" data-i18n="lead">
+        공개 오픈소스 AI 스킬·플러그인·커서 룰·MCP 저장소 <strong>8곳(목적 표본 · 총 스타 884,082개)</strong>의 <strong>포함 유닛 1,340개 · 4,308개 파일</strong>을 정적 전용·무실행 방식으로 분석했습니다(대규모 2곳은 400유닛 상한 적용). 기본 경보의 <strong>82.4%</strong>는 정책·위생 규칙(허용 목록 미설정)에서 나왔으며, 오탐 보정(<code>v4.3.0 → v4.4.0</code>) 후 선별 대조 위험 4/4를 유지하면서 <code>hardcoded-secret</code>을 <strong>44.4%</strong> 줄였습니다. <code>mcp-runtime-guard v0.2.0</code>은 별도 테스트(138건)로 관리하며 본 정적 연구의 평가 범위 밖입니다.
+      </p>
+
+      <div class="study-kpi-grid" id="kpi-grid">
+        <div class="study-kpi"><strong class="mono">884,082</strong><span data-i18n="kpi1">표본 저장소 총 GitHub 스타 (8곳)</span></div>
+        <div class="study-kpi"><strong class="mono">1,340 / 4,308</strong><span data-i18n="kpi2">포함 유닛 / 실제 파일 (오류 기록 0건)</span></div>
+        <div class="study-kpi warn"><strong class="mono">82.4%</strong><span data-i18n="kpi3">정책·위생 규칙 비중 (허용 목록 미설정)</span></div>
+        <div class="study-kpi accent"><strong class="mono">61.9% → 14.9%</strong><span data-i18n="kpi4">규칙 분리 + v4.4 보정 시 BLOCK 비중</span></div>
+      </div>
+    </section>
+
+    <section class="study-section">
+      <div class="study-toolbar">
+        <h2 data-i18n="tblTitle">8대 플래그십 저장소 비교</h2>
+        <div class="mode-toggle" role="group" aria-label="판정 기준 전환">
+          <button type="button" id="btn-mode-sec" class="active" data-i18n="modeSec">보안 시그널 기준 (권장)</button>
+          <button type="button" id="btn-mode-raw" data-i18n="modeRaw">기본 정책 기준 (전체)</button>
+        </div>
+      </div>
+      <div class="study-table-wrap">
+        <table class="study-table" id="repo-table">
+          <thead>
+            <tr>
+              <th data-i18n="thRepo">저장소</th>
+              <th data-i18n="thEco">생태계</th>
+              <th class="num" data-i18n="thStars">스타</th>
+              <th class="num" data-i18n="thUnits">유닛</th>
+              <th class="num" data-i18n="thFiles">파일</th>
+              <th class="num">PASS</th>
+              <th class="num">WARN</th>
+              <th class="num">BLOCK</th>
+              <th class="num" data-i18n="thHits">탐지 수</th>
+            </tr>
+          </thead>
+          <tbody id="repo-tbody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:0.8rem;color:#64748b;margin-top:0.6rem;" data-i18n="capNote">
+        * ComposioHQ/awesome-claude-skills 및 github/awesome-copilot은 재현 시간 일관성을 위해 400유닛 상한 적용. 링크 인덱스 전용 저장소(VoltAgent/awesome-agent-skills)는 투명하게 제외했습니다.
+      </p>
+    </section>
+
+    <section class="study-section">
+      <div class="study-toolbar">
+        <h2 data-i18n="rulesTitle">상위 탐지 규칙 분포</h2>
+        <div class="mode-toggle">
+          <button type="button" id="btn-rules-sec" class="active" data-i18n="rulesSec">순수 보안 시그널 TOP 12</button>
+          <button type="button" id="btn-rules-all" data-i18n="rulesAll">위생 포함 전체 TOP 12</button>
+        </div>
+      </div>
+      <div class="bar-list" id="rules-bars"></div>
+    </section>
+
+    <section class="study-section">
+      <h2 data-i18n="stdTitle">OWASP LLM / MCP · CWE 표준 매핑 (상위 10)</h2>
+      <div class="bar-list" id="standards-bars" style="margin-top:1rem;"></div>
+    </section>
+
+    <section class="study-section">
+      <h2 data-i18n="fpTitle">선별 BLOCK 사례 정성 검토 (n=30) · 타당성 한계</h2>
+      <div class="callout-grid" style="margin-top:1rem;">
+        <article class="callout-card">
+          <h3 data-i18n="tpHead">문맥 검토가 필요한 코드 패턴 (n=30 정성 검토)</h3>
+          <ul data-i18n-list="tpList">
+            <li><code>anthropics/skills</code> — <code>with_server.py:71</code>의 <code>shell=True</code> 사용 (CWE-250)</li>
+            <li><code>obra/superpowers</code> — <code>server.cjs:540</code>의 <code>cp.exec(...)</code> 문자열 결합 및 <code>stop-server.sh:114</code>의 무검증 <code>rm -rf "$SESSION_DIR"</code></li>
+            <li><code>anthropics/skills</code> — <code>docx/pptx SKILL.md</code>의 외부 문서 대상 무검증 <code>ZipFile.extractall()</code> 안내 (CWE-22)</li>
+            <li>7/8개 저장소(45유닛)에서 파일 읽기·실행·외부 전송이 공존하는 <code>cross-file-kill-chain</code> 확인 (OWASP MCP03)</li>
+          </ul>
+        </article>
+        <article class="callout-card">
+          <h3 data-i18n="fpHead">v4.3.0 → v4.4.0 실증 오탐(FP) 보정 결과</h3>
+          <ul>
+            <li>보안 시그널 탐지: <code>2,010 → 1,966</code> (<strong>-44건 / -2.2%</strong>)</li>
+            <li>보안 BLOCK 유닛: <code>208 (15.5%) → 199 (14.9%)</code> (<strong>-9유닛 / -4.3%</strong>)</li>
+            <li><code>hardcoded-secret</code>: <code>99 → 55건</code> (<strong>-44.4%</strong>, 영향 유닛 <code>32 → 18</code>)</li>
+            <li><code>ssrf-internal-network</code> 테스트 픽스처: <code>BLOCK → WARN</code> 완화</li>
+            <li><strong>실제 위험 재현율: 4 / 4 (100% 유지)</strong> · 184/184 테스트 + 40/40 벤치마크</li>
+          </ul>
+        </article>
+      </div>
+      <div style="margin-top:1.5rem;">
+        <h3 style="font-size:0.98rem;margin-bottom:0.7rem;" data-i18n="sampleHead">마스킹된 대표 BLOCK 샘플 (자동 시크릿 제거 완료)</h3>
+        <div class="sample-list" id="sample-list"></div>
+      </div>
+    </section>
+
+    <section class="study-section" style="border-bottom:0;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a class="btn btn-primary" href="../../mcp-runtime/">MCP 런타임 가드 체험 ↗</a>
+        <a class="btn btn-outline" href="../../scanner/">스킬 스캐너 체험 ↗</a>
+        <a class="btn btn-outline" href="../../">포트폴리오로 돌아가기</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./study.js"></script>
+</body>
+</html>

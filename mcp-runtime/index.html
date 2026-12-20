@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP Runtime Guard · dohyeon2233 Security Lab</title>
+<meta name="description" content="MCP 도구 설명 변경과 호출 인자 검사를 여섯 가지 예제로 체험하세요. 입력은 브라우저 안에서만 처리됩니다.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'none';base-uri 'none';form-action 'none';object-src 'none'">
+<link rel="canonical" href="https://aioadaa.github.io/mcp-runtime/">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="runtime.css"><script defer src="runtime.js"></script></head>
+<body><header><div class="wrap top"><a class="brand" href="../"><b>&gt;_</b>dohyeon2233</a>
+<nav><a href="../scanner/">Static scanner</a><a href="./" aria-current="page">Runtime guard</a><a href="../research/empirical-study-2027/">Research</a></nav>
+<button id="btn-lang">EN</button></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="label mint">SECURITY LAB　 /　 02　 RUNTIME</div>
+<h1>MCP Runtime Guard<span>.</span></h1>
+<p data-en="Choose a frame to see what reaches the other side of the proxy.">예제를 선택하면 프록시가 어떤 내용을 상대에게 전달하는지 볼 수 있습니다.</p></div>
+<div class="build">v0.2.0　/　MIT<br>138 tests passed · <a href="https://github.com/AIOADAA/mcp-runtime-guard" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">GitHub ↗</a></div></div>
+<section id="pipeline-strip" aria-label="MCP stdio" data-state="ALLOW">
+<div class="node"><svg viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="33" rx="5"/><path d="m12 17 7 6-7 6m12 0h10"/></svg><div>Client<small>AI agent</small></div></div>
+<div class="wire"></div>
+<div class="node center"><svg viewBox="0 0 48 48"><path d="M24 4 41 11V23Q40 36 24 44Q8 36 7 23V11Z"/><path d="m16 23 6 6 11-12"/></svg><div>Guard<small id="pipe-status-text">stdio proxy</small></div></div>
+<div class="wire"></div>
+<div class="node"><svg viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="15" rx="4"/><rect x="4" y="27" width="40" height="15" rx="4"/><path d="M11 13h3m-3 21h3m8-21h14M22 34h14"/></svg><div>Server<small>MCP tools</small></div></div>
+</section>
+<div class="controls"><div class="presets" role="group" aria-label="Scenarios">
+<button data-scenario="benign" data-en="Normal call">정상 호출</button>
+<button data-scenario="rugpull" data-en="Rug pull">설명 변조</button>
+<button data-scenario="traversal" data-en="Traversal">경로 이탈</button>
+<button data-scenario="secret" data-en="Secret">시크릿</button>
+<button data-scenario="shell" data-en="Shell">셸 문자</button>
+<button data-scenario="dupkey" data-en="Duplicate key">중복 키</button></div>
+<div class="modes"><span data-en="Secret policy">시크릿 처리</span><button data-mode="block" aria-pressed="true">BLOCK</button><button data-mode="mask">MASK</button></div></div>
+<div class="grid">
+<section class="box"><div class="line"><label class="label" for="rpc-input">01　JSON-RPC 2.0</label><span id="dir-badge"></span></div>
+<textarea id="rpc-input" autocomplete="off" spellcheck="false" maxlength="16384"></textarea>
+<div class="tools"><span data-en="Synthetic input only. Never paste credentials.">모의 입력 전용입니다. 실제 키는 넣지 마세요.</span><button class="primary" id="btn-run" data-en="Run check →">다시 검사 →</button></div></section>
+<section class="box" id="verdict-bar" aria-live="polite">
+<div class="line"><span class="label">02　POLICY DECISION</span><span id="reason-val"></span></div>
+<div class="result"><h2 id="verdict-title">…</h2><p id="scenario-desc"></p></div>
+<div id="hash-box" hidden><div>PINNED <code id="hash-baseline"></code></div><div>CURRENT <code id="hash-observed"></code></div></div>
+<div class="line"><span class="label" id="out-label">OUTPUT</span><button id="btn-reset-baseline" data-en="Restore example" >예제 복원</button></div>
+<pre id="rpc-output"></pre></section></div>
+<section class="box audit"><div class="line"><h2 class="label">03　AUDIT LOG　/　JSONL <span id="count"></span></h2>
+<div><button id="btn-copy-log" data-en="Copy">복사</button><button id="btn-clear-log" data-en="Clear">비우기</button></div></div>
+<pre id="audit-log" tabindex="0"></pre></section>
+<footer><p data-en="Local simulation of independent frames. A trusted list is assumed. No server runs. The last 25 decisions stay in this tab only.">검증된 도구 목록을 가정하고 각 예제를 독립적으로 검사합니다. 실제 서버는 실행하지 않으며 최근 25건만 이 탭에 보관합니다.</p>
+<a href="../docs/DUAL_LAYER_AGENT_SECURITY.md" data-en="Case study ↗">기술 사례 읽기 ↗</a></footer>
+</main></body></html>

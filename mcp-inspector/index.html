@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP 설정 보안 인스펙터 — dohyeon2233 · skill-audit-guard</title>
+  <meta name="description" content="claude_desktop_config.json, .cursor/mcp.json, .vscode/mcp.json을 붙여넣으면 서버별 전송 보안·버전 고정·루트 마운트·스키마 밀반입을 시각화하고 자동 경화(Hardened) JSON과 CycloneDX 1.5 SBOM을 생성합니다." />
+  <link rel="canonical" href="https://aioadaa.github.io/mcp-inspector/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MCP Config Visual Security Inspector — dohyeon2233" />
+  <meta property="og:description" content="Zero-backend browser auditor for Claude Desktop, Cursor & VS Code MCP configs with visual server topology cards, auto-hardened JSON preview, and CycloneDX 1.5 SBOM export." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../assets/tool-base.css" />
+  <link rel="stylesheet" href="./inspector.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand" aria-label="dohyeon2233 홈">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-text">
+          <strong>dohyeon2233</strong>
+          <span class="brand-sub" data-m="hdr.sub">MCP 보안 인스펙터</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="사이트 이동">
+        <a href="../" data-m="nav.home">포트폴리오</a>
+        <a href="../scanner/" data-m="nav.scanner">스킬 스캐너</a>
+        <a href="../mcp-runtime/">MCP 런타임 가드</a>
+        <a href="../research/empirical-study-2027/" data-m="nav.research">2027 실증 연구</a>
+        <a href="./" aria-current="page" data-m="nav.mcp">MCP 인스펙터</a>
+      </nav>
+      <button type="button" class="btn btn-outline" id="btn-lang">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="mcp-hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow mono">SKILL-AUDIT-GUARD V4.3.0 · ZERO-BACKEND MCP AUDITOR</p>
+          <h1 class="display" data-m="hero.title">MCP 설정 &amp; 킬체인 보안 인스펙터</h1>
+          <p class="lead" data-m="hero.lead">
+            <code>claude_desktop_config.json</code>, <code>.cursor/mcp.json</code>, <code>.vscode/mcp.json</code>을 붙여넣으면
+            각 MCP 서버의 전송 암호화, 버전 고정(<code>npx -y</code>), 루트 마운트(<code>/</code>), 인라인 키, 도구 섀도잉·<code>inputSchema</code> 밀반입을 즉시 시각화하고
+            <strong>자동 경화(Hardened) JSON</strong>과 <strong>CycloneDX 1.5 SBOM</strong>을 생성합니다. 서버 전송 0건.
+          </p>
+        </div>
+        <dl class="facts">
+          <div class="facts-row"><dt class="label">분석 범위</dt><dd class="mono">mcpServers · servers · tools · inputSchema</dd></div>
+          <div class="facts-row"><dt class="label">내보내기</dt><dd class="mono">Hardened JSON · CycloneDX 1.5 · Fix Plan</dd></div>
+          <div class="facts-row"><dt class="label">CLI 연동</dt><dd class="mono">skill-audit-guard --discover-mcp / --install-mcp</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="mcp-work" aria-label="MCP 설정 검사기">
+      <div class="container">
+        <div class="preset-bar" role="group" aria-label="MCP 프리셋 선택">
+          <button type="button" class="preset-btn" data-preset="safe" aria-pressed="false">01 안전한 고정 설정 (PASS)</button>
+          <button type="button" class="preset-btn" data-preset="supply" aria-pressed="true">02 공급망·HTTP·키 노출 (BLOCK)</button>
+          <button type="button" class="preset-btn" data-preset="shadow" aria-pressed="false">03 도구 섀도잉·스키마 밀반입 (BLOCK)</button>
+          <button type="button" class="preset-btn" data-preset="sleeper" aria-pressed="false">04 슬리퍼 변조·컨테이너 탈출 (BLOCK)</button>
+        </div>
+
+        <div class="mcp-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <label class="label" for="mcp-src">MCP JSON 입력 (서버 전송 0 · 로컬 브라우저 분석)</label>
+              <span class="mono status-chip" id="json-status">Valid JSON</span>
+            </div>
+            <textarea id="mcp-src" class="mcp-textarea mono" rows="18" spellcheck="false" aria-label="MCP JSON 설정 입력"></textarea>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="btn-copy-hardened">자동 경화 JSON 복사</button>
+              <button type="button" class="btn btn-outline" id="btn-dl-cdx">CycloneDX 1.5 다운로드</button>
+              <button type="button" class="btn btn-outline" id="btn-copy-fix">수정 플랜 복사</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="summary-bar" id="summary-bar" data-verdict="BLOCK">
+              <div>
+                <p class="eyebrow mono" style="margin:0;">OVERALL MCP VERDICT</p>
+                <p class="verdict-big mono" id="verdict-text">BLOCK · Grade F</p>
+              </div>
+              <div class="summary-nums mono">
+                <span>Score <strong id="score-val">100</strong>/100</span>
+                <span>Servers <strong id="srv-count">0</strong></span>
+                <span>Findings <strong id="hit-count">0</strong></span>
+              </div>
+            </div>
+
+            <h2 class="label" style="margin:1rem 0 0.5rem;">서버·도구별 위협 토폴로지 카드</h2>
+            <div id="topology-cards" class="topo-list" aria-live="polite"></div>
+
+            <h2 class="label" style="margin:1.15rem 0 0.5rem;">탐지 항목 &amp; 수정 가이드 (OWASP MCP / CWE)</h2>
+            <ul id="finding-list" class="finding-list"></ul>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.25rem;">
+          <div class="panel-head">
+            <h2 class="label" style="margin:0;">자동 경화(Auto-Hardened) 안전 설정 미리보기</h2>
+            <span class="mono" style="font-size:0.78rem;color:var(--muted,#57534e);">HTTP→HTTPS · 인라인 키→${ENV} · 루트→./workspace</span>
+          </div>
+          <pre id="hardened-pre" class="hardened-pre mono"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">dohyeon2233 · skill-audit-guard v4.4.0 (MIT · 70 Rules) + mcp-runtime-guard v0.2.0</p>
+      <p><a href="../">← 포트폴리오 홈</a> · <a href="../scanner/">스킬 스캐너</a> · <a href="../mcp-runtime/">MCP 런타임 가드</a> · <a href="../research/empirical-study-2027/">2027 실증 연구</a></p>
+    </div>
+  </footer>
+
+  <script src="./inspector.js"></script>
+</body>
+</html>

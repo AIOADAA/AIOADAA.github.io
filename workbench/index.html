@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dohyeon2233 CTF &amp; Security Workbench — 로컬 퍼스트 보안 분석 도구</title>
+  <meta
+    name="description"
+    content="드림핵·CTF 실전 풀이용 로컬 퍼스트 보안 워크벤치. 멀티 스테이지 데이터 변환 파이프라인, JWT·Pwn/Reversing 계산기, 취약점 체크리스트 및 Writeup 스튜디오."
+  />
+  <link rel="canonical" href="https://aioadaa.github.io/workbench/" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="dohyeon2233 CTF & Security Workbench — 로컬 퍼스트 보안 워크벤치" />
+  <meta property="og:description" content="멀티 스테이지 데이터 변환 파이프라인, JWT·Pwn/Reversing 계산기, 드림핵·CTF 체크리스트 및 오답노트 스튜디오." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+  />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#wb-main">워크벤치 본문으로 건너뛰기</a>
+
+  <header class="wb-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <div class="brand-text">
+          <strong>dohyeon2233 CTF Workbench</strong>
+          <span class="brand-sub mono">LOCAL-FIRST · ZERO-SERVER</span>
+        </div>
+      </div>
+
+      <nav class="mod-tabs" role="tablist" aria-label="워크벤치 모듈 전환">
+        <button type="button" class="mod-tab is-active" role="tab" aria-selected="true" data-mod-tab="pipeline" id="tab-pipeline">
+          <span class="mono kbd-hint">1</span>
+          <span>데이터 파이프라인</span>
+        </button>
+        <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod-tab="calc" id="tab-calc">
+          <span class="mono kbd-hint">2</span>
+          <span>JWT · Pwn 계산기</span>
+        </button>
+        <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod-tab="writeup" id="tab-writeup">
+          <span class="mono kbd-hint">3</span>
+          <span>체크리스트 · 오답노트</span>
+        </button>
+        <button type="button" class="mod-tab" role="tab" aria-selected="false" data-mod-tab="wargame" id="tab-wargame">
+          <span class="mono kbd-hint">4</span>
+          <span>실전 CTF 워게임</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <a href="../" class="btn btn-outline mono" title="dohyeon2233 보안 포트폴리오로 돌아가기">&larr; HOME</a>
+        <button type="button" class="btn btn-outline mono" id="btn-theme" title="테마 전환 (Alt+T)">
+          LIGHT
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="wb-main" class="container wb-main">
+    <!-- ====================================================================
+         MODULE 1: MULTI-STAGE DATA TRANSFORM PIPELINE (CYBERCHEF-LITE)
+         ==================================================================== -->
+    <section id="mod-pipeline" class="mod-panel" role="tabpanel" aria-labelledby="tab-pipeline" data-mod-panel="pipeline">
+      <div class="mod-head">
+        <div>
+          <p class="eyebrow mono">MODULE 01 // MULTI-STAGE DATA PIPELINE</p>
+          <h1>데이터 변환 레시피 &amp; Hexdump 뷰어</h1>
+        </div>
+        <div class="preset-bar" role="group" aria-label="빠른 레시피 프리셋">
+          <button type="button" class="btn btn-sm btn-outline" data-pipe-preset="b64_xor">샘플: Base64 + XOR</button>
+          <button type="button" class="btn btn-sm btn-outline" data-pipe-preset="caesar">샘플: Caesar 1–25</button>
+          <button type="button" class="btn btn-sm btn-outline" data-pipe-preset="regex">샘플: Flag 추출</button>
+          <button type="button" class="btn btn-sm btn-outline" data-pipe-preset="ai_stealth">샘플: AI 유니코드 스텔스</button>
+        </div>
+      </div>
+
+      <div class="pipe-grid">
+        <!-- Left: Recipe Builder -->
+        <aside class="panel">
+          <div class="panel-head">
+            <span class="mono panel-tag">RECIPE CHAIN</span>
+            <button type="button" class="btn-link mono" id="btn-clear-recipe">체인 비우기</button>
+          </div>
+
+          <div class="op-add-row">
+            <label class="sr-only" for="op-select">연산 선택</label>
+            <select id="op-select" class="field-select"></select>
+            <button type="button" class="btn btn-primary" id="btn-add-op">단계 추가</button>
+          </div>
+
+          <ol class="recipe-list" id="recipe-list" aria-label="변환 레시피 단계 목록"></ol>
+          <p class="empty-hint" id="recipe-empty">연산을 추가해 다단계 변환 파이프라인을 구성하세요.</p>
+        </aside>
+
+        <!-- Right: Input & Output + Hexdump -->
+        <div class="pipe-io">
+          <div class="panel">
+            <div class="panel-head">
+              <label class="mono panel-tag" for="pipe-input">INPUT (Ctrl+Enter 실행)</label>
+              <div class="inline-actions">
+                <span class="mono meta-dim" id="pipe-in-meta">0 B</span>
+                <button type="button" class="btn-link mono" id="btn-pipe-clear">지우기</button>
+              </div>
+            </div>
+            <textarea
+              id="pipe-input"
+              class="code-area mono"
+              rows="6"
+              spellcheck="false"
+              placeholder="인코딩된 문자열, Hex, 암호문 또는 로그 텍스트를 붙여넣으세요."
+            ></textarea>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="seg-group" role="tablist" aria-label="출력 보기 전환">
+                <button type="button" class="seg-btn is-active" data-out-view="text" aria-selected="true">텍스트 출력</button>
+                <button type="button" class="seg-btn" data-out-view="hexdump" aria-selected="false">Hexdump</button>
+              </div>
+              <div class="inline-actions">
+                <span class="mono meta-dim" id="pipe-out-meta">0 B</span>
+                <button type="button" class="btn-link mono" id="btn-bake-input">출력을 입력으로</button>
+                <button type="button" class="btn-link mono" id="btn-copy-output">복사</button>
+              </div>
+            </div>
+            <p class="status-banner" id="pipe-status" hidden></p>
+            <pre class="code-out mono" id="pipe-output" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 2: JWT INSPECTOR & PWN / REVERSING CALCULATOR
+         ==================================================================== -->
+    <section id="mod-calc" class="mod-panel" role="tabpanel" aria-labelledby="tab-calc" data-mod-panel="calc" hidden>
+      <div class="mod-head">
+        <div>
+          <p class="eyebrow mono">MODULE 02 // JWT INSPECTOR &amp; BINARY CALCULATOR</p>
+          <h1>JWT 점검기 · Pwn / Reversing 계산기</h1>
+        </div>
+      </div>
+
+      <!-- 2A: JWT Inspector -->
+      <div class="panel block-gap">
+        <div class="panel-head">
+          <span class="mono panel-tag">01 / JWT DECODER &amp; SECURITY AUDIT</span>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-jwt-sample-weak">취약 샘플 (alg:none)</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-jwt-sample-hs">정상 샘플 (HS256)</button>
+          </div>
+        </div>
+
+        <label class="sr-only" for="jwt-input">JWT 토큰 입력</label>
+        <textarea
+          id="jwt-input"
+          class="code-area mono"
+          rows="3"
+          spellcheck="false"
+          placeholder="eyJhbGciOi..."
+        ></textarea>
+
+        <div class="jwt-time-strip mono" id="jwt-times">
+          <span>iat: <strong id="jwt-iat">—</strong></span>
+          <span>nbf: <strong id="jwt-nbf">—</strong></span>
+          <span>exp: <strong id="jwt-exp">—</strong></span>
+        </div>
+
+        <ul class="warn-list" id="jwt-warnings" aria-live="polite"></ul>
+
+        <div class="two-col">
+          <div>
+            <span class="field-label mono">HEADER (JSON)</span>
+            <pre class="code-out code-sm mono" id="jwt-header">{}</pre>
+          </div>
+          <div>
+            <span class="field-label mono">PAYLOAD (JSON)</span>
+            <pre class="code-out code-sm mono" id="jwt-payload">{}</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B: Pwn / Reversing Calculators -->
+      <div class="calc-grid">
+        <!-- Base & Endian Packing -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="mono panel-tag">02 / BASE CONVERTER &amp; PACKING</span>
+          </div>
+          <label class="field-label mono" for="pwn-val">정수 / 주소 (0xHEX · DEC · 0bBIN)</label>
+          <input id="pwn-val" type="text" class="field-input mono" value="0xdeadbeef" spellcheck="false" />
+
+          <dl class="kv-list mono" id="pwn-base-out">
+            <div><dt>HEX</dt><dd id="out-hex">—</dd></div>
+            <div><dt>DEC</dt><dd id="out-dec">—</dd></div>
+            <div><dt>BIN</dt><dd id="out-bin">—</dd></div>
+            <div><dt>p32 (LE)</dt><dd id="out-p32-le">—</dd></div>
+            <div><dt>p64 (LE)</dt><dd id="out-p64-le">—</dd></div>
+            <div><dt>p64 (BE)</dt><dd id="out-p64-be">—</dd></div>
+          </dl>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-sm btn-outline mono" id="btn-copy-p64">p64() 복사</button>
+            <button type="button" class="btn btn-sm btn-outline mono" id="btn-copy-p64-bytes">\x.. 복사</button>
+          </div>
+        </div>
+
+        <!-- PIE / Libc Offset Calculator -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="mono panel-tag">03 / PIE · LIBC OFFSET CALCULATOR</span>
+          </div>
+          <div class="field-stack">
+            <div>
+              <label class="field-label mono" for="off-base">Base / Leaked 주소</label>
+              <input id="off-base" type="text" class="field-input mono" value="0x7ffff7dc0000" spellcheck="false" />
+            </div>
+            <div>
+              <label class="field-label mono" for="off-delta">Offset / Symbol 주소</label>
+              <input id="off-delta" type="text" class="field-input mono" value="0x50d70" spellcheck="false" />
+            </div>
+            <div class="seg-group" role="group" aria-label="주소 연산 방식">
+              <button type="button" class="seg-btn is-active" data-off-mode="add">Base + Offset</button>
+              <button type="button" class="seg-btn" data-off-mode="sub">Leak - Symbol</button>
+            </div>
+          </div>
+
+          <dl class="kv-list mono">
+            <div><dt>RESULT (HEX)</dt><dd id="off-res-hex">—</dd></div>
+            <div><dt>RESULT (DEC)</dt><dd id="off-res-dec">—</dd></div>
+            <div><dt>PAGE ALIGN</dt><dd id="off-res-align">—</dd></div>
+          </dl>
+        </div>
+
+        <!-- De Bruijn Cyclic Pattern & Offset Finder -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="mono panel-tag">04 / DE BRUIJN CYCLIC PATTERN</span>
+          </div>
+          <div class="field-row">
+            <div>
+              <label class="field-label mono" for="db-len">패턴 길이 (Bytes)</label>
+              <input id="db-len" type="number" class="field-input mono" value="200" min="4" max="20000" />
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-db-gen">패턴 생성</button>
+          </div>
+
+          <pre class="code-out code-xs mono" id="db-pattern" tabindex="0"></pre>
+
+          <div class="field-row">
+            <div>
+              <label class="field-label mono" for="db-query">오프셋 검색 (ASCII 또는 0x 레지스터)</label>
+              <input id="db-query" type="text" class="field-input mono" placeholder="예: baaa 또는 0x61616162" spellcheck="false" />
+            </div>
+            <button type="button" class="btn btn-outline" id="btn-db-find">오프셋 찾기</button>
+          </div>
+
+          <p class="mono db-result" id="db-result" aria-live="polite">패턴을 생성하거나 레지스터 값을 입력하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 3: DREAMHACK / CTF CHECKLIST & WRITEUP STUDIO
+         ==================================================================== -->
+    <section id="mod-writeup" class="mod-panel" role="tabpanel" aria-labelledby="tab-writeup" data-mod-panel="writeup" hidden>
+      <div class="mod-head">
+        <div>
+          <p class="eyebrow mono">MODULE 03 // CHECKLIST &amp; WRITEUP STUDIO</p>
+          <h1>드림핵·CTF 취약점 체크리스트 &amp; 오답노트</h1>
+        </div>
+        <div class="inline-actions">
+          <button type="button" class="btn btn-sm btn-outline" id="btn-db-export">전체 DB JSON 백업</button>
+          <label class="btn btn-sm btn-outline" for="file-db-import">JSON 복원</label>
+          <input type="file" id="file-db-import" class="sr-only" accept=".json,application/json" />
+        </div>
+      </div>
+
+      <!-- Category Checklist Panel -->
+      <div class="panel block-gap">
+        <div class="panel-head">
+          <span class="mono panel-tag">01 / CATEGORY ANALYSIS CHECKLIST</span>
+          <div class="seg-group" role="group" aria-label="취약점 카테고리 선택" id="checklist-tabs"></div>
+        </div>
+        <p class="checklist-summary" id="checklist-summary"></p>
+        <ul class="checklist-items" id="checklist-items"></ul>
+        <div class="inline-actions">
+          <button type="button" class="btn btn-sm btn-outline" id="btn-apply-template">이 카테고리 원리 템플릿을 오답노트에 적용</button>
+        </div>
+      </div>
+
+      <!-- Writeup Editor & Saved Library -->
+      <div class="wu-grid">
+        <form class="panel" id="wu-form">
+          <div class="panel-head">
+            <span class="mono panel-tag" id="wu-form-title">02 / WRITEUP EDITOR (새 기록)</span>
+            <button type="button" class="btn-link mono" id="btn-wu-new">초기화</button>
+          </div>
+
+          <input type="hidden" id="wu-id" />
+
+          <div class="two-col">
+            <div>
+              <label class="field-label mono" for="wu-platform">플랫폼</label>
+              <input id="wu-platform" type="text" class="field-input" value="Dreamhack" required />
+            </div>
+            <div>
+              <label class="field-label mono" for="wu-category">카테고리</label>
+              <select id="wu-category" class="field-select"></select>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label class="field-label mono" for="wu-title">문제명</label>
+              <input id="wu-title" type="text" class="field-input" placeholder="예: ssp_001" required />
+            </div>
+            <div>
+              <label class="field-label mono" for="wu-difficulty">난이도</label>
+              <input id="wu-difficulty" type="text" class="field-input" value="Level 2" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label mono" for="wu-tags">취약점 태그 (쉼표 구분)</label>
+            <input id="wu-tags" type="text" class="field-input mono" placeholder="BOF, Canary, PIE" />
+          </div>
+
+          <div>
+            <label class="field-label mono" for="wu-root">핵심 원인 (Root Cause)</label>
+            <textarea id="wu-root" class="field-textarea" rows="3" placeholder="취약점이 발생한 정확한 코드/로직 원인"></textarea>
+          </div>
+
+          <div>
+            <label class="field-label mono" for="wu-mistake">막혔던 실수 &amp; 디버깅 포인트</label>
+            <textarea id="wu-mistake" class="field-textarea" rows="2" placeholder="풀이 중 놓쳤던 오프셋, 인코딩, 필터 조건 등"></textarea>
+          </div>
+
+          <div>
+            <label class="field-label mono" for="wu-patch">방어 및 패치 방안</label>
+            <textarea id="wu-patch" class="field-textarea" rows="2" placeholder="실무 코드에서 해당 취약점을 막는 방법"></textarea>
+          </div>
+
+          <div>
+            <label class="field-label mono" for="wu-notes">추가 메모</label>
+            <textarea id="wu-notes" class="field-textarea" rows="2" placeholder="참고 명령어, 도구 옵션 등"></textarea>
+          </div>
+
+          <div class="inline-actions">
+            <button type="submit" class="btn btn-primary" id="btn-wu-save">오답노트 저장</button>
+            <span class="mono meta-dim" id="wu-save-status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="mono panel-tag">03 / SAVED WRITEUPS (<span id="wu-count">0</span>)</span>
+          </div>
+
+          <div class="wu-filter-row">
+            <input id="wu-search" type="search" class="field-input" placeholder="문제명 · 태그 · 원인 검색" aria-label="오답노트 검색" />
+            <select id="wu-filter-cat" class="field-select" aria-label="카테고리 필터">
+              <option value="ALL">전체 카테고리</option>
+            </select>
+          </div>
+
+          <div class="wu-list" id="wu-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODULE 4: INTERACTIVE AI & WEB SECURITY CTF WARGAME (8 CHALLENGES)
+         ==================================================================== -->
+    <section id="mod-wargame" class="mod-panel" role="tabpanel" aria-labelledby="tab-wargame" data-mod-panel="wargame" hidden>
+      <div class="mod-head">
+        <div>
+          <p class="eyebrow mono">MODULE 04 // INTERACTIVE AI &amp; WEB SECURITY WARGAME</p>
+          <h1>실전 AI·웹 보안 CTF 워게임 (8문제 · SHA-256 검증)</h1>
+        </div>
+        <div class="inline-actions">
+          <span class="wg-rank-badge mono" id="wg-rank">UNRANKED</span>
+          <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-reset">진행 초기화</button>
+        </div>
+      </div>
+
+      <div class="wg-scorebar panel block-gap" aria-label="워게임 진행 현황">
+        <div class="wg-stat">
+          <span class="mono meta-dim">SOLVED</span>
+          <strong class="mono" id="wg-solved-count">0 / 8</strong>
+        </div>
+        <div class="wg-stat">
+          <span class="mono meta-dim">SCORE</span>
+          <strong class="mono" id="wg-points">0 / 1,000 pts</strong>
+        </div>
+        <div class="wg-progress-wrap" aria-label="완료율">
+          <div class="wg-progress-track">
+            <div class="wg-progress-fill" id="wg-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wg-grid">
+        <aside class="panel">
+          <div class="panel-head">
+            <span class="mono panel-tag">CHALLENGE BOARD (8)</span>
+          </div>
+          <ul class="wg-list" id="wg-list" role="listbox" aria-label="CTF 문제 목록"></ul>
+        </aside>
+
+        <div class="panel wg-detail" id="wg-detail">
+          <div class="panel-head">
+            <span class="mono panel-tag" id="wg-ch-meta">CH-01 · EASY · 100 PTS</span>
+            <span class="mono wg-status-pill" id="wg-ch-status">UNSOLVED</span>
+          </div>
+
+          <h2 class="wg-ch-title" id="wg-ch-title">문제를 선택하세요</h2>
+          <p class="wg-ch-prompt" id="wg-ch-prompt"></p>
+
+          <div class="wg-artifact-head">
+            <span class="field-label mono">CHALLENGE ARTIFACT</span>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-copy">아티팩트 복사</button>
+              <button type="button" class="btn btn-sm btn-primary mono" id="btn-wg-send">파이프라인으로 보내기 &rarr;</button>
+            </div>
+          </div>
+          <pre class="code-out code-sm mono" id="wg-ch-artifact" tabindex="0"></pre>
+
+          <form class="wg-flag-form" id="wg-flag-form">
+            <label class="field-label mono" for="wg-flag-input">FLAG SUBMISSION (SHA-256 VERIFIED)</label>
+            <div class="wg-flag-row">
+              <input
+                id="wg-flag-input"
+                type="text"
+                class="field-input mono"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="DoFlow{...}"
+                required
+              />
+              <button type="submit" class="btn btn-primary" id="btn-wg-submit">플래그 제출</button>
+            </div>
+            <p class="wg-feedback mono" id="wg-feedback" aria-live="polite"></p>
+          </form>
+
+          <div class="wg-hints">
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-hint1">힌트 1 보기</button>
+              <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-hint2">힌트 2 보기</button>
+            </div>
+            <p class="wg-hint-box" id="wg-hint-box" hidden></p>
+          </div>
+
+          <div class="wg-writeup" id="wg-writeup" hidden>
+            <span class="mono panel-tag">SECURITY WRITEUP (SOLVED UNLOCKED)</span>
+            <p id="wg-writeup-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wb-footer">
+    <div class="container footer-inner mono">
+      <span>dohyeon2233 CTF &amp; Security Workbench · 100% Browser LocalStorage</span>
+      <span>Shortcuts: Alt+1/2/3/4 Modules · Ctrl+Enter Run · Alt+T Theme</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
