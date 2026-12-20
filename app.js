@@ -40,7 +40,8 @@
 [BLOCK] tools/list -> tool description drift detected (sha256 mismatch)
 [ALLOW] tools/call -> ./workspace/notes.md
 
-# Verification: 138 passed · Windows + Ubuntu 6-matrix CI · 0 runtime deps`,
+# Verification: 160 passed · 85/85 adversarial bench (55/55 deny, 0/30 false blocks)
+# Latency delta (500 pairs): 32B p50 0.173ms · 4KB p50 0.409ms · 0 runtime deps`,
     abl: `$ python scripts/run_study.py   # 8 flagship repos · 884,082 stars · 1,340 units
 [COMPARE] v4.3.0 baseline  ->  v4.4.0 calibrated (identical commit SHAs)
   security_findings : 2,010  ->  1,966  (-44, -2.2%)
@@ -81,8 +82,8 @@
       ctaRuntime: "Try MCP Guard ↗",
       ctaContact: "Contact & Bio",
       kpi1: "Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)",
-      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (138) · 0 runtime deps",
-      kpi3: "hardcoded-secret FP reduction in v4.4.0 (4/4 true patterns retained)",
+      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (160) · 0 runtime deps",
+      kpi3: "hardcoded-secret matches fell 99→55 in v4.4.0 (4/4 reviewed patterns retained)",
       kpi4: "Gwangju InfoSec Center Director's Award (Honam Hackathon · Team 0xDEADBEEF)",
       termTitle: "Interactive Verification Console",
       termSub: "Inspect exact reproducible CLI outputs from the live MIT repositories.",
@@ -93,7 +94,7 @@
       p2Desc:
         "Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 70 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with deterministic --autofix, SARIF 2.1.0, CycloneDX SBOM, and a 6-tool MCP server.",
       p3Desc:
-        "Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, path traversal checks, secret blocking/masking on requests & responses, and JSONL audit logging with wrap/doctor/report CLI.",
+        "Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, path traversal checks, plaintext & Base64 secret blocking/masking, defensive-prose/emoji-ZWJ awareness, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17ms).",
       p4Desc:
         "Hands-on offensive vulnerability analysis across web, crypto, forensics, and AI agent red-teaming. Recipient of the Gwangju Information Security Support Center Director's Award at the 2026 Honam Regional Information Security Hackathon.",
       ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
@@ -104,18 +105,18 @@
       barDefaultBlock: "Default policy BLOCK units",
       barSec430: "Security-signal BLOCK (v4.3.0)",
       barSec440: "Security-signal BLOCK (v4.4.0)",
-      barSecret: "hardcoded-secret reduction (v4.4.0)",
+      barSecret: "hardcoded-secret matches (99→55)",
       barRetention: "Reviewed pattern retention (BLOCK)",
       rigorNote:
-        '<strong>Methodological rigor:</strong> Two large collections (<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>) were capped at 400 units each. The 82.4% policy/hygiene share reflects an empty domain allowlist rather than a false-positive rate. The n=30 manual review is qualitative and does not generalize to corpus-wide precision/recall. <code>mcp-runtime-guard v0.2.0</code> was evaluated separately (138 unit/integration tests), not in this static snapshot.',
+        '<strong>Methodological rigor:</strong> Two large collections (<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>) were capped at 400 units each. The 82.4% policy/hygiene share reflects an empty domain allowlist rather than a false-positive rate. The n=30 manual review is qualitative and does not generalize to corpus-wide precision/recall. <code>mcp-runtime-guard v0.3.0</code> was evaluated separately (160 tests + 85-case synthetic adversarial benchmark: 55/55 deny, 0/30 false blocks, p50 delta 0.17–0.41ms), not in this static snapshot.',
       tlTitle: "Milestones & Awards",
       tlSub: "Year-by-year log of verified research releases, open-source tooling, and competition awards.",
       tl1Title: "Empirical Study 2027 & skill-audit-guard v4.4.0",
       tl1Desc:
         "Static-only audit of 8 flagship public repositories (884,082 stars · 1,340 units · 4,308 files) with reproducible v4.3.0 → v4.4.0 ablation (hardcoded-secret -44.4%, 184+15 tests, 4/4 true patterns retained).",
-      tl2Title: "mcp-runtime-guard v0.2.0",
+      tl2Title: "mcp-runtime-guard v0.3.0",
       tl2Desc:
-        "Shipped bidirectional stdio JSON-RPC security proxy with SHA-256 tool-schema pinning, path traversal guards, secret blocking/masking, and 6-matrix Windows/Ubuntu CI (138 tests, zero runtime deps).",
+        "Shipped bidirectional stdio JSON-RPC proxy with Base64 secret detection, non-shell punctuation scoping, defensive-prose & emoji-ZWJ guards, 160 tests, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17–0.41ms).",
       tl3Title: "Gwangju InfoSec Center Director's Award (광주정보보호지원센터장상)",
       tl3Desc:
         "2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회) · Team 0xDEADBEEF, Chosun University (2026-11-07).",
@@ -150,8 +151,8 @@
       ctaRuntime: "MCP 런타임 가드 ↗",
       ctaContact: "프로필·연락처",
       kpi1: "공개 저장소 8곳 총 스타 수 (1,340유닛 · 4,308파일 정적 분석)",
-      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (138) · 무의존성",
-      kpi3: "v4.4.0 hardcoded-secret 오탐 감소 (핵심 패턴 4/4 재현 유지)",
+      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (160) · 무의존성",
+      kpi3: "v4.4.0 hardcoded-secret 탐지 99→55건 감소 (핵심 패턴 4/4 유지)",
       kpi4: "2026 호남지역 정보보호 해커톤 광주정보보호지원센터장상 (Team 0xDEADBEEF)",
       termTitle: "실측 검증 콘솔",
       termSub: "실제 공개 저장소 CLI 실행·검증 출력을 그대로 확인할 수 있습니다.",
@@ -162,7 +163,7 @@
       p2Desc:
         "AI 에이전트 스킬·플러그인·MCP 설정을 오프라인·무의존성으로 정적 점검하는 오픈소스 스캐너입니다. Python AST, JS/TS, Shell, YAML, Markdown 70개 규칙과 --autofix, SARIF 2.1.0, CycloneDX SBOM, 6도구 MCP 서버를 제공합니다.",
       p3Desc:
-        "Model Context Protocol 서버용 양방향 stdio JSON-RPC 보안 프록시입니다. SHA-256 도구 스키마 변조(Rug-pull) 고정, 경로 이탈 차단, 요청·응답 시크릿 차단/마스킹, JSONL 감사 로그와 wrap/doctor/report CLI를 지원합니다.",
+        "Model Context Protocol 서버용 양방향 stdio JSON-RPC 보안 프록시입니다. SHA-256 스키마 고정, 경로 이탈 차단, 평문·Base64 시크릿 차단/마스킹, 방어적 부정문·이모지 ZWJ 구분을 지원하며 85케이스 적대적 벤치마크(55/55 차단 · 정상 오탐 0/30 · p50 0.17ms)를 통과했습니다.",
       p4Desc:
         "웹·암호·포렌식·AI 에이전트 레드팀 취약점 분석을 실습하는 공간입니다. 2026 호남지역 정보보호 해커톤 대회에서 광주정보보호지원센터장상(Team 0xDEADBEEF)을 수상했습니다.",
       ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",
@@ -173,18 +174,18 @@
       barDefaultBlock: "기본 정책 BLOCK 유닛 비율",
       barSec430: "보안 시그널 BLOCK (v4.3.0)",
       barSec440: "보안 시그널 BLOCK (v4.4.0)",
-      barSecret: "hardcoded-secret 오탐 감소 (v4.4.0)",
+      barSecret: "hardcoded-secret 탐지 감소 (99→55)",
       barRetention: "검토 핵심 패턴 BLOCK 유지율",
       rigorNote:
-        '<strong>연구 범위 및 한계 안내:</strong> 대형 모음 저장소 2곳(<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>)은 각 400유닛 상한으로 샘플링했습니다. 82.4% 정책·위생 비중은 오탐률이 아니라 도메인 허용목록이 비어 있는 기본 정책 특성을 뜻합니다. 수동 검토(n=30)는 정성 분석이며 전체 코퍼스 정밀도·재현율로 일반화하지 않습니다. <code>mcp-runtime-guard v0.2.0</code>는 별도 단위·통합 테스트(138건)로 검증했습니다.',
+        '<strong>연구 범위 및 한계 안내:</strong> 대형 모음 저장소 2곳(<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>)은 각 400유닛 상한으로 샘플링했습니다. 82.4% 정책·위생 비중은 오탐률이 아니라 도메인 허용목록이 비어 있는 기본 정책 특성을 뜻합니다. 수동 검토(n=30)는 정성 분석이며 전체 코퍼스 정밀도·재현율로 일반화하지 않습니다. <code>mcp-runtime-guard v0.3.0</code>는 별도 검증(160개 테스트 + 85케이스 적대적 벤치마크: 55/55 차단, 오탐 0/30, p50 0.17–0.41ms)했습니다.',
       tlTitle: "연혁 & 수상 기록",
       tlSub: "검증된 보안 연구 발표, 오픈소스 릴리스, 대회 수상을 연도별로 쌓아갑니다.",
       tl1Title: "2027 실증 연구 스냅샷 & skill-audit-guard v4.4.0",
       tl1Desc:
         "8대 공개 저장소(884,082스타 · 1,340유닛 · 4,308파일) 정적 스캔 및 v4.3.0 → v4.4.0 재현 절제 실험 공개 (hardcoded-secret -44.4%, 184+15 테스트, 핵심 패턴 4/4 유지).",
-      tl2Title: "mcp-runtime-guard v0.2.0 릴리스",
+      tl2Title: "mcp-runtime-guard v0.3.0 릴리스",
       tl2Desc:
-        "SHA-256 도구 스키마 고정, 경로 이탈 방지, 시크릿 차단/마스킹을 지원하는 양방향 stdio JSON-RPC 보안 프록시 출시 (138개 테스트, Windows/Ubuntu 6-Matrix CI, 무의존성).",
+        "Base64 시크릿 탐지, 비셸 문장부호 분리, 방어적 부정문·이모지 ZWJ 구분을 반영한 양방향 stdio 보안 프록시 출시 (160개 테스트, 85케이스 적대적 벤치마크 55/55 차단 · 정상 오탐 0/30 · p50 0.17–0.41ms).",
       tl3Title: "광주정보보호지원센터장상 수상",
       tl3Desc:
         "2026 호남지역 정보보호 해커톤 대회 · Team 0xDEADBEEF (조선대학교, 2026-11-07).",

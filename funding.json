@@ -1,0 +1,81 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Dohyeon Kim",
+    "email": "gimul9999@gmail.com",
+    "description": "I maintain two MIT-licensed Python tools for offline review of agent bundles and local checks on MCP stdio traffic. I publish measurements, regression cases and limitations.",
+    "webpageUrl": {
+      "url": "https://aioadaa.github.io/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "skill-audit-guard",
+      "name": "skill-audit-guard",
+      "description": "An offline static scanner for reviewing agent skills, plugins and MCP configurations without running the inspected code.",
+      "webpageUrl": {
+        "url": "https://aioadaa.github.io/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/AIOADAA/skill-audit-guard",
+        "wellKnown": "https://github.com/AIOADAA/skill-audit-guard/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "security",
+        "python",
+        "developer-tools",
+        "mcp"
+      ]
+    },
+    {
+      "guid": "mcp-runtime-guard",
+      "name": "mcp-runtime-guard",
+      "description": "A local bidirectional MCP stdio proxy with tool catalog pinning, request and response checks, and audit records.",
+      "webpageUrl": {
+        "url": "https://aioadaa.github.io/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/AIOADAA/mcp-runtime-guard",
+        "wellKnown": "https://github.com/AIOADAA/mcp-runtime-guard/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "security",
+        "python",
+        "developer-tools",
+        "mcp"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Please contact the maintainer to arrange a transfer. Payment details are provided privately after verification."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "annual-maintenance",
+        "status": "active",
+        "name": "Annual maintenance of agent security tooling",
+        "description": "Maintain compatibility, triage issues, review policy changes, preserve reproducible regression cases and publish release notes for both tools. This is one shared request.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "bank"
+        ]
+      }
+    ]
+  }
+}

@@ -67,8 +67,8 @@
           <div class="wire" aria-hidden="true"></div>
           <div class="node active">
             <small>03 · RUNTIME PROXY</small>
-            <strong>mcp-runtime-guard v0.2.0</strong>
-            <span>stdio JSON-RPC · SHA-256 pinning</span>
+            <strong>mcp-runtime-guard v0.3.0</strong>
+            <span>stdio JSON-RPC · 85/85 bench</span>
           </div>
         </div>
 
@@ -78,12 +78,12 @@
             <span data-i18n="kpi1">Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)</span>
           </div>
           <div class="kpi">
-            <strong>322+ Tests</strong>
-            <span data-i18n="kpi2">skill-audit-guard (184+15) · mcp-runtime-guard (138) · 0 runtime deps</span>
+            <strong>344+ Tests</strong>
+            <span data-i18n="kpi2">skill-audit-guard (184+15) · mcp-runtime-guard (160) · 0 runtime deps</span>
           </div>
           <div class="kpi">
             <strong>-44.4%</strong>
-            <span data-i18n="kpi3">hardcoded-secret FP reduction in v4.4.0 (4/4 true patterns retained)</span>
+            <span data-i18n="kpi3">hardcoded-secret matches fell 99→55 in v4.4.0 (4/4 reviewed patterns retained)</span>
           </div>
           <div class="kpi amber">
             <strong>2026 Award</strong>
@@ -106,7 +106,7 @@
           <div class="term-bar">
             <div class="term-tabs" role="tablist">
               <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.4.0</button>
-              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.2.0</button>
+              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.3.0</button>
               <button type="button" class="term-tab" data-tab="abl">empirical-ablation</button>
             </div>
             <span class="mono" style="font-size:12px;color:var(--mute);">offline · static · MIT</span>
@@ -148,10 +148,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V0.2.0</span>
+            <span class="tag">OPEN SOURCE · MIT · V0.3.0</span>
             <h3>mcp-runtime-guard</h3>
-            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, path traversal checks, secret blocking/masking on requests &amp; responses, and JSONL audit logging with wrap/doctor/report CLI.</p>
-            <div class="card-meta">138 Tests · 6-Matrix Win/Ubuntu CI · Zero Runtime Dependencies</div>
+            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, path traversal checks, plaintext &amp; Base64 secret blocking/masking, defensive-prose/emoji-ZWJ awareness, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17ms).</p>
+            <div class="card-meta">160 Tests · 85/85 Runtime Bench · 6-Matrix Win/Ubuntu CI · Zero Runtime Dependencies</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-runtime-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./mcp-runtime/">Live Simulator ↗</a>
@@ -208,7 +208,7 @@
         </div>
 
         <p class="note" data-i18n="rigorNote">
-          <strong>Methodological rigor:</strong> Two large collections (<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>) were capped at 400 units each. The 82.4% policy/hygiene share reflects an empty domain allowlist rather than a false-positive rate. The n=30 manual review is qualitative and does not generalize to corpus-wide precision/recall. <code>mcp-runtime-guard v0.2.0</code> was evaluated separately (138 unit/integration tests), not in this static snapshot.
+          <strong>Methodological rigor:</strong> Two large collections (<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>) were capped at 400 units each. The 82.4% policy/hygiene share reflects an empty domain allowlist rather than a false-positive rate. The n=30 manual review is qualitative and does not generalize to corpus-wide precision/recall. <code>mcp-runtime-guard v0.3.0</code> was evaluated separately (160 tests + 85-case synthetic adversarial benchmark: 55/55 deny, 0/30 false blocks, p50 delta 0.17–0.41ms), not in this static snapshot.
         </p>
       </div>
     </section>
@@ -237,9 +237,9 @@
               <span class="tl-dot" aria-hidden="true"></span>
               <span class="tl-date mono">2026.12</span>
               <div class="tl-body">
-                <span class="tag">OPEN SOURCE · MIT</span>
-                <h3 data-i18n="tl2Title">mcp-runtime-guard v0.2.0</h3>
-                <p data-i18n="tl2Desc">Shipped bidirectional stdio JSON-RPC security proxy with SHA-256 tool-schema pinning, path traversal guards, secret blocking/masking, and 6-matrix Windows/Ubuntu CI (138 tests, zero runtime deps).</p>
+                <span class="tag">OPEN SOURCE · MIT · V0.3.0</span>
+                <h3 data-i18n="tl2Title">mcp-runtime-guard v0.3.0</h3>
+                <p data-i18n="tl2Desc">Shipped bidirectional stdio JSON-RPC proxy with Base64 secret detection, non-shell punctuation scoping, defensive-prose &amp; emoji-ZWJ guards, 160 tests, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17–0.41ms).</p>
               </div>
             </li>
             <li class="tl-item">
