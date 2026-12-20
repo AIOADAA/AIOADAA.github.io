@@ -5,6 +5,7 @@ import test from "node:test";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const appJs = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 
 test("contains required pure security researcher identity and links", () => {
   for (const token of [
@@ -15,18 +16,42 @@ test("contains required pure security researcher identity and links", () => {
     "agent-security-study-2027",
     "0xDEADBEEF",
     "gimul9999@gmail.com",
+    'id="timeline"',
+    "2026.12",
+    "2026.11",
   ]) {
     assert.ok(html.includes(token), `missing expected token: ${token}`);
   }
 });
 
 test("excludes commercial sales clutter and teammates' real names", () => {
-  for (const forbidden of ["StoryShorts", "QuantLab", "10초 견적", "크몽", "썰 쇼츠", "DoFlow"]) {
-    assert.ok(!html.includes(forbidden), `unexpected commercial/old brand string: ${forbidden}`);
+  for (const [label, content] of [["index.html", html], ["app.js", appJs]]) {
+    for (const forbidden of ["StoryShorts", "QuantLab", "10초 견적", "크몽", "썰 쇼츠", "DoFlow"]) {
+      assert.ok(!content.includes(forbidden), `unexpected commercial/old brand string in ${label}: ${forbidden}`);
+    }
+    for (const name of ["안해찬", "윤 산", "윤산", "노동현"]) {
+      assert.ok(!content.includes(name), `unexpected teammate real name in ${label}`);
+    }
   }
-  for (const name of ["안해찬", "윤 산", "윤산", "노동현"]) {
-    assert.ok(!html.includes(name), `unexpected teammate real name in public HTML`);
+});
+
+test("provides Korean translations for project cards, rigor note, and timeline", () => {
+  for (const key of ["p1Desc", "p2Desc", "p3Desc", "p4Desc", "rigorNote", "tlTitle"]) {
+    assert.ok(html.includes(`data-i18n="${key}"`), `missing data-i18n="${key}" in index.html`);
+    assert.ok(appJs.includes(`${key}:`), `missing translation key ${key} in app.js`);
   }
+  const koBlock = appJs.split("ko: {")[1] || "";
+  for (const koSnippet of [
+    "공개 오픈소스 저장소 8곳",
+    "오프라인·무의존성으로 정적 점검",
+    "양방향 stdio JSON-RPC 보안 프록시",
+    "광주정보보호지원센터장상(Team 0xDEADBEEF)",
+    "연구 범위 및 한계 안내",
+    "연혁 & 수상 기록",
+  ]) {
+    assert.ok(koBlock.includes(koSnippet), `missing Korean copy in app.js: ${koSnippet}`);
+  }
+  assert.ok(appJs.includes("localStorage.setItem(\"dohyeon_lang\""), "missing language persistence");
 });
 
 test("bundled empirical JSON data parses and totals match", () => {

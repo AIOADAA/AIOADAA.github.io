@@ -1,8 +1,24 @@
 (function () {
   "use strict";
 
-  let lang = "en";
+  function readSavedLang() {
+    try {
+      const saved = localStorage.getItem("dohyeon_lang");
+      return saved === "ko" || saved === "en" ? saved : "en";
+    } catch {
+      return "en";
+    }
+  }
+
+  function saveLang(next) {
+    try {
+      localStorage.setItem("dohyeon_lang", next);
+    } catch {}
+  }
+
+  let lang = readSavedLang();
   let currentTab = "sag";
+  let latestAblation = null;
 
   const SNIPPETS = {
     sag: `$ skill-audit-guard audit ./untrusted-skill --format json
@@ -48,9 +64,12 @@
   const I18N = {
     en: {
       btnLang: "KR",
+      btnCopy: "Copy snippet",
+      btnCopied: "Copied",
       navResearch: "Research",
       navTools: "Tools",
       navAblation: "Ablation",
+      navTimeline: "Timeline",
       navCtf: "Offensive & CTF",
       navAbout: "About",
       eyebrow: "INFOSEC RESEARCHER // CHOSUN UNIVERSITY · @AIOADAA",
@@ -69,18 +88,57 @@
       termSub: "Inspect exact reproducible CLI outputs from the live MIT repositories.",
       projectsTitle: "Security Research & Open-Source Tooling",
       projectsSub: "Pure security engineering — zero commercial product clutter.",
+      p1Desc:
+        "Purposive static-only audit of 1,340 units (4,308 files) across 8 flagship open-source repositories (884,082 stars). Documents empty-allowlist policy dominance (82.4%), qualitative n=30 failure modes, and a reproducible v4.3.0 → v4.4.0 ablation with full Threats to Validity.",
+      p2Desc:
+        "Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 70 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with deterministic --autofix, SARIF 2.1.0, CycloneDX SBOM, and a 6-tool MCP server.",
+      p3Desc:
+        "Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, path traversal checks, secret blocking/masking on requests & responses, and JSONL audit logging with wrap/doctor/report CLI.",
+      p4Desc:
+        "Hands-on offensive vulnerability analysis across web, crypto, forensics, and AI agent red-teaming. Recipient of the Gwangju Information Security Support Center Director's Award at the 2026 Honam Regional Information Security Hackathon.",
       ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
       ablSub: "Same 8 repositories, identical commit SHAs, 1,340 units, 4,308 files. Zero third-party code executed.",
       tblHead: "8 Flagship Repositories (v4.4.0 Security-Signal View)",
       barsHead: "FP-Calibration Impact (v4.3.0 → v4.4.0)",
+      barPolicy: "Policy/Hygiene share (empty allowlist)",
+      barDefaultBlock: "Default policy BLOCK units",
+      barSec430: "Security-signal BLOCK (v4.3.0)",
+      barSec440: "Security-signal BLOCK (v4.4.0)",
+      barSecret: "hardcoded-secret reduction (v4.4.0)",
+      barRetention: "Reviewed pattern retention (BLOCK)",
+      rigorNote:
+        '<strong>Methodological rigor:</strong> Two large collections (<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>) were capped at 400 units each. The 82.4% policy/hygiene share reflects an empty domain allowlist rather than a false-positive rate. The n=30 manual review is qualitative and does not generalize to corpus-wide precision/recall. <code>mcp-runtime-guard v0.2.0</code> was evaluated separately (138 unit/integration tests), not in this static snapshot.',
+      tlTitle: "Milestones & Awards",
+      tlSub: "Year-by-year log of verified research releases, open-source tooling, and competition awards.",
+      tl1Title: "Empirical Study 2027 & skill-audit-guard v4.4.0",
+      tl1Desc:
+        "Static-only audit of 8 flagship public repositories (884,082 stars · 1,340 units · 4,308 files) with reproducible v4.3.0 → v4.4.0 ablation (hardcoded-secret -44.4%, 184+15 tests, 4/4 true patterns retained).",
+      tl2Title: "mcp-runtime-guard v0.2.0",
+      tl2Desc:
+        "Shipped bidirectional stdio JSON-RPC security proxy with SHA-256 tool-schema pinning, path traversal guards, secret blocking/masking, and 6-matrix Windows/Ubuntu CI (138 tests, zero runtime deps).",
+      tl3Title: "Gwangju InfoSec Center Director's Award (광주정보보호지원센터장상)",
+      tl3Desc:
+        "2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회) · Team 0xDEADBEEF, Chosun University (2026-11-07).",
       aboutTitle: "Profile & Contact",
       aboutSub: "Open to security research grants, vulnerability disclosure collaborations, and InfoSec engineering roles.",
+      about1Label: "IDENTITY & EDUCATION",
+      about1Desc:
+        'Handle: <code>dohyeon2233</code> · GitHub: <code>@AIOADAA</code><br/>B.S. Student, Dept. of Information Security, Chosun University (조선대학교 정보보안전공)',
+      about2Label: "VERIFIED AWARD",
+      about2Desc:
+        '2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회)<br/>Team <code>0xDEADBEEF</code> · 2026-11-07',
+      about3Label: "CONTACT",
+      about3Desc:
+        'GitHub: <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer">github.com/AIOADAA</a><br/>Research focus: AI Agent Security · MCP Supply Chain · Static/Runtime Analysis · CTF',
     },
     ko: {
       btnLang: "EN",
+      btnCopy: "코드 복사",
+      btnCopied: "복사됨",
       navResearch: "연구 콘솔",
       navTools: "보안 도구",
       navAblation: "절제 실험",
+      navTimeline: "연혁·수상",
       navCtf: "해킹·CTF",
       navAbout: "프로필",
       eyebrow: "INFOSEC RESEARCHER // CHOSUN UNIVERSITY · @AIOADAA",
@@ -99,12 +157,48 @@
       termSub: "실제 공개 저장소 CLI 실행·검증 출력을 그대로 확인할 수 있습니다.",
       projectsTitle: "보안 연구 & 오픈소스 도구",
       projectsSub: "판매용 앱·외주 견적 없이 순수 보안·연구 결과물만 전시합니다.",
+      p1Desc:
+        "공개 오픈소스 저장소 8곳(총 884,082스타 · 1,340유닛 · 4,308파일)을 외부 코드 실행 없이 정적 스캔한 실측 연구입니다. 빈 허용목록 정책 비중(82.4%), 수동 검토 30건 실패 유형, v4.3.0 → v4.4.0 재현 절제 실험과 타당성 위협(Threats to Validity)을 투명하게 공개합니다.",
+      p2Desc:
+        "AI 에이전트 스킬·플러그인·MCP 설정을 오프라인·무의존성으로 정적 점검하는 오픈소스 스캐너입니다. Python AST, JS/TS, Shell, YAML, Markdown 70개 규칙과 --autofix, SARIF 2.1.0, CycloneDX SBOM, 6도구 MCP 서버를 제공합니다.",
+      p3Desc:
+        "Model Context Protocol 서버용 양방향 stdio JSON-RPC 보안 프록시입니다. SHA-256 도구 스키마 변조(Rug-pull) 고정, 경로 이탈 차단, 요청·응답 시크릿 차단/마스킹, JSONL 감사 로그와 wrap/doctor/report CLI를 지원합니다.",
+      p4Desc:
+        "웹·암호·포렌식·AI 에이전트 레드팀 취약점 분석을 실습하는 공간입니다. 2026 호남지역 정보보호 해커톤 대회에서 광주정보보호지원센터장상(Team 0xDEADBEEF)을 수상했습니다.",
       ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",
       ablSub: "동일 커밋 해시 · 1,340유닛 · 4,308파일 대상, 외부 코드 무실행 정적 분석.",
       tblHead: "8대 플래그십 저장소 (v4.4.0 보안 시그널 기준)",
       barsHead: "오탐 보정 효과 (v4.3.0 → v4.4.0)",
+      barPolicy: "정책·위생 규칙 비중 (빈 허용목록 기준)",
+      barDefaultBlock: "기본 정책 BLOCK 유닛 비율",
+      barSec430: "보안 시그널 BLOCK (v4.3.0)",
+      barSec440: "보안 시그널 BLOCK (v4.4.0)",
+      barSecret: "hardcoded-secret 오탐 감소 (v4.4.0)",
+      barRetention: "검토 핵심 패턴 BLOCK 유지율",
+      rigorNote:
+        '<strong>연구 범위 및 한계 안내:</strong> 대형 모음 저장소 2곳(<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>)은 각 400유닛 상한으로 샘플링했습니다. 82.4% 정책·위생 비중은 오탐률이 아니라 도메인 허용목록이 비어 있는 기본 정책 특성을 뜻합니다. 수동 검토(n=30)는 정성 분석이며 전체 코퍼스 정밀도·재현율로 일반화하지 않습니다. <code>mcp-runtime-guard v0.2.0</code>는 별도 단위·통합 테스트(138건)로 검증했습니다.',
+      tlTitle: "연혁 & 수상 기록",
+      tlSub: "검증된 보안 연구 발표, 오픈소스 릴리스, 대회 수상을 연도별로 쌓아갑니다.",
+      tl1Title: "2027 실증 연구 스냅샷 & skill-audit-guard v4.4.0",
+      tl1Desc:
+        "8대 공개 저장소(884,082스타 · 1,340유닛 · 4,308파일) 정적 스캔 및 v4.3.0 → v4.4.0 재현 절제 실험 공개 (hardcoded-secret -44.4%, 184+15 테스트, 핵심 패턴 4/4 유지).",
+      tl2Title: "mcp-runtime-guard v0.2.0 릴리스",
+      tl2Desc:
+        "SHA-256 도구 스키마 고정, 경로 이탈 방지, 시크릿 차단/마스킹을 지원하는 양방향 stdio JSON-RPC 보안 프록시 출시 (138개 테스트, Windows/Ubuntu 6-Matrix CI, 무의존성).",
+      tl3Title: "광주정보보호지원센터장상 수상",
+      tl3Desc:
+        "2026 호남지역 정보보호 해커톤 대회 · Team 0xDEADBEEF (조선대학교, 2026-11-07).",
       aboutTitle: "프로필 & 연락처",
       aboutSub: "보안 연구 그랜트, 취약점 분석·대회 협업, 정보보안 엔지니어링 관련 연락 환영합니다.",
+      about1Label: "소속 & 신원",
+      about1Desc:
+        '핸들: <code>dohyeon2233</code> · GitHub: <code>@AIOADAA</code><br/>조선대학교 정보보안전공 재학 (B.S. Student, Dept. of Information Security)',
+      about2Label: "검증된 수상 내역",
+      about2Desc:
+        '2026 호남지역 정보보호 해커톤 대회<br/>Team <code>0xDEADBEEF</code> · 2026-11-07',
+      about3Label: "연락처",
+      about3Desc:
+        'GitHub: <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer">github.com/AIOADAA</a><br/>연구 분야: AI 에이전트 보안 · MCP 공급망 · 정적/런타임 분석 · CTF',
     },
   };
 
@@ -140,14 +234,15 @@
   function renderBars(ablation) {
     const wrap = document.getElementById("ablation-bars");
     if (!wrap) return;
+    const dict = I18N[lang];
     wrap.innerHTML = "";
     const rows = [
-      { label: "Policy/Hygiene share (empty allowlist)", val: "82.4%", pct: 82.4, cls: "amber" },
-      { label: "Default policy BLOCK units", val: "61.9% (829)", pct: 61.9, cls: "coral" },
-      { label: "Security-signal BLOCK (v4.3.0)", val: "15.5% (208)", pct: 15.5, cls: "coral" },
-      { label: "Security-signal BLOCK (v4.4.0)", val: "14.9% (199)", pct: 14.9, cls: "" },
-      { label: "hardcoded-secret reduction (v4.4.0)", val: "-44.4% (99→55)", pct: 44.4, cls: "" },
-      { label: "Reviewed pattern retention (BLOCK)", val: "4/4 (100%)", pct: 100, cls: "" },
+      { label: dict.barPolicy, val: "82.4%", pct: 82.4, cls: "amber" },
+      { label: dict.barDefaultBlock, val: "61.9% (829)", pct: 61.9, cls: "coral" },
+      { label: dict.barSec430, val: "15.5% (208)", pct: 15.5, cls: "coral" },
+      { label: dict.barSec440, val: "14.9% (199)", pct: 14.9, cls: "" },
+      { label: dict.barSecret, val: "-44.4% (99→55)", pct: 44.4, cls: "" },
+      { label: dict.barRetention, val: "4/4 (100%)", pct: 100, cls: "" },
     ];
     if (ablation && ablation.after_v440) {
       rows[3].val = `${ablation.after_v440.sec_rates.BLOCK}% (${ablation.after_v440.sec_verdicts.BLOCK})`;
@@ -174,12 +269,21 @@
     });
   }
 
+  const HTML_I18N_KEYS = new Set([
+    "heroTitle",
+    "heroLead",
+    "rigorNote",
+    "about1Desc",
+    "about2Desc",
+    "about3Desc",
+  ]);
+
   function applyLang() {
     const dict = I18N[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
       if (!dict[k]) return;
-      if (k === "heroTitle" || k === "heroLead") {
+      if (HTML_I18N_KEYS.has(k)) {
         el.innerHTML = dict[k];
       } else {
         el.textContent = dict[k];
@@ -188,10 +292,12 @@
     const btn = document.getElementById("btn-lang");
     if (btn) btn.textContent = dict.btnLang;
     document.documentElement.lang = lang;
+    renderBars(latestAblation);
   }
 
   document.getElementById("btn-lang")?.addEventListener("click", () => {
     lang = lang === "en" ? "ko" : "en";
+    saveLang(lang);
     applyLang();
   });
 
@@ -207,15 +313,14 @@
   document.getElementById("btn-copy")?.addEventListener("click", (e) => {
     const btn = e.currentTarget;
     navigator.clipboard?.writeText(SNIPPETS[currentTab] || "").then(() => {
-      const prev = btn.textContent;
-      btn.textContent = "Copied";
-      setTimeout(() => { btn.textContent = prev; }, 1200);
+      btn.textContent = I18N[lang].btnCopied;
+      setTimeout(() => { btn.textContent = I18N[lang].btnCopy; }, 1200);
     }).catch(() => {});
   });
 
   renderTerminal();
   renderTable(FALLBACK_REPOS);
-  renderBars(null);
+  applyLang();
 
   Promise.all([
     fetch("./data/summary.json").then((r) => (r.ok ? r.json() : null)),
@@ -223,7 +328,10 @@
   ])
     .then(([sum, abl]) => {
       if (sum && Array.isArray(sum.repositories)) renderTable(sum.repositories);
-      if (abl) renderBars(abl);
+      if (abl) {
+        latestAblation = abl;
+        renderBars(abl);
+      }
     })
     .catch(() => {});
 })();

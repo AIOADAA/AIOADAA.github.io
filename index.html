@@ -26,6 +26,7 @@
         <a href="#research" data-i18n="navResearch">Research</a>
         <a href="#tools" data-i18n="navTools">Tools</a>
         <a href="#ablation" data-i18n="navAblation">Ablation</a>
+        <a href="#timeline" data-i18n="navTimeline">Timeline</a>
         <a href="#ctf" data-i18n="navCtf">Offensive &amp; CTF</a>
         <a href="#about" data-i18n="navAbout">About</a>
       </nav>
@@ -99,7 +100,7 @@
             <h2 data-i18n="termTitle">Interactive Verification Console</h2>
             <p data-i18n="termSub">Inspect exact reproducible CLI outputs from the live MIT repositories.</p>
           </div>
-          <button type="button" class="btn btn-sm" id="btn-copy">Copy snippet</button>
+          <button type="button" class="btn btn-sm" id="btn-copy" data-i18n="btnCopy">Copy snippet</button>
         </div>
         <div class="terminal">
           <div class="term-bar">
@@ -212,6 +213,49 @@
       </div>
     </section>
 
+    <section class="band" id="timeline">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="tlTitle">Milestones &amp; Awards</h2>
+            <p data-i18n="tlSub">Year-by-year log of verified research releases, open-source tooling, and competition awards.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-year mono">2026</div>
+          <ol class="tl-list">
+            <li class="tl-item">
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-date mono">2026.12</span>
+              <div class="tl-body">
+                <span class="tag">RESEARCH · V4.4.0</span>
+                <h3 data-i18n="tl1Title">Empirical Study 2027 &amp; skill-audit-guard v4.4.0</h3>
+                <p data-i18n="tl1Desc">Static-only audit of 8 flagship public repositories (884,082 stars · 1,340 units · 4,308 files) with reproducible v4.3.0 → v4.4.0 ablation (hardcoded-secret -44.4%, 184+15 tests, 4/4 true patterns retained).</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-date mono">2026.12</span>
+              <div class="tl-body">
+                <span class="tag">OPEN SOURCE · MIT</span>
+                <h3 data-i18n="tl2Title">mcp-runtime-guard v0.2.0</h3>
+                <p data-i18n="tl2Desc">Shipped bidirectional stdio JSON-RPC security proxy with SHA-256 tool-schema pinning, path traversal guards, secret blocking/masking, and 6-matrix Windows/Ubuntu CI (138 tests, zero runtime deps).</p>
+              </div>
+            </li>
+            <li class="tl-item">
+              <span class="tl-dot amber" aria-hidden="true"></span>
+              <span class="tl-date mono">2026.11</span>
+              <div class="tl-body">
+                <span class="tag amber">AWARD · HACKATHON</span>
+                <h3 data-i18n="tl3Title">Gwangju InfoSec Center Director's Award (광주정보보호지원센터장상)</h3>
+                <p data-i18n="tl3Desc">2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회) · Team 0xDEADBEEF, Chosun University (2026-11-07).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <section class="band" id="about" style="border-bottom:0;">
       <div class="wrap">
         <div class="sec-head">
@@ -222,19 +266,19 @@
         </div>
         <div class="about-grid">
           <div class="about-card">
-            <small>IDENTITY &amp; EDUCATION</small>
+            <small data-i18n="about1Label">IDENTITY &amp; EDUCATION</small>
             <strong>Dohyeon Kim (김도현)</strong>
-            <p>Handle: <code>dohyeon2233</code> · GitHub: <code>@AIOADAA</code><br/>B.S. Student, Dept. of Information Security, Chosun University (조선대학교 정보보안전공)</p>
+            <p data-i18n="about1Desc">Handle: <code>dohyeon2233</code> · GitHub: <code>@AIOADAA</code><br/>B.S. Student, Dept. of Information Security, Chosun University (조선대학교 정보보안전공)</p>
           </div>
           <div class="about-card">
-            <small>VERIFIED AWARD</small>
+            <small data-i18n="about2Label">VERIFIED AWARD</small>
             <strong>광주정보보호지원센터장상</strong>
-            <p>2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회)<br/>Team <code>0xDEADBEEF</code> · 2026-11-07</p>
+            <p data-i18n="about2Desc">2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회)<br/>Team <code>0xDEADBEEF</code> · 2026-11-07</p>
           </div>
           <div class="about-card">
-            <small>CONTACT</small>
+            <small data-i18n="about3Label">CONTACT</small>
             <strong>gimul9999@gmail.com</strong>
-            <p>GitHub: <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer">github.com/AIOADAA</a><br/>Research focus: AI Agent Security · MCP Supply Chain · Static/Runtime Analysis · CTF</p>
+            <p data-i18n="about3Desc">GitHub: <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer">github.com/AIOADAA</a><br/>Research focus: AI Agent Security · MCP Supply Chain · Static/Runtime Analysis · CTF</p>
           </div>
         </div>
       </div>
