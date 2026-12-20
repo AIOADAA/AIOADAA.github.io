@@ -1,0 +1,229 @@
+(function () {
+  "use strict";
+
+  let lang = "en";
+  let currentTab = "sag";
+
+  const SNIPPETS = {
+    sag: `$ skill-audit-guard audit ./untrusted-skill --format json
+{
+  "scanner": "skill-audit-guard v4.4.0",
+  "rules": 70,
+  "mode": "static-only, offline, non-executing",
+  "verdict": "BLOCK",
+  "checks": ["python_ast", "shell_and_js", "mcp_scanner", "bundle_graph"],
+  "autofix": "--autofix --dry-run --format diff"
+}
+
+# Test & benchmark verification
+# 184 passed + 15 subtests · 40/40 benchmark suites · Ruff 0 errors`,
+    mrg: `$ mcp-runtime-guard wrap --mode block --server "python server.py"
+[GUARD] policy: sha256 tool-schema pinning ENABLED
+[GUARD] request/response secret masking ENABLED
+[BLOCK] tools/call -> path traversal (../../.env)
+[BLOCK] tools/list -> tool description drift detected (sha256 mismatch)
+[ALLOW] tools/call -> ./workspace/notes.md
+
+# Verification: 138 passed · Windows + Ubuntu 6-matrix CI · 0 runtime deps`,
+    abl: `$ python scripts/run_study.py   # 8 flagship repos · 884,082 stars · 1,340 units
+[COMPARE] v4.3.0 baseline  ->  v4.4.0 calibrated (identical commit SHAs)
+  security_findings : 2,010  ->  1,966  (-44, -2.2%)
+  sec_block_units   :   208  ->    199  (15.5% -> 14.9%, -4.3%)
+  hardcoded_secret  :    99  ->     55  (-44, -44.4% | units 32 -> 18)
+  ssrf_test_fixture : BLOCK  ->   WARN  (no false-blocking unit tests)
+  true_pos_retained :   4/4  ->    4/4  (100% recall on reviewed patterns)`,
+  };
+
+  const FALLBACK_REPOS = [
+    { repo: "obra/superpowers", stars: 341057, units_scanned: 15, sec_pass_count: 10, sec_block_count: 3 },
+    { repo: "anthropics/skills", stars: 210024, units_scanned: 20, sec_pass_count: 8, sec_block_count: 7 },
+    { repo: "modelcontextprotocol/servers", stars: 93021, units_scanned: 18, sec_pass_count: 8, sec_block_count: 10 },
+    { repo: "ComposioHQ/awesome-claude-skills", stars: 81947, units_scanned: 400, units_capped: true, sec_pass_count: 391, sec_block_count: 6 },
+    { repo: "wshobson/agents", stars: 43967, units_scanned: 186, sec_pass_count: 130, sec_block_count: 53 },
+    { repo: "github/awesome-copilot", stars: 42284, units_scanned: 400, units_capped: true, sec_pass_count: 302, sec_block_count: 79 },
+    { repo: "PatrickJS/awesome-cursorrules", stars: 41259, units_scanned: 257, sec_pass_count: 238, sec_block_count: 19 },
+    { repo: "openai/skills", stars: 30523, units_scanned: 44, sec_pass_count: 5, sec_block_count: 22 },
+  ];
+
+  const I18N = {
+    en: {
+      btnLang: "KR",
+      navResearch: "Research",
+      navTools: "Tools",
+      navAblation: "Ablation",
+      navCtf: "Offensive & CTF",
+      navAbout: "About",
+      eyebrow: "INFOSEC RESEARCHER // CHOSUN UNIVERSITY · @AIOADAA",
+      heroTitle: 'dohyeon2233 — <span>AI Agent &amp; MCP</span> Security.',
+      heroLead:
+        '<strong>Dohyeon Kim</strong> · B.S. student in <strong>Dept. of Information Security, Chosun University</strong>. Building reproducible static &amp; runtime security tooling, running empirical measurements on open-source agent ecosystems, and practicing offensive vulnerability analysis.',
+      ctaStudy: "Empirical Study 2027 ↗",
+      ctaScanner: "Try Static Scanner ↗",
+      ctaRuntime: "Try MCP Guard ↗",
+      ctaContact: "Contact & Bio",
+      kpi1: "Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)",
+      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (138) · 0 runtime deps",
+      kpi3: "hardcoded-secret FP reduction in v4.4.0 (4/4 true patterns retained)",
+      kpi4: "Gwangju InfoSec Center Director's Award (Honam Hackathon · Team 0xDEADBEEF)",
+      termTitle: "Interactive Verification Console",
+      termSub: "Inspect exact reproducible CLI outputs from the live MIT repositories.",
+      projectsTitle: "Security Research & Open-Source Tooling",
+      projectsSub: "Pure security engineering — zero commercial product clutter.",
+      ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
+      ablSub: "Same 8 repositories, identical commit SHAs, 1,340 units, 4,308 files. Zero third-party code executed.",
+      tblHead: "8 Flagship Repositories (v4.4.0 Security-Signal View)",
+      barsHead: "FP-Calibration Impact (v4.3.0 → v4.4.0)",
+      aboutTitle: "Profile & Contact",
+      aboutSub: "Open to security research grants, vulnerability disclosure collaborations, and InfoSec engineering roles.",
+    },
+    ko: {
+      btnLang: "EN",
+      navResearch: "연구 콘솔",
+      navTools: "보안 도구",
+      navAblation: "절제 실험",
+      navCtf: "해킹·CTF",
+      navAbout: "프로필",
+      eyebrow: "INFOSEC RESEARCHER // CHOSUN UNIVERSITY · @AIOADAA",
+      heroTitle: 'dohyeon2233 — <span>AI 에이전트 보안</span> 연구 &amp; 도구.',
+      heroLead:
+        '<strong>김도현 (Dohyeon Kim)</strong> · <strong>조선대학교 정보보안전공</strong>. 판매·상업 페이지를 완전히 분리한 순수 보안 연구 포트폴리오입니다. 정적·런타임 방어 도구 개발, 공개 생태계 실측 연구, 취약점 분석/CTF 활동을 기록합니다.',
+      ctaStudy: "2027 실증 연구 ↗",
+      ctaScanner: "정적 스캐너 체험 ↗",
+      ctaRuntime: "MCP 런타임 가드 ↗",
+      ctaContact: "프로필·연락처",
+      kpi1: "공개 저장소 8곳 총 스타 수 (1,340유닛 · 4,308파일 정적 분석)",
+      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (138) · 무의존성",
+      kpi3: "v4.4.0 hardcoded-secret 오탐 감소 (핵심 패턴 4/4 재현 유지)",
+      kpi4: "2026 호남지역 정보보호 해커톤 광주정보보호지원센터장상 (Team 0xDEADBEEF)",
+      termTitle: "실측 검증 콘솔",
+      termSub: "실제 공개 저장소 CLI 실행·검증 출력을 그대로 확인할 수 있습니다.",
+      projectsTitle: "보안 연구 & 오픈소스 도구",
+      projectsSub: "판매용 앱·외주 견적 없이 순수 보안·연구 결과물만 전시합니다.",
+      ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",
+      ablSub: "동일 커밋 해시 · 1,340유닛 · 4,308파일 대상, 외부 코드 무실행 정적 분석.",
+      tblHead: "8대 플래그십 저장소 (v4.4.0 보안 시그널 기준)",
+      barsHead: "오탐 보정 효과 (v4.3.0 → v4.4.0)",
+      aboutTitle: "프로필 & 연락처",
+      aboutSub: "보안 연구 그랜트, 취약점 분석·대회 협업, 정보보안 엔지니어링 관련 연락 환영합니다.",
+    },
+  };
+
+  function renderTerminal() {
+    const pre = document.getElementById("term-output");
+    if (pre) pre.textContent = SNIPPETS[currentTab] || "";
+  }
+
+  function renderTable(repos) {
+    const tbody = document.getElementById("repo-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    repos.forEach((r) => {
+      const tr = document.createElement("tr");
+      const name = r.units_capped ? `${r.repo}*` : r.repo;
+      const cells = [
+        [name, "mono"],
+        [Number(r.stars).toLocaleString(), "num"],
+        [String(r.units_scanned), "num"],
+        [String(r.sec_pass_count), "num mint-text"],
+        [String(r.sec_block_count), "num"],
+      ];
+      cells.forEach(([txt, cls]) => {
+        const td = document.createElement("td");
+        td.className = cls;
+        td.textContent = txt;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderBars(ablation) {
+    const wrap = document.getElementById("ablation-bars");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const rows = [
+      { label: "Policy/Hygiene share (empty allowlist)", val: "82.4%", pct: 82.4, cls: "amber" },
+      { label: "Default policy BLOCK units", val: "61.9% (829)", pct: 61.9, cls: "coral" },
+      { label: "Security-signal BLOCK (v4.3.0)", val: "15.5% (208)", pct: 15.5, cls: "coral" },
+      { label: "Security-signal BLOCK (v4.4.0)", val: "14.9% (199)", pct: 14.9, cls: "" },
+      { label: "hardcoded-secret reduction (v4.4.0)", val: "-44.4% (99→55)", pct: 44.4, cls: "" },
+      { label: "Reviewed pattern retention (BLOCK)", val: "4/4 (100%)", pct: 100, cls: "" },
+    ];
+    if (ablation && ablation.after_v440) {
+      rows[3].val = `${ablation.after_v440.sec_rates.BLOCK}% (${ablation.after_v440.sec_verdicts.BLOCK})`;
+    }
+    rows.forEach((item) => {
+      const box = document.createElement("div");
+      box.className = "bar-item";
+      const lbl = document.createElement("label");
+      const s1 = document.createElement("span");
+      s1.textContent = item.label;
+      const s2 = document.createElement("span");
+      s2.textContent = item.val;
+      lbl.appendChild(s1);
+      lbl.appendChild(s2);
+      const track = document.createElement("div");
+      track.className = "track";
+      const fill = document.createElement("div");
+      fill.className = `fill ${item.cls}`.trim();
+      fill.style.width = `${item.pct}%`;
+      track.appendChild(fill);
+      box.appendChild(lbl);
+      box.appendChild(track);
+      wrap.appendChild(box);
+    });
+  }
+
+  function applyLang() {
+    const dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (!dict[k]) return;
+      if (k === "heroTitle" || k === "heroLead") {
+        el.innerHTML = dict[k];
+      } else {
+        el.textContent = dict[k];
+      }
+    });
+    const btn = document.getElementById("btn-lang");
+    if (btn) btn.textContent = dict.btnLang;
+    document.documentElement.lang = lang;
+  }
+
+  document.getElementById("btn-lang")?.addEventListener("click", () => {
+    lang = lang === "en" ? "ko" : "en";
+    applyLang();
+  });
+
+  document.querySelectorAll(".term-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".term-tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTab = btn.getAttribute("data-tab") || "sag";
+      renderTerminal();
+    });
+  });
+
+  document.getElementById("btn-copy")?.addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    navigator.clipboard?.writeText(SNIPPETS[currentTab] || "").then(() => {
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    }).catch(() => {});
+  });
+
+  renderTerminal();
+  renderTable(FALLBACK_REPOS);
+  renderBars(null);
+
+  Promise.all([
+    fetch("./data/summary.json").then((r) => (r.ok ? r.json() : null)),
+    fetch("./data/ablation_v430_vs_v440.json").then((r) => (r.ok ? r.json() : null)),
+  ])
+    .then(([sum, abl]) => {
+      if (sum && Array.isArray(sum.repositories)) renderTable(sum.repositories);
+      if (abl) renderBars(abl);
+    })
+    .catch(() => {});
+})();

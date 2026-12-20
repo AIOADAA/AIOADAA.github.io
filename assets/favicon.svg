@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="dohyeon2233">
+  <rect width="64" height="64" rx="14" fill="#0b0e12"/>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#78f7c8" stroke-width="2.5" stroke-opacity="0.7"/>
+  <path d="M18 22l12 10-12 10" fill="none" stroke="#78f7c8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="34" y1="42" x2="48" y2="42" stroke="#78f7c8" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
