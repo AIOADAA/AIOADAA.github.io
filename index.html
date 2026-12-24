@@ -67,8 +67,8 @@
           <div class="wire" aria-hidden="true"></div>
           <div class="node active">
             <small>03 · RUNTIME PROXY</small>
-            <strong>mcp-runtime-guard v0.3.0</strong>
-            <span>stdio JSON-RPC · 85/85 bench</span>
+            <strong>mcp-runtime-guard v0.4.0</strong>
+            <span>stdio JSON-RPC · 85/85 + 37/40</span>
           </div>
         </div>
 
@@ -78,8 +78,8 @@
             <span data-i18n="kpi1">Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)</span>
           </div>
           <div class="kpi">
-            <strong>344+ Tests</strong>
-            <span data-i18n="kpi2">skill-audit-guard (184+15) · mcp-runtime-guard (160) · 0 runtime deps</span>
+            <strong>399+ Tests</strong>
+            <span data-i18n="kpi2">skill-audit-guard (184+15) · mcp-runtime-guard (215+3 xfail) · 0 runtime deps</span>
           </div>
           <div class="kpi">
             <strong>-44.4%</strong>
@@ -106,7 +106,7 @@
           <div class="term-bar">
             <div class="term-tabs" role="tablist">
               <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.4.0</button>
-              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.3.0</button>
+              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.4.0</button>
               <button type="button" class="term-tab" data-tab="abl">empirical-ablation</button>
             </div>
             <span class="mono" style="font-size:12px;color:var(--mute);">offline · static · MIT</span>
@@ -129,7 +129,7 @@
             <span class="tag">RESEARCH · DEC 2026 SNAPSHOT</span>
             <h3>How Policy Choices Change Static Alerts in AI Agent Bundles</h3>
             <p data-i18n="p1Desc">Purposive static-only audit of 1,340 units (4,308 files) across 8 flagship open-source repositories (884,082 stars). Documents empty-allowlist policy dominance (82.4%), qualitative n=30 failure modes, and a reproducible v4.3.0 → v4.4.0 ablation with full Threats to Validity.</p>
-            <div class="card-meta">Python · Reproducible SHA Manifest · EN/KO Reports · 3/3 Integrity Tests</div>
+            <div class="card-meta">Python · Reproducible SHA Manifest · Reconciled -44 Diff · Blind Review 30 · 6/6 Tests</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-security-study-2027" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./research/empirical-study-2027/">Interactive Explorer ↗</a>
@@ -148,10 +148,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V0.3.0</span>
+            <span class="tag">OPEN SOURCE · MIT · V0.4.0</span>
             <h3>mcp-runtime-guard</h3>
-            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, path traversal checks, plaintext &amp; Base64 secret blocking/masking, defensive-prose/emoji-ZWJ awareness, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17ms).</p>
-            <div class="card-meta">160 Tests · 85/85 Runtime Bench · 6-Matrix Win/Ubuntu CI · Zero Runtime Dependencies</div>
+            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device path blocking, split-block secret detection, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17ms).</p>
+            <div class="card-meta">215 Passed (3 XFail) · 85/85 Runtime Bench · 40-Case Contract Eval · Zero Runtime Deps</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-runtime-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./mcp-runtime/">Live Simulator ↗</a>
