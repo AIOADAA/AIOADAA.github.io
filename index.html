@@ -55,7 +55,7 @@
         <div class="pipeline" aria-label="Security architecture pipeline">
           <div class="node active">
             <small>01 · PRE-INSTALL</small>
-            <strong>skill-audit-guard v4.5.1</strong>
+            <strong>skill-audit-guard v4.5.2</strong>
             <span>70 rules · AST / Shell / JS / MCP</span>
           </div>
           <div class="wire" aria-hidden="true"></div>
@@ -67,7 +67,7 @@
           <div class="wire" aria-hidden="true"></div>
           <div class="node active">
             <small>03 · RUNTIME PROXY</small>
-            <strong>mcp-runtime-guard v0.4.3</strong>
+            <strong>mcp-runtime-guard v0.4.4</strong>
             <span>stdio JSON-RPC · 85/85 + 37/40</span>
           </div>
         </div>
@@ -78,8 +78,8 @@
             <span data-i18n="kpi1">Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)</span>
           </div>
           <div class="kpi">
-            <strong>408+ Tests</strong>
-            <span data-i18n="kpi2">skill-audit-guard (190+15) · mcp-runtime-guard (218+3 xfail) · 0 runtime deps</span>
+            <strong>410+ Tests</strong>
+            <span data-i18n="kpi2">skill-audit-guard (191+15) · mcp-runtime-guard (219+3 xfail) · 0 runtime deps</span>
           </div>
           <div class="kpi">
             <strong>-44.4%</strong>
@@ -105,8 +105,8 @@
         <div class="terminal">
           <div class="term-bar">
             <div class="term-tabs" role="tablist">
-              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.5.1</button>
-              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.4.3</button>
+              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.5.2</button>
+              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.4.4</button>
               <button type="button" class="term-tab" data-tab="abl">empirical-ablation</button>
             </div>
             <span class="mono" style="font-size:12px;color:var(--mute);">offline · static · MIT</span>
@@ -137,10 +137,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V4.5.1</span>
+            <span class="tag">OPEN SOURCE · MIT · V4.5.2</span>
             <h3>skill-audit-guard</h3>
             <p data-i18n="p2Desc">Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 70 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with data-flow-aware JS precision, --autofix, SARIF 2.1.0, CycloneDX SBOM, and a 6-tool MCP server.</p>
-            <div class="card-meta">70 Rules · 190+15 Tests · Audit_A+B Hardened · Ruff 0 · Py 3.11–3.13 CI</div>
+            <div class="card-meta">70 Rules · 191+15 Tests · Audit_A+B Hardened · Ruff 0 · Py 3.11–3.13 CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/skill-audit-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./scanner/">Browser Scanner ↗</a>
@@ -148,10 +148,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V0.4.3</span>
+            <span class="tag">OPEN SOURCE · MIT · V0.4.4</span>
             <h3>mcp-runtime-guard</h3>
-            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device &amp; realpath symlink containment, error-response &amp; split-block secret detection, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17ms).</p>
-            <div class="card-meta">218 Passed (1 Skip, 3 XFail) · 85/85 Bench · 40-Case Eval · Zero Runtime Deps</div>
+            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device &amp; realpath symlink containment, error-response &amp; linear split-block defense, file:// URI checks, and 85-case benchmark (55/55 deny · 0/30 FP).</p>
+            <div class="card-meta">219 Passed (1 Skip, 3 XFail) · 85/85 Bench · 40-Case Eval · Zero Runtime Deps</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-runtime-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./mcp-runtime/">Live Simulator ↗</a>
