@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="dohyeon2233 — Dohyeon Kim | Information Security &amp; AI Agent Security" />
-  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.5.3, mcp-runtime-guard v0.4.4, agent-audit-kit v1.1.1, mcp-redteam-bench v1.0.0, and 2026 Honam InfoSec Hackathon Award." />
+  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), Dual-Model Cohen's κ (0.7959 / binary 1.0000), skill-audit-guard v4.5.3, mcp-runtime-guard v0.4.4, agent-audit-kit v2.0.0, mcp-redteam-bench v1.0.0." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -130,7 +130,7 @@
             <span class="tag">RESEARCH · DEC 2026 SNAPSHOT</span>
             <h3>How Policy Choices Change Static Alerts in AI Agent Bundles</h3>
             <p data-i18n="p1Desc">Purposive static-only audit of 1,340 units (4,308 files) across 8 flagship open-source repositories (884,082 stars). Documents empty-allowlist policy dominance (82.4%), qualitative n=30 failure modes, and a reproducible v4.3.0 → v4.4.0 ablation with full Threats to Validity.</p>
-            <div class="card-meta">Python · SHA-256 Manifest · Reconciled -44 Diff · Blind Review 30 · 7/7 Tests</div>
+            <div class="card-meta">Python · SHA-256 Manifest · Reconciled -44 Diff · Dual-Model κ=0.7959 (bin 1.000) · 10/10 Tests</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-security-study-2027" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./research/empirical-study-2027/">Interactive Explorer ↗</a>
@@ -171,10 +171,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V1.1.1</span>
+            <span class="tag">OPEN SOURCE · MIT · V2.0.0</span>
             <h3>agent-audit-kit</h3>
-            <p>Zero-dependency offline security audit report generator combining static workspace inspection and MCP config verification into print-to-PDF HTML (KO/EN) and SARIF 2.1.0 outputs with automatic secret redaction, strict proxy verification, and symlink-escape blocking.</p>
-            <div class="card-meta">v1.1.1 · KO/EN HTML + SARIF 2.1.0 · Symlink-Safe · Zero Runtime Deps</div>
+            <p>Zero-dependency offline security audit CLI mapping findings to OWASP Agentic Top 10 (ASI01–ASI10) with strict proxy/npx/Docker checks, --fail-on CI gates, --baseline diff mode, --probe-sandbox offline matrix, KO/EN print-to-PDF HTML, and SARIF 2.1.0.</p>
+            <div class="card-meta">v2.0.0 · OWASP ASI01–10 · 12 Tests · Ruff 0 · Audit-Hardened</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-audit-kit" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./audit-kit/">Live Grader ↗</a>
