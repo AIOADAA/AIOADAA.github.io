@@ -23,7 +23,7 @@
   const SNIPPETS = {
     sag: `$ skill-audit-guard audit ./untrusted-skill --format json
 {
-  "scanner": "skill-audit-guard v4.4.0",
+  "scanner": "skill-audit-guard v4.5.3",
   "rules": 70,
   "mode": "static-only, offline, non-executing",
   "verdict": "BLOCK",
@@ -32,7 +32,7 @@
 }
 
 # Test & benchmark verification
-# 184 passed + 15 subtests · 40/40 benchmark suites · Ruff 0 errors`,
+# 194 passed + 15 subtests · Ruff 0 errors · 0/83 skills BLOCK`,
     mrg: `$ mcp-runtime-guard wrap --mode block --server "python server.py"
 [GUARD] policy: sha256 tool-schema pinning ENABLED
 [GUARD] request/response secret masking ENABLED
@@ -40,8 +40,8 @@
 [BLOCK] tools/list -> tool description drift detected (sha256 mismatch)
 [ALLOW] tools/call -> ./workspace/notes.md
 
-# Verification: 160 passed · 85/85 adversarial bench (55/55 deny, 0/30 false blocks)
-# Latency delta (500 pairs): 32B p50 0.173ms · 4KB p50 0.409ms · 0 runtime deps`,
+# Verification: 219 passed, 1 skipped, 3 xfailed · 85/85 bench (55/55 deny, 0/30 FP)
+# mcp-redteam-bench v1.0.0: 45/45 TP, 5/5 TN, F1=1.0000 · p50 0.07ms · 0 runtime deps`,
     abl: `$ python scripts/run_study.py   # 8 flagship repos · 884,082 stars · 1,340 units
 [COMPARE] v4.3.0 baseline  ->  v4.4.0 calibrated (identical commit SHAs)
   security_findings : 2,010  ->  1,966  (-44, -2.2%)
@@ -82,7 +82,7 @@
       ctaRuntime: "Try MCP Guard ↗",
       ctaContact: "Contact & Bio",
       kpi1: "Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)",
-      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (160) · 0 runtime deps",
+      kpi2: "skill-audit-guard (194+15) · mcp-runtime-guard (219+3 xfail) · 0 runtime deps",
       kpi3: "hardcoded-secret matches fell 99→55 in v4.4.0 (4/4 reviewed patterns retained)",
       kpi4: "Gwangju InfoSec Center Director's Award (Honam Hackathon · Team 0xDEADBEEF)",
       termTitle: "Interactive Verification Console",
@@ -151,7 +151,7 @@
       ctaRuntime: "MCP 런타임 가드 ↗",
       ctaContact: "프로필·연락처",
       kpi1: "공개 저장소 8곳 총 스타 수 (1,340유닛 · 4,308파일 정적 분석)",
-      kpi2: "skill-audit-guard (184+15) · mcp-runtime-guard (160) · 무의존성",
+      kpi2: "skill-audit-guard (194+15) · mcp-runtime-guard (219+3 xfail) · 무의존성",
       kpi3: "v4.4.0 hardcoded-secret 탐지 99→55건 감소 (핵심 패턴 4/4 유지)",
       kpi4: "2026 호남지역 정보보호 해커톤 광주정보보호지원센터장상 (Team 0xDEADBEEF)",
       termTitle: "실측 검증 콘솔",

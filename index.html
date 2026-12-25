@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="dohyeon2233 — Dohyeon Kim | Information Security &amp; AI Agent Security" />
-  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.4.0, mcp-runtime-guard v0.2.0, and 2026 Honam Information Security Hackathon Award." />
+  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.5.3, mcp-runtime-guard v0.4.4, agent-audit-kit v1.1.1, mcp-redteam-bench v1.0.0, and 2026 Honam InfoSec Hackathon Award." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -49,13 +49,14 @@
           <a href="https://github.com/AIOADAA/agent-security-study-2027" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ctaStudy">Empirical Study 2027 ↗</a>
           <a href="./scanner/" class="btn" data-i18n="ctaScanner">Try Static Scanner ↗</a>
           <a href="./mcp-runtime/" class="btn" data-i18n="ctaRuntime">Try MCP Guard ↗</a>
+          <a href="./audit-kit/" class="btn">Try Audit Kit ↗</a>
           <a href="#about" class="btn" data-i18n="ctaContact">Contact &amp; Bio</a>
         </div>
 
         <div class="pipeline" aria-label="Security architecture pipeline">
           <div class="node active">
             <small>01 · PRE-INSTALL</small>
-            <strong>skill-audit-guard v4.5.2</strong>
+            <strong>skill-audit-guard v4.5.3</strong>
             <span>70 rules · AST / Shell / JS / MCP</span>
           </div>
           <div class="wire" aria-hidden="true"></div>
@@ -78,8 +79,8 @@
             <span data-i18n="kpi1">Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)</span>
           </div>
           <div class="kpi">
-            <strong>410+ Tests</strong>
-            <span data-i18n="kpi2">skill-audit-guard (191+15) · mcp-runtime-guard (219+3 xfail) · 0 runtime deps</span>
+            <strong>413+ Tests</strong>
+            <span data-i18n="kpi2">skill-audit-guard (194+15) · mcp-runtime-guard (219+3 xfail) · 0 runtime deps</span>
           </div>
           <div class="kpi">
             <strong>-44.4%</strong>
@@ -105,7 +106,7 @@
         <div class="terminal">
           <div class="term-bar">
             <div class="term-tabs" role="tablist">
-              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.5.2</button>
+              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.5.3</button>
               <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.4.4</button>
               <button type="button" class="term-tab" data-tab="abl">empirical-ablation</button>
             </div>
@@ -137,10 +138,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V4.5.2</span>
+            <span class="tag">OPEN SOURCE · MIT · V4.5.3</span>
             <h3>skill-audit-guard</h3>
             <p data-i18n="p2Desc">Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 70 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with data-flow-aware JS precision, --autofix, SARIF 2.1.0, CycloneDX SBOM, and a 6-tool MCP server.</p>
-            <div class="card-meta">70 Rules · 191+15 Tests · Audit_A+B Hardened · Ruff 0 · Py 3.11–3.13 CI</div>
+            <div class="card-meta">70 Rules · 194+15 Tests · Audit_A+B &amp; Redteam Hardened · Ruff 0 · Py 3.11–3.13 CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/skill-audit-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./scanner/">Browser Scanner ↗</a>
@@ -178,6 +179,17 @@
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-audit-kit" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./audit-kit/">Live Grader ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/agent-audit-kit/blob/main/case_studies/CASE_STUDIES_KR_EN.md" target="_blank" rel="noopener noreferrer">Scenario Demos ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="tag">BENCHMARK · MIT · V1.0.0</span>
+            <h3>mcp-redteam-bench</h3>
+            <p>Deterministic, offline 120-case synthetic OWASP Agentic &amp; MCP adversarial suite evaluating skill-audit-guard v4.5.3, mcp-runtime-guard v0.4.4, and agent-audit-kit v1.1.1 with honest failure tracking and live multi-repo GitHub Actions CI.</p>
+            <div class="card-meta">120 Synthetic Cases · F1 0.9952 · Precision 100% · 0 FP · p50 0.08ms</div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench/blob/main/results/SCOREBOARD.md" target="_blank" rel="noopener noreferrer">Scoreboard ↗</a>
             </div>
           </article>
         </div>
