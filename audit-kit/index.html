@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agent Audit Kit — Live Browser Grader · dohyeon2233</title>
+  <meta name="description" content="Zero-server client-side AI agent &amp; MCP configuration security grader with Risk Grade A–F, OWASP/CWE mapping, auto-redaction, and 1-click Print-to-PDF." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <link rel="canonical" href="https://aioadaa.github.io/audit-kit/" />
+  <link rel="icon" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="./audit-kit.css" />
+  <script defer src="./audit-kit.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../"><b>&gt;_</b>dohyeon2233</a>
+      <nav>
+        <a href="../scanner/">Static scanner</a>
+        <a href="../mcp-runtime/">Runtime guard</a>
+        <a href="./" aria-current="page">Audit Kit</a>
+        <a href="../research/empirical-study-2027/">Research</a>
+      </nav>
+      <a class="btn" href="https://github.com/AIOADAA/agent-audit-kit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">AGENT-AUDIT-KIT v1.1.1 · ZERO-SERVER · MIT</div>
+        <h1>Interactive Security Grader<span>.</span></h1>
+        <p class="sub">Paste a synthetic <code>mcp_config.json</code> or <code>SKILL.md</code> to compute an instant Risk Grade (A–F), OWASP/CWE summary, and printable PDF report — 100% locally in your browser.</p>
+      </div>
+      <div class="grade-card" id="grade-card">
+        <div class="grade" id="grade-letter">A</div>
+        <div class="score" id="grade-score">Score 100 / 100</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="presets" role="group" aria-label="Sample inputs">
+        <button type="button" class="btn preset" data-preset="clean">Clean MCP Config</button>
+        <button type="button" class="btn preset" data-preset="misconfig">Unpinned + Root Mount</button>
+        <button type="button" class="btn preset" data-preset="skill">Injection + Secret</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-scan">Run Audit →</button>
+        <button type="button" class="btn" id="btn-print">Print / PDF</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <label class="panel-label" for="audit-input">01 · Synthetic Input (Never paste real credentials)</label>
+      <textarea id="audit-input" spellcheck="false" autocomplete="off" rows="11"></textarea>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><small>Findings</small><strong id="kpi-total">0</strong></div>
+      <div class="kpi"><small>Critical</small><strong class="crit" id="kpi-crit">0</strong></div>
+      <div class="kpi"><small>High</small><strong class="high" id="kpi-high">0</strong></div>
+      <div class="kpi"><small>Medium</small><strong class="med" id="kpi-med">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-label">02 · Detailed Findings (All Secrets Auto-Redacted)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Severity</th><th>Finding / Standards</th><th>Redacted Evidence</th><th>Recommended Fix</th></tr>
+          </thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Offline browser demo mirroring the deterministic checks in <code>agent-audit-kit v1.1.1</code>. No data leaves this tab (`connect-src 'none'`).
+    </footer>
+  </main>
+</body>
+</html>
