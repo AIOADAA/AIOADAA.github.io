@@ -76,6 +76,10 @@ function runAudit() {
 
   const card = document.getElementById("grade-card");
   card.style.background = gradeColor(grade);
+  card.classList.remove("pulse");
+  void card.offsetWidth;
+  card.classList.add("pulse");
+  window.setTimeout(() => card.classList.remove("pulse"), 180);
   document.getElementById("grade-letter").textContent = grade;
   document.getElementById("grade-score").textContent = `Score ${score} / 100`;
 
