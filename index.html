@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="dohyeon2233 — Dohyeon Kim | Information Security &amp; AI Agent Security" />
-  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), n=100 3-Model Fleiss κ (0.2629 / bin 0.5011), skill-audit-guard v4.5.3, mcp-runtime-guard v0.5.0, agent-audit-kit v2.0.0, mcp-redteam-bench v2.0.0." />
+  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), n=100 3-Model Fleiss κ (0.2629 / bin 0.5011), skill-audit-guard v4.6.0, mcp-runtime-guard v0.5.0, agent-audit-kit v2.0.0, mcp-redteam-bench v2.1.0." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -56,8 +56,8 @@
         <div class="pipeline" aria-label="Security architecture pipeline">
           <div class="node active">
             <small>01 · PRE-INSTALL</small>
-            <strong>skill-audit-guard v4.5.3</strong>
-            <span>70 rules · AST / Shell / JS / MCP</span>
+            <strong>skill-audit-guard v4.6.0</strong>
+            <span>74 rules · AST Taint / SR-09 / MCP</span>
           </div>
           <div class="wire" aria-hidden="true"></div>
           <div class="node">
@@ -106,7 +106,7 @@
         <div class="terminal">
           <div class="term-bar">
             <div class="term-tabs" role="tablist">
-              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.5.3</button>
+              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.6.0</button>
               <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.5.0</button>
               <button type="button" class="term-tab" data-tab="abl">empirical-ablation</button>
             </div>
@@ -138,10 +138,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V4.5.3</span>
+            <span class="tag">OPEN SOURCE · MIT · V4.6.0</span>
             <h3>skill-audit-guard</h3>
             <p data-i18n="p2Desc">Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 70 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with data-flow-aware JS precision, --autofix, SARIF 2.1.0, CycloneDX SBOM, and a 6-tool MCP server.</p>
-            <div class="card-meta">70 Rules · 194+15 Tests · Audit_A+B &amp; Redteam Hardened · Ruff 0 · Py 3.11–3.13 CI</div>
+            <div class="card-meta">74 Rules · 375+15 Tests · AST Taint &amp; SR-09 · Ruff 0 · Py 3.11–3.13 CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/skill-audit-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./scanner/">Browser Scanner ↗</a>
@@ -186,7 +186,7 @@
             <span class="tag">BENCHMARK · MIT · V1.0.0</span>
             <h3>mcp-redteam-bench</h3>
             <p>Deterministic, offline 250-case OWASP Agentic &amp; MCP adversarial suite (120 core regression + 80 hard-benign + 50 locked holdout) with Wilson/bootstrap/McNemar stats (<code>eval_stats.py</code>) and live multi-repo GitHub Actions CI.</p>
-            <div class="card-meta">250 Cases (v2.0.0) · Core F1 0.9952 · Wilson/Bootstrap/McNemar Stats · Live CI</div>
+            <div class="card-meta">250 Cases (v2.1.0) · Core 120/120 (F1 1.0000) · Blind 130 (FPR 10.0% / Rec 24.0%) · Live CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench/blob/main/results/SCOREBOARD.md" target="_blank" rel="noopener noreferrer">Scoreboard ↗</a>
