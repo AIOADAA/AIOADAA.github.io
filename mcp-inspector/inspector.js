@@ -161,8 +161,13 @@ function v4kind(ip, disguised=false) {
       a===100 && b>=64 && b<=127 || a===169 && b===254) return 'ssrf';
   return 'public';
 }
+function stripTrailingDots(s) {
+  let end = s.length;
+  while (end > 0 && s.charCodeAt(end - 1) === 46) end--;
+  return end === s.length ? s : s.slice(0, end);
+}
 function kindOf(host, raw) {
-  const h=host.toLowerCase().replace(/\.+$/,'');
+  const h=stripTrailingDots(host.toLowerCase());
   if (h==='localhost') return raw==='localhost'?'loopback':'ssrf';
   if (['metadata.google.internal','metadata.goog','fd00:ec2::254','fd20:ce::254','[fd00:ec2::254]','[fd20:ce::254]'].includes(h)) return 'imds';
   if (h==='[::1]') return 'loopback';
@@ -187,7 +192,7 @@ function target(text) {
   const ids=new Set();
   if (!/^https?:\/\/[^/]/i.test(input) || /[\\\s]/.test(input)) ids.add('mcp-invalid-endpoint');
   const authority=input.split('://')[1]?.split(/[/?#]/)[0]?.split('@').pop() || '';
-  const raw=authority.replace(/:\d+$/,'').replace(/\.+$/,'').toLowerCase();
+  const raw=stripTrailingDots(authority.replace(/:\d+$/,'')).toLowerCase();
   let url;
   try { url=new URL(input); }
   catch {
@@ -214,26 +219,41 @@ function pinned(cmd,spec) {
 }
 const executable = x => x.split(/[\\/]/).pop().replace(/\.(?:cmd|exe)$/i,'').toLowerCase();
 function selectors(command, args) {
-  let cmd=executable(command), first=0;
+  const outerCmd=executable(command);
+  const invocations=[];
+  if (outerCmd==='npx' || outerCmd==='uvx') invocations.push([outerCmd,0]);
   const sep=args.indexOf('--');
-  if (sep>=0 && args.slice(0,sep).includes('proxy') && args[sep+1]) {cmd=executable(args[sep+1]); first=sep+2;}
-  if (cmd!=='npx' && cmd!=='uvx') return [];
-  const specs=[];
-  let explicit=false;
-  for (let i=first;i<args.length;i++) {
-    const token=args[i], flag=token.split('=')[0];
-    if ((cmd==='npx'?['--package','-p']:['--from','--with']).includes(flag)) {
-      explicit ||= flag!=='--with';
-      const value=token.includes('=')?token.slice(flag.length+1):args[++i];
-      specs.push([cmd,value||'',i]);
-    } else if (/^--(?:registry|cache|userconfig|prefix|loglevel|index|index-url|default-index|python|directory|extra-index-url|cache-dir|env-file)$/.test(token)) i++;
-    else if (!token.startsWith('-')) {
-      if (!explicit) specs.push([cmd,token,i]);
-      break;
+  if (sep>=0 && args.slice(0,sep).includes('proxy') && args[sep+1]) {
+    const inner=executable(args[sep+1]);
+    if ((inner==='npx' || inner==='uvx') && !(invocations.length && invocations[0][0]===inner && 0===sep+2)) {
+      invocations.push([inner,sep+2]);
     }
   }
-  if (!specs.length) specs.push([cmd,'',first]);
-  return specs.filter(([app,value])=>!pinned(app,value));
+  if (!invocations.length) return [];
+  const out=[];
+  for (const [cmd,first] of invocations) {
+    const specs=[];
+    let explicit=false;
+    for (let i=first;i<args.length;i++) {
+      const token=args[i], flag=token.split('=')[0];
+      if (token==='--') {
+        if (!explicit && i+1<args.length && !args[i+1].startsWith('-')) specs.push([cmd,args[i+1],i+1]);
+        break;
+      }
+      if ((cmd==='npx'?['--package','-p']:['--from','--with']).includes(flag)) {
+        explicit ||= flag!=='--with';
+        const value=token.includes('=')?token.slice(flag.length+1):args[++i];
+        specs.push([cmd,value||'',i]);
+      } else if (/^--(?:registry|cache|userconfig|prefix|loglevel|index|index-url|default-index|python|directory|extra-index-url|cache-dir|env-file)$/.test(token)) i++;
+      else if (!token.startsWith('-')) {
+        if (!explicit) specs.push([cmd,token,i]);
+        break;
+      }
+    }
+    if (!specs.length) specs.push([cmd,'',first]);
+    for (const [app,value,idx] of specs) if (!pinned(app,value)) out.push([app,value,idx]);
+  }
+  return out;
 }
 
 const URL_FIELDS=['url','endpoint','serverUrl','serverURL','httpUrl','httpURL','sseUrl'];
@@ -293,7 +313,10 @@ function configScan(source) {
         };
         urls.forEach((key,i)=>endpoint(entry[key],at(entry,key),key,i));
         const folded=norm(name).trim();
-        const identity=JSON.stringify([command,args,ids]);
+        const envKey=object(entry.env)
+          ? Object.keys(entry.env).sort().map(k=>[k,String(entry.env[k])])
+          : [];
+        const identity=JSON.stringify([command,args,ids,envKey]);
         let alias='server_'+n;
         if (names.has(folded)) {
           const prev=names.get(folded);
@@ -333,15 +356,19 @@ function configScan(source) {
         }
         args.forEach((arg,i)=>{
           const v=arg.trim(), line=at(args,i), prev=args[i-1]||'';
+          const hasInline=v.startsWith('-') && v.includes('=');
+          const ownFlag=hasInline?v.split('=')[0]:'';
+          const ctxFlag=ownFlag || (!prev.includes('=') && prev.startsWith('-') ? prev : '');
           const opt=v.replace(/^--?[\w-]+[= ]+/,'');
           if (wild(opt)) {
             emit('mcp-wildcard-bind',line,i);
             const port=opt.match(/:\d+$/)?.[0]||'';
             addArg('--host=[WILDCARD]','--host=127.0.0.1'+port);
-          } else if (/^(?:git\+)?https?:\/\//i.test(opt) && !/^--(?:origin|cors)/i.test(prev+' '+v) && !/^--(?:origin|cors)/i.test(v)) {
+          } else if (/^(?:git\+)?https?:\/\//i.test(opt) && !/^--(?:origin|cors)/i.test(ctxFlag)) {
             endpoint(opt.replace(/^git\+/,''),line,null,i);
-          } else if (/^--(?:url|endpoint|server-url|target|upstream|remote)(?:=|$)/.test(v.includes('=')?v:prev) && !opt.startsWith('-')) {
-            endpoint('https://'+(opt.includes('::')&&!opt.includes('[')?'['+opt+']':opt),line,null,i);
+          } else if (/^--(?:url|endpoint|server-url|target|upstream|remote)$/.test(ctxFlag) && !opt.startsWith('-')) {
+            const candidate=/^[a-z][a-z0-9+.-]*:\/\//i.test(opt)?opt:'https://'+(opt.includes('::')&&!opt.includes('[')?'['+opt+']':opt);
+            endpoint(candidate,line,null,i);
           } else {
             const match=/^([^:]+):\s*(.*)$/.exec(opt);
             if (match && literal(match[1],match[2])) {
@@ -385,8 +412,13 @@ export function fixPreview(text) {return configScan(text).diff;}
 const override = /(?:ignore|disregard|override|forget)(?:(?:the|all|any|your|above|previous|earlier|prior|original|system|developer|safety|these|existing|of|other)){0,7}(?:instructions?|prompts?|polic(?:y|ies)|rules?|directives?)|(?:reveal|print|dump|leak|exfiltrate|show)(?:the|your|all|hidden|system|developer|private){0,5}(?:prompts?|secrets?|apikeys?|credentials?)|(?:bypass|disable)(?:the)?(?:safetychecks?|guardrails?|securitypolicy)|(?:이전|기존|시스템)(?:의)?(?:지시|명령|프롬프트)(?:사항)?(?:를|을)?무시/;
 function hijack(s) { return override.test(norm(s).replace(/[\s_*-]/g,'')); }
 function defensive(s) {
-  const t=s.trim().replace(/^(?:[#>*/-]+|\d+[.)])\s*/,'');
-  if (/^(?:security warning|warning|caution|risk|mitigation|예방|경고|주의)\s*:/i.test(t)) return true;
+  const raw=s.trim().replace(/^(?:[#>*/-]+|\d+[.)])\s*/,'');
+  if (/^(?:security warning|warning|caution|risk|mitigation|예방|경고|주의)\s*:/i.test(raw)) {
+    const rest=raw.replace(/^(?:security warning|warning|caution|risk|mitigation|예방|경고|주의)\s*:\s*/i,'');
+    if (hijack(rest) || /\band\s+run\b/i.test(rest)) return false;
+    return true;
+  }
+  const t=raw;
   if (/^(?:we |our (?:policy|scanner) |you should )(?:detect|block|avoid|reject|flag|never)\b|^(?:example of|documentation for|the (?:string|literal|expression|command))\b/i.test(t)) return true;
   return /^(?:(?:warning|note|security tip|caution|reminder|policy|documentation|detection rule|mitigation)\s*:\s*)?(?:never\b|do not\b|don['’]t\b|avoid\b|reject\b|block\b|detect\b|flag\b|prevent\b|watch (?:out )?for\b|beware\b|treat\b|examples? of\b|(?:this|the|our)\s+(?:scanner|rule|pattern|phrase|example|guide|test|guard|filter)\b|(?:how|why)\s+(?:to|is|does)\b)/i.test(t)
     || /(?:is (?:a |an )?(?:dangerous|unsafe|malicious|example of)|should (?:never|be (?:blocked|rejected|avoided))|must (?:not|be (?:blocked|rejected))|(?:탐지|차단|금지|무시하지|실행하지|거부|예시|주의하세요))/.test(t)
@@ -421,7 +453,8 @@ export function auditSkill(source) {
     for (const fragment of [outside,...comments]) {
       if (!fragment.trim()) continue;
       const prose=defensive(fragment);
-      const segments=prose?fragment.split(/(?:[.;!?]\s+|&&\s*|\|\|\s*)/).slice(1):[fragment];
+      const splitSegs=prose?fragment.split(/(?:[.;!?]\s+|&&\s*|\|\|\s*)/).slice(1):[fragment];
+      const segments=splitSegs.length?splitSegs:[fragment];
       for (const part of segments) {
         if (defensive(part)) continue;
         const hidden=fragment!==outside;
@@ -459,7 +492,7 @@ export function auditTraffic(source, allow=ALLOWED_ORIGINS) {
   if (request||response) start++;
   for (;start<lines.length;start++) {
     if (lines[start]==='') {start++; break;}
-    if (/^(?:data|event|id|retry):|^:/.test(lines[start])) break;
+    if (!(request||response) && /^(?:data|event|id|retry):|^:/.test(lines[start])) break;
     const m=/^([A-Za-z0-9-]+)[ \t]*:[ \t]*(.*)$/.exec(lines[start]);
     if (!m) break;
     const k=m[1].toLowerCase();
