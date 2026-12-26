@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="dohyeon2233 — Dohyeon Kim | Information Security &amp; AI Agent Security" />
-  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.7.0 (-36.5% security findings, -23.6% BLOCK vs v4.3), 3,600 blind 3-model proxy judgments (v4.6 n=600 κ=0.6113, v4.7 n=600 κ=0.5905 / bin κ=0.6643), Dual-Key Audits 200 confirmed defects (Waves 1–5), 8 public MIT repos." />
+  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.8.0 (-36.5% security findings, -23.6% BLOCK vs v4.3), 3,600 blind 3-model proxy judgments (v4.6 n=600 κ=0.6113, v4.7 n=600 κ=0.5905 / bin κ=0.6643), Dual-Key Audits 200 confirmed defects (Waves 1–5), 8 public MIT repos." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -79,8 +79,8 @@
             <span data-i18n="kpi1">Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)</span>
           </div>
           <div class="kpi">
-            <strong>1,600+ Tests</strong>
-            <span data-i18n="kpi2">8 public repos: sag (401+15) · mrg (283+112) · aak (175) · bench v2.4 (291+9) · action (132) · sgc v1.1 (234) · inspector (84) · Dual-Key 200 defects</span>
+            <strong>1,608+ Tests</strong>
+            <span data-i18n="kpi2">8 public repos: sag v4.8 (404+15) · mrg v0.6 (286+112) · aak v2.2 (177) · bench v2.4 (291+9) · action (132) · sgc v1.1 (234) · inspector (84) · Dual-Key 200 defects</span>
           </div>
           <div class="kpi">
             <strong>-44.4%</strong>
@@ -138,10 +138,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V4.7.0</span>
+            <span class="tag">OPEN SOURCE · MIT · V4.8.0</span>
             <h3>skill-audit-guard</h3>
-            <p data-i18n="p2Desc">Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 74 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with closed-loop v4.7.0 empirical FP calibration (-36.5% security findings, -23.6% BLOCK vs v4.3), binary asset magic-byte guard, XML xmlns exemption, AST taint tracking, SR-09 comment guard, SARIF 2.1.0, and a 6-tool MCP server.</p>
-            <div class="card-meta">74 Rules · 401+15 Tests · v4.7.0 Calibrated · Binary/xmlns Fixed · Ruff 0</div>
+            <p data-i18n="p2Desc">Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 74 built-in rules plus v4.8.0 clean-room finite-set {C,S,U} local AST taint, executable-identifier spoof defense, and trusted-region directive checks; closed-loop v4.7.0 empirical FP calibration (-36.5% security findings, -23.6% BLOCK vs v4.3), SARIF 2.1.0, and a 6-tool MCP server.</p>
+            <div class="card-meta">74 Rules · 404+15 Tests · v4.8.0 Clean-Room Taint/Spoof/Region · Ruff 0</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/skill-audit-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./scanner/">Browser Scanner ↗</a>
@@ -149,10 +149,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V0.5.0</span>
+            <span class="tag">OPEN SOURCE · MIT · V0.6.0</span>
             <h3>mcp-runtime-guard</h3>
-            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device &amp; realpath symlink containment, error-response &amp; linear split-block defense, file:// URI checks, and 85-case benchmark (55/55 deny · 0/30 FP).</p>
-            <div class="card-meta">283 Passed (112 Subtests, 3 XFail) · Streamable HTTP/SSE · Strict Wrapper Parser · Zero Deps</div>
+            <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device &amp; realpath symlink containment, v0.6.0 clean-room HTTP/1.1 POST framing/Origin/SSE stream-binding guard, and 85-case benchmark (55/55 deny · 0/30 FP).</p>
+            <div class="card-meta">286 Passed (112 Subtests, 3 XFail) · v0.6.0 HTTP/SSE Framing · Zero Deps</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-runtime-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./mcp-runtime/">Live Simulator ↗</a>
@@ -171,10 +171,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V2.1.0</span>
+            <span class="tag">OPEN SOURCE · MIT · V2.2.0</span>
             <h3>agent-audit-kit</h3>
-            <p>Zero-dependency offline security audit CLI mapping findings to OWASP Agentic Top 10 (ASI01–ASI10) with strict proxy/npx/Docker checks, --fail-on CI gates, --baseline diff mode, --probe-sandbox offline matrix, KO/EN print-to-PDF HTML, and SARIF 2.1.0.</p>
-            <div class="card-meta">v2.1.0 · OWASP ASI01–10 · HTTP/SSE + --fix-preview · 175 Tests · Fail-Closed MAX_FILES · Ruff 0</div>
+            <p>Zero-dependency offline security audit CLI mapping findings to OWASP Agentic Top 10 (ASI01–ASI10) with v2.2.0 clean-room virtual archive containment &amp; config overlay/pin checking, strict proxy/npx/Docker checks, --fail-on CI gates, --baseline diff mode, KO/EN print-to-PDF HTML, and SARIF 2.1.0.</p>
+            <div class="card-meta">v2.2.0 · OWASP ASI01–10 · Virtual Inventory/Overlay · 177 Tests · Ruff 0</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-audit-kit" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./audit-kit/">Live Grader ↗</a>
@@ -186,7 +186,7 @@
             <span class="tag">BENCHMARK · MIT · V2.4.0</span>
             <h3>mcp-redteam-bench</h3>
             <p>Deterministic, offline 310-case OWASP Agentic &amp; MCP adversarial suite plus bench_v23 (live_adapters, staged-only precommit_kit, release_diff, 35-file SHA-256 manifest, Wave 4 hardened) and holdout100_v24 (100 paired blind holdout cases) with live multi-repo GitHub Actions CI.</p>
-            <div class="card-meta">310 Cases + bench_v23 + holdout100_v24 (zero-tune pairs 5/50, Rec 36%, FPR 26%) · 291+9 Tests · Core 120/120 · Live CI</div>
+            <div class="card-meta">310 Cases + bench_v23 + holdout100_v24 (clean-room pairs 5→8/50, Rec 42%, FPR 26%) · 291+9 Tests · Core 120/120 · Live CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench/blob/main/results/SCOREBOARD.md" target="_blank" rel="noopener noreferrer">Scoreboard ↗</a>
