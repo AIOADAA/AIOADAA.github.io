@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="dohyeon2233 — Dohyeon Kim | Information Security &amp; AI Agent Security" />
-  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.7.0 (-36.5% security findings, -23.6% BLOCK vs v4.3), 3,600 blind 3-model proxy judgments (v4.6 n=600 κ=0.6113, v4.7 n=600 κ=0.5905 / bin κ=0.6643), Dual-Key Audits 172 confirmed defects (Waves 1–4), 8 public MIT repos." />
+  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.7.0 (-36.5% security findings, -23.6% BLOCK vs v4.3), 3,600 blind 3-model proxy judgments (v4.6 n=600 κ=0.6113, v4.7 n=600 κ=0.5905 / bin κ=0.6643), Dual-Key Audits 200 confirmed defects (Waves 1–5), 8 public MIT repos." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -79,8 +79,8 @@
             <span data-i18n="kpi1">Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)</span>
           </div>
           <div class="kpi">
-            <strong>1,595+ Tests</strong>
-            <span data-i18n="kpi2">8 public repos: sag (401+15) · mrg (283+112) · aak (175) · bench v2.4 (291+9) · action (130) · sgc v1.1 (231) · inspector (84) · Dual-Key 172 defects</span>
+            <strong>1,600+ Tests</strong>
+            <span data-i18n="kpi2">8 public repos: sag (401+15) · mrg (283+112) · aak (175) · bench v2.4 (291+9) · action (132) · sgc v1.1 (234) · inspector (84) · Dual-Key 200 defects</span>
           </div>
           <div class="kpi">
             <strong>-44.4%</strong>
@@ -130,7 +130,7 @@
             <span class="tag">RESEARCH · DEC 2026 SNAPSHOT</span>
             <h3>How Policy Choices Change Static Alerts in AI Agent Bundles</h3>
             <p data-i18n="p1Desc">Purposive static-only audit of 1,340 units (4,308 files) across 8 flagship open-source repositories (884,082 stars). Documents empty-allowlist policy dominance (82.4%), qualitative n=30 failure modes, and a reproducible v4.3.0 → v4.4.0 ablation with full Threats to Validity.</p>
-            <div class="card-meta">Python · SHA-256 Manifest · -44 Diff · 3,600 blind proxy judgments (v4.6 n=600 κ=0.6113; v4.7 n=600 κ=0.5905, bin 0.6643, RW 4.3%→4.8%) · Waves 1–4 (172 defects)</div>
+            <div class="card-meta">Python · SHA-256 Manifest · -44 Diff · 3,600 blind proxy judgments (v4.6 n=600 κ=0.6113; v4.7 n=600 κ=0.5905, bin 0.6643, RW 4.3%→4.8%) · Waves 1–5 (200 defects)</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-security-study-2027" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./research/empirical-study-2027/">Interactive Explorer ↗</a>
@@ -186,7 +186,7 @@
             <span class="tag">BENCHMARK · MIT · V2.4.0</span>
             <h3>mcp-redteam-bench</h3>
             <p>Deterministic, offline 310-case OWASP Agentic &amp; MCP adversarial suite plus bench_v23 (live_adapters, staged-only precommit_kit, release_diff, 35-file SHA-256 manifest, Wave 4 hardened) and holdout100_v24 (100 paired blind holdout cases) with live multi-repo GitHub Actions CI.</p>
-            <div class="card-meta">310 Cases + bench_v23 + holdout100_v24 · 291+9 Tests · Core 120/120 (F1 1.0000) · Blind 130 (FPR 10.0% / Rec 24.0%) · Live CI</div>
+            <div class="card-meta">310 Cases + bench_v23 + holdout100_v24 (zero-tune pairs 5/50, Rec 36%, FPR 26%) · 291+9 Tests · Core 120/120 · Live CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench/blob/main/results/SCOREBOARD.md" target="_blank" rel="noopener noreferrer">Scoreboard ↗</a>
@@ -197,7 +197,7 @@
             <span class="tag">GITHUB ACTION · MIT · V1.0.0</span>
             <h3>mcp-guard-action</h3>
             <p>Zero-dependency GitHub Action drift monitor for MCP configs and AI skills. Compares candidate bundles against a trusted SHA-256 lockfile with WHATWG numeric/hex IPv4 IMDS checks, uvx pinning, and catalog-only SARIF/GHA/JSON/text reporters.</p>
-            <div class="card-meta">130 Tests · Drift Lock · Dogfooded CI + MCP Guard Green · Zero Deps</div>
+            <div class="card-meta">132 Tests · Drift Lock · Wave 5 Hardened · Dogfooded CI + MCP Guard Green · Zero Deps</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-guard-action" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
             </div>
@@ -207,7 +207,7 @@
             <span class="tag">SYSTEMS SECURITY · MIT · V1.1.0</span>
             <h3>safe-game-compressor</h3>
             <p>Windows NTFS WOF (XPRESS16K/LZX) utility with fail-closed rollback journal, anti-cheat &amp; executable magic-byte deny rules, symlink/reparse refusal, per-launch auth, and read-only sgc_profiler (bounded zlib + entropy estimator, SARIF/MD/JSON).</p>
-            <div class="card-meta">231 Tests (104 core + 127 profiler) · Win + Ubuntu CI Green · Native compact.exe Round-Trip Verified</div>
+            <div class="card-meta">234 Tests (107 core + 127 profiler) · Wave 5 Hardened · Win + Ubuntu CI Green · Native compact.exe Verified</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/safe-game-compressor" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
             </div>
