@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="dohyeon2233 — Dohyeon Kim | Information Security &amp; AI Agent Security" />
-  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), n=300 3-Model Fleiss κ (0.5482 / bin 0.6678), v4.3→v4.6 -13.9% BLOCK, Dual-Key Audit 75 confirmed fixes, skill-audit-guard v4.6.0, mcp-runtime-guard v0.5.0, agent-audit-kit v2.1.0, mcp-redteam-bench v2.1.0." />
+  <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), n=600 3-Model Fleiss κ (0.6113 / bin 0.6933, 1,800 judgments), v4.3→v4.6 -13.9% BLOCK, Dual-Key Audits 144 confirmed defects (Waves 1–3b), 991+ public repo tests (+234 local MIT kit tests)." />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -79,8 +79,8 @@
             <span data-i18n="kpi1">Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)</span>
           </div>
           <div class="kpi">
-            <strong>931+ Tests</strong>
-            <span data-i18n="kpi2">sag (392+15) · mrg (282+112) · aak (173) · inspector (84) · Dual-Key 75 fixes · 0 deps</span>
+            <strong>991+ Tests</strong>
+            <span data-i18n="kpi2">Public repos: sag (395+15) · mrg (283+112) · aak (175) · bench (54+9) · inspector (84) · Dual-Key 144 defects (W1–3b) · +234 local MIT</span>
           </div>
           <div class="kpi">
             <strong>-44.4%</strong>
@@ -130,7 +130,7 @@
             <span class="tag">RESEARCH · DEC 2026 SNAPSHOT</span>
             <h3>How Policy Choices Change Static Alerts in AI Agent Bundles</h3>
             <p data-i18n="p1Desc">Purposive static-only audit of 1,340 units (4,308 files) across 8 flagship open-source repositories (884,082 stars). Documents empty-allowlist policy dominance (82.4%), qualitative n=30 failure modes, and a reproducible v4.3.0 → v4.4.0 ablation with full Threats to Validity.</p>
-            <div class="card-meta">Python · SHA-256 Manifest · -44 Diff · n=30 Dual κ=0.7959 · n=100 3-Model Fleiss κ=0.2629 (bin 0.5011)</div>
+            <div class="card-meta">Python · SHA-256 Manifest · -44 Diff · n=600 3-Model Fleiss κ=0.6113 (bin 0.6933, 1,800 judgments) · Waves 1–3b (144 defects)</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-security-study-2027" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./research/empirical-study-2027/">Interactive Explorer ↗</a>
@@ -141,7 +141,7 @@
             <span class="tag">OPEN SOURCE · MIT · V4.6.0</span>
             <h3>skill-audit-guard</h3>
             <p data-i18n="p2Desc">Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 74 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with AST taint tracking, SR-09 comment guard, --autofix, SARIF 2.1.0, CycloneDX SBOM, and a 6-tool MCP server.</p>
-            <div class="card-meta">74 Rules · 392+15 Tests · AST Taint &amp; SR-09 · Dual-Key Wave 1+2 · Ruff 0</div>
+            <div class="card-meta">74 Rules · 395+15 Tests · AST Taint &amp; SR-09 · Symlink/Prose/Discovery Hardened · Ruff 0</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/skill-audit-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./scanner/">Browser Scanner ↗</a>
@@ -152,7 +152,7 @@
             <span class="tag">OPEN SOURCE · MIT · V0.5.0</span>
             <h3>mcp-runtime-guard</h3>
             <p data-i18n="p3Desc">Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device &amp; realpath symlink containment, error-response &amp; linear split-block defense, file:// URI checks, and 85-case benchmark (55/55 deny · 0/30 FP).</p>
-            <div class="card-meta">282 Passed (112 Subtests, 3 XFail) · Streamable HTTP/SSE · Dual-Key Wave 1+2 · Zero Deps</div>
+            <div class="card-meta">283 Passed (112 Subtests, 3 XFail) · Streamable HTTP/SSE · Strict Wrapper Parser · Zero Deps</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-runtime-guard" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./mcp-runtime/">Live Simulator ↗</a>
@@ -174,7 +174,7 @@
             <span class="tag">OPEN SOURCE · MIT · V2.1.0</span>
             <h3>agent-audit-kit</h3>
             <p>Zero-dependency offline security audit CLI mapping findings to OWASP Agentic Top 10 (ASI01–ASI10) with strict proxy/npx/Docker checks, --fail-on CI gates, --baseline diff mode, --probe-sandbox offline matrix, KO/EN print-to-PDF HTML, and SARIF 2.1.0.</p>
-            <div class="card-meta">v2.1.0 · OWASP ASI01–10 · HTTP/SSE + --fix-preview · 173 Tests · Dual-Key Wave 1+2 · Ruff 0</div>
+            <div class="card-meta">v2.1.0 · OWASP ASI01–10 · HTTP/SSE + --fix-preview · 175 Tests · Fail-Closed MAX_FILES · Ruff 0</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-audit-kit" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./audit-kit/">Live Grader ↗</a>
@@ -186,7 +186,7 @@
             <span class="tag">BENCHMARK · MIT · V1.0.0</span>
             <h3>mcp-redteam-bench</h3>
             <p>Deterministic, offline 310-case OWASP Agentic &amp; MCP adversarial suite (120 core + 80 hard-benign + 50 locked holdout + 60 dual-key Wave-1 adversarial bypass/control pairs) with Wilson/bootstrap/McNemar stats and live multi-repo GitHub Actions CI.</p>
-            <div class="card-meta">310 Cases (v2.2.0) · Core 120/120 (F1 1.0000) · Blind 130 (FPR 10.0% / Rec 24.0%) · Live CI</div>
+            <div class="card-meta">310 Cases (v2.2.0) · 54+9 Tests · Core 120/120 (F1 1.0000) · Blind 130 (FPR 10.0% / Rec 24.0%) · Live CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-redteam-bench/blob/main/results/SCOREBOARD.md" target="_blank" rel="noopener noreferrer">Scoreboard ↗</a>
