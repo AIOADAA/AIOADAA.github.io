@@ -62,3 +62,24 @@ test("bundled empirical JSON data parses and totals match", () => {
   assert.equal(ablation.after_v440.sec_verdicts.BLOCK, 199);
   assert.equal(ablation.true_positive_retention.every((x) => x.retained_block), true);
 });
+
+test("research page includes accessible matched-pair explorer and Paper Draft V2 link", () => {
+  const studyHtml = fs.readFileSync(path.join(ROOT, "research/empirical-study-2027/index.html"), "utf8");
+  for (const token of [
+    'id="paired-results"',
+    "v4.7.0 / v0.5.0 / v2.1.0",
+    "v4.8.0 / v0.6.0 / v2.2.0",
+    "5 / 13 / 32 / 0",
+    "8 / 13 / 29 / 0",
+    "26%",
+    'aria-live="polite"',
+    "prefers-reduced-motion",
+    "PAPER_DRAFT_V2_SUMMARY.md",
+    "LLM-assisted proxy triage, not human ground truth",
+  ]) {
+    assert.ok(studyHtml.includes(token), `missing expected study token: ${token}`);
+  }
+  for (const name of ["안해찬", "윤 산", "윤산", "노동현"]) {
+    assert.ok(!studyHtml.includes(name), `unexpected teammate real name in study HTML`);
+  }
+});
