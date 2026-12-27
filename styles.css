@@ -357,6 +357,55 @@ section.band {
 }
 .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 
+/* Verified Certificate Links & Drawer */
+.cert-links { margin-top: 8px; }
+.cert-verify-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 13px/1.3 var(--mono);
+  color: var(--mint);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(120, 247, 200, 0.35);
+  padding-bottom: 2px;
+}
+.cert-verify-main:hover { border-bottom-color: var(--mint); }
+.cert-drawer {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px 12px;
+}
+.cert-drawer summary {
+  cursor: pointer;
+  font: 500 12.5px/1.4 var(--mono);
+  color: var(--mute);
+  user-select: none;
+}
+.cert-drawer[open] summary { color: var(--ink); margin-bottom: 8px; }
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+.cert-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 5px;
+}
+.cert-list a { color: #dce6f0; text-decoration: none; }
+.cert-list a:hover { color: var(--mint); text-decoration: underline; }
+.cert-list span { color: var(--mute); font-size: 11.5px; white-space: nowrap; }
+@media (max-width: 720px) { .cert-list { grid-template-columns: minmax(0, 1fr); } }
+
 /* Ablation table & bars */
 .ablation-grid {
   display: grid;

@@ -121,5 +121,18 @@ test("no stale version contradictions remain and Google AI cert + study EN trans
   }
   assert.ok(html.includes("Google AI Professional Certificate"), "missing Google AI cert in index.html");
   assert.ok(appJs.includes("Google AI Professional Certificate"), "missing Google AI cert in app.js");
+  for (const certId of [
+    "T7JMMKEERCW2",
+    "8CHT8BW7GHVA",
+    "LFMHASPWZQT1",
+    "4KR4VTI6OGJ0",
+    "1L1L5RR3CR0X",
+    "0H2SC8GR3M8E",
+    "555QWB433DYQ",
+    "3KTYNSVXYAEG",
+    "WEUIO70GQ8UX",
+  ]) {
+    assert.ok(html.includes(certId), `missing verified Coursera ID ${certId} in index.html`);
+  }
   assert.ok(studyJs.includes("byline:") && studyJs.includes("lead:"), "missing byline/lead i18n keys in study.js");
 });

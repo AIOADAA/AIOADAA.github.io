@@ -125,6 +125,8 @@
       tlCertTitle: "Google AI Professional Certificate (8/8 Courses)",
       tlCertDesc:
         "Completed all 8 courses covering AI Fundamentals, Brainstorming & Planning, Research & Insights, Writing & Communicating, Content Creation, Data Analysis, and App Building & Deployment (Coursera · MOEL Korea, 2026-12-27).",
+      tlCertVerify: "Verify Professional Certificate (T7JMMKEERCW2) ↗",
+      tlCertDrawer: "View all 8 verified Coursera course certificates",
       tl3Title: "Gwangju InfoSec Center Director's Award (광주정보보호지원센터장상)",
       tl3Desc:
         "2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회) · Team 0xDEADBEEF, Chosun University (2026-11-07).",
@@ -197,6 +199,8 @@
       tlCertTitle: "Google AI 전문 자격증 취득 (8/8 전 강좌 완주)",
       tlCertDesc:
         "Coursera · MOEL Korea 공식 8개 강좌(AI 기초, 기획, 리서치, 문서·콘텐츠, 데이터 분석, 앱 빌드·디버깅·배포) 전 과정 수료 (2026-12-27).",
+      tlCertVerify: "통합 전문 자격증 공식 검증 (T7JMMKEERCW2) ↗",
+      tlCertDrawer: "개별 8개 수료증 검증 링크 펼치기",
       tl3Title: "광주정보보호지원센터장상 수상",
       tl3Desc:
         "2026 호남지역 정보보호 해커톤 대회 · Team 0xDEADBEEF (조선대학교, 2026-11-07).",
