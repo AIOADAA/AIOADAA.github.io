@@ -358,7 +358,7 @@ section.band {
 .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 
 /* Verified Certificate Links & Drawer */
-.cert-links { margin-top: 8px; }
+.cert-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .cert-verify-main {
   display: inline-flex;
   align-items: center;
