@@ -83,3 +83,21 @@ test("research page includes accessible matched-pair explorer and Paper Draft V2
     assert.ok(!studyHtml.includes(name), `unexpected teammate real name in study HTML`);
   }
 });
+
+test("homepage pipeline, terminal tabs, and snippets reflect v4.8.0 and v0.6.0 with paired-results CTA", () => {
+  for (const token of [
+    "skill-audit-guard v4.8.0",
+    "mcp-runtime-guard v0.6.0",
+    'href="./research/empirical-study-2027/#paired-results"',
+  ]) {
+    assert.ok(html.includes(token), `missing expected homepage token: ${token}`);
+  }
+  for (const token of [
+    "skill-audit-guard v4.8.0",
+    "v0.6.0 Wave 6 HTTP/SSE guard",
+    "405 passed + 15 subtests",
+    "287 passed (112 subtests)",
+  ]) {
+    assert.ok(appJs.includes(token), `missing expected app.js token: ${token}`);
+  }
+});

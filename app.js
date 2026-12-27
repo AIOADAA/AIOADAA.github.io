@@ -23,16 +23,16 @@
   const SNIPPETS = {
     sag: `$ skill-audit-guard audit ./untrusted-skill --format json
 {
-  "scanner": "skill-audit-guard v4.5.3",
-  "rules": 70,
+  "scanner": "skill-audit-guard v4.8.0",
+  "rules": 74,
   "mode": "static-only, offline, non-executing",
   "verdict": "BLOCK",
-  "checks": ["python_ast", "shell_and_js", "mcp_scanner", "bundle_graph"],
+  "checks": ["python_ast", "ast_taint_csu", "shell_and_js", "mcp_scanner", "bundle_graph"],
   "autofix": "--autofix --dry-run --format diff"
 }
 
 # Test & benchmark verification
-# 194 passed + 15 subtests · Ruff 0 errors · 0/83 skills BLOCK`,
+# 405 passed + 15 subtests · Wave 6 Hardened · Ruff 0 errors · 0/83 skills BLOCK`,
     mrg: `$ mcp-runtime-guard wrap --mode block --server "python server.py"
 [GUARD] policy: sha256 tool-schema pinning ENABLED
 [GUARD] request/response secret masking ENABLED
@@ -40,8 +40,8 @@
 [BLOCK] tools/list -> tool description drift detected (sha256 mismatch)
 [ALLOW] tools/call -> ./workspace/notes.md
 
-# Verification: 219 passed, 1 skipped, 3 xfailed · 85/85 bench (55/55 deny, 0/30 FP)
-# mcp-redteam-bench v1.0.0: 45/45 TP, 5/5 TN, F1=1.0000 · p50 0.07ms · 0 runtime deps`,
+# Verification: 287 passed (112 subtests), 3 xfailed · 85/85 bench (55/55 deny, 0/30 FP)
+# v0.6.0 Wave 6 HTTP/SSE guard · p50 0.07ms · 0 runtime deps`,
     abl: `$ python scripts/run_study.py   # 8 flagship repos · 884,082 stars · 1,340 units
 [COMPARE] v4.3.0 baseline  ->  v4.4.0 calibrated (identical commit SHAs)
   security_findings : 2,010  ->  1,966  (-44, -2.2%)
@@ -82,7 +82,7 @@
       ctaRuntime: "Try MCP Guard ↗",
       ctaContact: "Contact & Bio",
       kpi1: "Combined GitHub stars sampled across 8 public repos (1,340 units · 4,308 files)",
-      kpi2: "skill-audit-guard (194+15) · mcp-runtime-guard (219+3 xfail) · 0 runtime deps",
+      kpi2: "8 public repos: sag v4.8 (405+15) · mrg v0.6 (287+112) · aak v2.2 (178) · bench v2.4 (291+9) · action (132) · sgc v1.1 (234) · inspector (84) · Dual-Key 220 defects",
       kpi3: "hardcoded-secret matches fell 99→55 in v4.4.0 (4/4 reviewed patterns retained)",
       kpi4: "Gwangju InfoSec Center Director's Award (Honam Hackathon · Team 0xDEADBEEF)",
       termTitle: "Interactive Verification Console",
@@ -92,9 +92,9 @@
       p1Desc:
         "Purposive static-only audit of 1,340 units (4,308 files) across 8 flagship open-source repositories (884,082 stars). Documents empty-allowlist policy dominance (82.4%), qualitative n=30 failure modes, and a reproducible v4.3.0 → v4.4.0 ablation with full Threats to Validity.",
       p2Desc:
-        "Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 70 built-in rules across Python AST, JS/TS, Shell, YAML, and Markdown, with deterministic --autofix, SARIF 2.1.0, CycloneDX SBOM, and a 6-tool MCP server.",
+        "Zero-dependency offline static triage for AI agent skills, plugins, and MCP configs. 74 built-in rules plus v4.8.0 clean-room finite-set {C,S,U} local AST taint, executable-identifier spoof defense, and trusted-region directive checks; closed-loop v4.7.0 empirical FP calibration (-36.5% security findings, -23.6% BLOCK vs v4.3), SARIF 2.1.0, and a 6-tool MCP server.",
       p3Desc:
-        "Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, path traversal checks, plaintext & Base64 secret blocking/masking, defensive-prose/emoji-ZWJ awareness, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17ms).",
+        "Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device & realpath symlink containment, v0.6.0 clean-room HTTP/1.1 POST framing/Origin/SSE stream-binding guard, and 85-case benchmark (55/55 deny · 0/30 FP).",
       p4Desc:
         "Hands-on offensive vulnerability analysis across web, crypto, forensics, and AI agent red-teaming. Recipient of the Gwangju Information Security Support Center Director's Award at the 2026 Honam Regional Information Security Hackathon.",
       ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
@@ -151,7 +151,7 @@
       ctaRuntime: "MCP 런타임 가드 ↗",
       ctaContact: "프로필·연락처",
       kpi1: "공개 저장소 8곳 총 스타 수 (1,340유닛 · 4,308파일 정적 분석)",
-      kpi2: "skill-audit-guard (194+15) · mcp-runtime-guard (219+3 xfail) · 무의존성",
+      kpi2: "8개 공개 저장소: sag v4.8 (405+15) · mrg v0.6 (287+112) · aak v2.2 (178) · bench v2.4 (291+9) · action (132) · sgc v1.1 (234) · inspector (84) · Dual-Key 220건 수정",
       kpi3: "v4.4.0 hardcoded-secret 탐지 99→55건 감소 (핵심 패턴 4/4 유지)",
       kpi4: "2026 호남지역 정보보호 해커톤 광주정보보호지원센터장상 (Team 0xDEADBEEF)",
       termTitle: "실측 검증 콘솔",
@@ -161,9 +161,9 @@
       p1Desc:
         "공개 오픈소스 저장소 8곳(총 884,082스타 · 1,340유닛 · 4,308파일)을 외부 코드 실행 없이 정적 스캔한 실측 연구입니다. 빈 허용목록 정책 비중(82.4%), 수동 검토 30건 실패 유형, v4.3.0 → v4.4.0 재현 절제 실험과 타당성 위협(Threats to Validity)을 투명하게 공개합니다.",
       p2Desc:
-        "AI 에이전트 스킬·플러그인·MCP 설정을 오프라인·무의존성으로 정적 점검하는 오픈소스 스캐너입니다. Python AST, JS/TS, Shell, YAML, Markdown 70개 규칙과 --autofix, SARIF 2.1.0, CycloneDX SBOM, 6도구 MCP 서버를 제공합니다.",
+        "AI 에이전트 스킬·플러그인·MCP 설정을 오프라인·무의존성으로 정적 점검하는 오픈소스 스캐너입니다. 74개 규칙과 v4.8.0 유한집합 {C,S,U} 로컬 AST taint, 실행 식별자 스푸핑 방어, 신뢰 영역 지시문 검사를 지원하며 v4.7.0 오탐 보정(v4.3 대비 보안 탐지 -36.5%, BLOCK -23.6%), SARIF 2.1.0, 6도구 MCP 서버를 제공합니다.",
       p3Desc:
-        "Model Context Protocol 서버용 양방향 stdio JSON-RPC 보안 프록시입니다. SHA-256 스키마 고정, 경로 이탈 차단, 평문·Base64 시크릿 차단/마스킹, 방어적 부정문·이모지 ZWJ 구분을 지원하며 85케이스 적대적 벤치마크(55/55 차단 · 정상 오탐 0/30 · p50 0.17ms)를 통과했습니다.",
+        "Model Context Protocol 서버용 양방향 stdio JSON-RPC 보안 프록시입니다. SHA-256 스키마 고정, 배치 차단, Unicode Cf/NFKC 스푸핑 방어, UNC/디바이스 및 realpath 심볼릭 링크 격리, v0.6.0 HTTP/1.1 POST 프레이밍/Origin/SSE 스트림 바인딩 가드를 지원하며 85케이스 적대적 벤치마크(55/55 차단 · 정상 오탐 0/30)를 통과했습니다.",
       p4Desc:
         "웹·암호·포렌식·AI 에이전트 레드팀 취약점 분석을 실습하는 공간입니다. 2026 호남지역 정보보호 해커톤 대회에서 광주정보보호지원센터장상(Team 0xDEADBEEF)을 수상했습니다.",
       ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",

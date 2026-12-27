@@ -50,13 +50,14 @@
           <a href="./scanner/" class="btn" data-i18n="ctaScanner">Try Static Scanner ↗</a>
           <a href="./mcp-runtime/" class="btn" data-i18n="ctaRuntime">Try MCP Guard ↗</a>
           <a href="./audit-kit/" class="btn">Try Audit Kit ↗</a>
+          <a href="./research/empirical-study-2027/#paired-results" class="btn">Matched-Pair Results ↗</a>
           <a href="#about" class="btn" data-i18n="ctaContact">Contact &amp; Bio</a>
         </div>
 
         <div class="pipeline" aria-label="Security architecture pipeline">
           <div class="node active">
             <small>01 · PRE-INSTALL</small>
-            <strong>skill-audit-guard v4.7.0</strong>
+            <strong>skill-audit-guard v4.8.0</strong>
             <span>74 rules · Empirical FP cal. / AST Taint / SR-09</span>
           </div>
           <div class="wire" aria-hidden="true"></div>
@@ -68,8 +69,8 @@
           <div class="wire" aria-hidden="true"></div>
           <div class="node active">
             <small>03 · RUNTIME PROXY</small>
-            <strong>mcp-runtime-guard v0.5.0</strong>
-            <span>stdio JSON-RPC · 85/85 + 37/40</span>
+            <strong>mcp-runtime-guard v0.6.0</strong>
+            <span>stdio JSON-RPC · 287+112 · HTTP/SSE</span>
           </div>
         </div>
 
@@ -106,8 +107,8 @@
         <div class="terminal">
           <div class="term-bar">
             <div class="term-tabs" role="tablist">
-              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.7.0</button>
-              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.5.0</button>
+              <button type="button" class="term-tab active" data-tab="sag">skill-audit-guard v4.8.0</button>
+              <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.6.0</button>
               <button type="button" class="term-tab" data-tab="abl">empirical-ablation</button>
             </div>
             <span class="mono" style="font-size:12px;color:var(--mute);">offline · static · MIT</span>
