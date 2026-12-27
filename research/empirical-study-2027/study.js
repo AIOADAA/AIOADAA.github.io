@@ -11,6 +11,10 @@
     ko: {
       eyebrow: "EMPIRICAL SECURITY STUDY // STATIC-ONLY · NON-EXECUTING",
       title: "AI 에이전트 & MCP 생태계 보안 실태 연구 2027",
+      byline:
+        '<strong>Dohyeon Kim (김도현, @AIOADAA)</strong> · Dept. of Information Security, Chosun University (조선대학교 정보보안전공) · <strong>Award:</strong> 2026 호남지역 정보보호 해커톤 대회 광주정보보호지원센터장상 (Team <code>0xDEADBEEF</code>, 2026.11.07) · 엔진: <code>skill-audit-guard v4.8.0</code> (초기 스냅샷 <code>v4.3→v4.4</code> · 종단 보정 <code>v4.7</code> · 클린룸 홀드아웃 <code>v4.8</code>) + <code>mcp-runtime-guard v0.6.0</code>',
+      lead:
+        '공개 오픈소스 AI 스킬·플러그인·커서 룰·MCP 저장소 <strong>8곳(목적 표본 · 총 스타 884,082개)</strong>의 <strong>포함 유닛 1,340개 · 4,308개 파일</strong>을 정적 전용·무실행 방식으로 분석했습니다(대규모 2곳은 400유닛 상한 적용). 기본 경보의 <strong>82.4%</strong>는 정책·위생 규칙(허용 목록 미설정)에서 나왔으며, 오탐 보정(<code>v4.3.0 → v4.4.0</code>) 후 선별 대조 위험 4/4를 유지하면서 <code>hardcoded-secret</code>을 <strong>44.4%</strong> 줄였습니다. 이후 종단 보정(<code>v4.7.0</code>, 보안 탐지 -36.5% · BLOCK -23.6%) 및 미공개 홀드아웃 매칭페어 평가(<code>v4.8.0 / v0.6.0 / v2.2.0</code>, 아래 <code>#paired-results</code>)로 확장했으며, <code>mcp-runtime-guard v0.6.0</code>(287+112 테스트)은 런타임 프록시로서 별도 평가합니다.',
       kpi1: "조사 저장소 총 GitHub 스타 (8곳)",
       kpi2: "스캔 유닛 / 실제 파일 (오류 0건)",
       kpi3: "정책·위생 규칙 비중 (허용 목록 미설정)",
@@ -38,6 +42,10 @@
     en: {
       eyebrow: "EMPIRICAL SECURITY STUDY // STATIC-ONLY · NON-EXECUTING",
       title: "State of AI Agent & MCP Ecosystem Security 2027",
+      byline:
+        '<strong>Dohyeon Kim (@AIOADAA)</strong> · Dept. of Information Security, Chosun University · <strong>Award:</strong> 2026 Honam Regional Information Security Hackathon — Gwangju InfoSec Center Director\'s Award (Team <code>0xDEADBEEF</code>, 2026.11.07) · Engine: <code>skill-audit-guard v4.8.0</code> (baseline <code>v4.3→v4.4</code> · longitudinal <code>v4.7</code> · clean-room holdout <code>v4.8</code>) + <code>mcp-runtime-guard v0.6.0</code>',
+      lead:
+        'Static-only, non-executing analysis of <strong>8 flagship open-source repositories</strong> (purposive sample, <strong>884,082 combined stars</strong>) covering <strong>1,340 units and 4,308 files</strong> (two large collections capped at 400 units). Policy/hygiene rules (empty allowlist) drove <strong>82.4%</strong> of raw alerts; FP calibration (<code>v4.3.0 → v4.4.0</code>) cut <code>hardcoded-secret</code> hits by <strong>44.4%</strong> while retaining 4/4 reviewed patterns. Extended longitudinally in <code>v4.7.0</code> (-36.5% security findings, -23.6% BLOCK) and on a blind holdout (<code>v4.8.0 / v0.6.0 / v2.2.0</code>, see <code>#paired-results</code> below). <code>mcp-runtime-guard v0.6.0</code> (287+112 tests) is evaluated separately as a runtime proxy.',
       kpi1: "Combined GitHub stars (8 repos)",
       kpi2: "Audited units / files (0 errors)",
       kpi3: "Policy/hygiene rule share (empty allowlist)",
@@ -147,11 +155,18 @@
     });
   }
 
+  const HTML_KEYS = new Set(["byline", "lead"]);
+
   function applyLang() {
     const dict = I18N[lang];
     document.querySelectorAll("[data-i18n]").forEach((node) => {
       const k = node.getAttribute("data-i18n");
-      if (dict[k]) node.textContent = dict[k];
+      if (!dict[k]) return;
+      if (HTML_KEYS.has(k)) {
+        node.innerHTML = dict[k];
+      } else {
+        node.textContent = dict[k];
+      }
     });
     const btn = document.getElementById("btn-lang");
     if (btn) btn.textContent = dict.btnLang;

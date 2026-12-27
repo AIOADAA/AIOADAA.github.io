@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 에이전트 & MCP 생태계 보안 실태 연구 2027 — Dohyeon Kim · Chosun Univ. InfoSec</title>
-  <meta name="description" content="8개 플래그십 공개 AI 스킬·MCP 저장소(총 스타 884,011개, 1,340유닛, 4,308파일) 정적 전용 전수 감사 및 오탐(FP) 분석 리포트." />
+  <meta name="description" content="8개 플래그십 공개 AI 스킬·MCP 저장소(총 스타 884,082개, 1,340유닛, 4,308파일) 정적 전용 전수 감사 및 오탐(FP) 분석 리포트." />
   <link rel="canonical" href="https://aioadaa.github.io/research/empirical-study-2027/" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <meta property="og:type" content="article" />
@@ -42,10 +42,10 @@
       <p class="eyebrow mono" data-i18n="eyebrow">EMPIRICAL SECURITY STUDY // STATIC-ONLY · NON-EXECUTING</p>
       <h1 data-i18n="title">AI 에이전트 & MCP 생태계 보안 실태 연구 2027</h1>
       <p class="study-byline" data-i18n="byline">
-        <strong>Dohyeon Kim (김도현, @AIOADAA)</strong> · Dept. of Information Security, Chosun University (조선대학교 정보보안전공) · <strong>Award:</strong> 2026 호남지역 정보보호 해커톤 대회 광주정보보호지원센터장상 (Team <code>0xDEADBEEF</code>, 2026.11.07) · 엔진: <code>skill-audit-guard v4.4.0</code> + <code>mcp-runtime-guard v0.2.0</code>
+        <strong>Dohyeon Kim (김도현, @AIOADAA)</strong> · Dept. of Information Security, Chosun University (조선대학교 정보보안전공) · <strong>Award:</strong> 2026 호남지역 정보보호 해커톤 대회 광주정보보호지원센터장상 (Team <code>0xDEADBEEF</code>, 2026.11.07) · 엔진: <code>skill-audit-guard v4.8.0</code> (초기 스냅샷 <code>v4.3→v4.4</code> · 종단 보정 <code>v4.7</code> · 클린룸 홀드아웃 <code>v4.8</code>) + <code>mcp-runtime-guard v0.6.0</code>
       </p>
       <p class="lead" data-i18n="lead">
-        공개 오픈소스 AI 스킬·플러그인·커서 룰·MCP 저장소 <strong>8곳(목적 표본 · 총 스타 884,082개)</strong>의 <strong>포함 유닛 1,340개 · 4,308개 파일</strong>을 정적 전용·무실행 방식으로 분석했습니다(대규모 2곳은 400유닛 상한 적용). 기본 경보의 <strong>82.4%</strong>는 정책·위생 규칙(허용 목록 미설정)에서 나왔으며, 오탐 보정(<code>v4.3.0 → v4.4.0</code>) 후 선별 대조 위험 4/4를 유지하면서 <code>hardcoded-secret</code>을 <strong>44.4%</strong> 줄였습니다. <code>mcp-runtime-guard v0.2.0</code>은 별도 테스트(138건)로 관리하며 본 정적 연구의 평가 범위 밖입니다.
+        공개 오픈소스 AI 스킬·플러그인·커서 룰·MCP 저장소 <strong>8곳(목적 표본 · 총 스타 884,082개)</strong>의 <strong>포함 유닛 1,340개 · 4,308개 파일</strong>을 정적 전용·무실행 방식으로 분석했습니다(대규모 2곳은 400유닛 상한 적용). 기본 경보의 <strong>82.4%</strong>는 정책·위생 규칙(허용 목록 미설정)에서 나왔으며, 오탐 보정(<code>v4.3.0 → v4.4.0</code>) 후 선별 대조 위험 4/4를 유지하면서 <code>hardcoded-secret</code>을 <strong>44.4%</strong> 줄였습니다. 이후 종단 보정(<code>v4.7.0</code>, 보안 탐지 -36.5% · BLOCK -23.6%) 및 미공개 홀드아웃 매칭페어 평가(<code>v4.8.0 / v0.6.0 / v2.2.0</code>, 아래 <code>#paired-results</code>)로 확장했으며, <code>mcp-runtime-guard v0.6.0</code>(287+112 테스트)은 런타임 프록시로서 별도 평가합니다.
       </p>
 
       <div class="study-kpi-grid" id="kpi-grid">

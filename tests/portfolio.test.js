@@ -101,3 +101,25 @@ test("homepage pipeline, terminal tabs, and snippets reflect v4.8.0 and v0.6.0 w
     assert.ok(appJs.includes(token), `missing expected app.js token: ${token}`);
   }
 });
+
+test("no stale version contradictions remain and Google AI cert + study EN translations are present", () => {
+  const studyHtml = fs.readFileSync(path.join(ROOT, "research/empirical-study-2027/index.html"), "utf8");
+  const studyJs = fs.readFileSync(path.join(ROOT, "research/empirical-study-2027/study.js"), "utf8");
+  const auditKitHtml = fs.readFileSync(path.join(ROOT, "audit-kit/index.html"), "utf8");
+  const runtimeHtml = fs.readFileSync(path.join(ROOT, "mcp-runtime/index.html"), "utf8");
+
+  for (const [label, text] of [
+    ["index.html", html],
+    ["app.js", appJs],
+    ["studyHtml", studyHtml],
+    ["auditKitHtml", auditKitHtml],
+    ["runtimeHtml", runtimeHtml],
+  ]) {
+    for (const stale of ["v0.2.0", "v0.3.0", "AGENT-AUDIT-KIT v2.0.0", "884,011", "273 passed"]) {
+      assert.ok(!text.includes(stale), `stale string "${stale}" still present in ${label}`);
+    }
+  }
+  assert.ok(html.includes("Google AI Professional Certificate"), "missing Google AI cert in index.html");
+  assert.ok(appJs.includes("Google AI Professional Certificate"), "missing Google AI cert in app.js");
+  assert.ok(studyJs.includes("byline:") && studyJs.includes("lead:"), "missing byline/lead i18n keys in study.js");
+});

@@ -48,7 +48,12 @@
   sec_block_units   :   208  ->    199  (15.5% -> 14.9%, -4.3%)
   hardcoded_secret  :    99  ->     55  (-44, -44.4% | units 32 -> 18)
   ssrf_test_fixture : BLOCK  ->   WARN  (no false-blocking unit tests)
-  true_pos_retained :   4/4  ->    4/4  (100% recall on reviewed patterns)`,
+  true_pos_retained :   4/4  ->    4/4  (100% recall on reviewed patterns)
+
+[LONGITUDINAL] v4.3.0 -> v4.7.0 closed-loop calibration + v4.8.0 clean-room holdout
+  sec_findings_v470 : 1,951  ->  1,238  (-36.5% | BLOCK units 208 -> 159, -23.6%)
+  blind_proxy_eval  : 3,600 judgments (v4.6 n=600 kappa=0.6113; v4.7 n=600 bin=0.6643)
+  holdout100_v24    : pairs 5/50 -> 8/50 (TP 18->21, FP 13->13, 0 added FP, FPR 26.0%)`,
   };
 
   const FALLBACK_REPOS = [
@@ -108,15 +113,18 @@
       barSecret: "hardcoded-secret matches (99→55)",
       barRetention: "Reviewed pattern retention (BLOCK)",
       rigorNote:
-        '<strong>Methodological rigor:</strong> Two large collections (<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>) were capped at 400 units each. The 82.4% policy/hygiene share reflects an empty domain allowlist rather than a false-positive rate. The n=30 manual review is qualitative and does not generalize to corpus-wide precision/recall. <code>mcp-runtime-guard v0.3.0</code> was evaluated separately (160 tests + 85-case synthetic adversarial benchmark: 55/55 deny, 0/30 false blocks, p50 delta 0.17–0.41ms), not in this static snapshot.',
+        '<strong>Methodological rigor:</strong> Two large collections (<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>) were capped at 400 units each. The 82.4% policy/hygiene share reflects an empty domain allowlist rather than a false-positive rate. The n=30 manual review is qualitative and does not generalize to corpus-wide precision/recall. <code>mcp-runtime-guard v0.6.0</code> was evaluated separately (287 passed + 112 subtests + 85-case synthetic adversarial benchmark: 55/55 deny, 0/30 false blocks, plus HTTP/1.1 &amp; SSE transport guards), not in this static snapshot. Multi-model blind triage (3,600 judgments) is LLM-assisted proxy triage, not human ground truth.',
       tlTitle: "Milestones & Awards",
       tlSub: "Year-by-year log of verified research releases, open-source tooling, and competition awards.",
-      tl1Title: "Empirical Study 2027 & skill-audit-guard v4.4.0",
+      tl1Title: "Empirical Study 2027, Paper Draft V2 & skill-audit-guard v4.8.0",
       tl1Desc:
-        "Static-only audit of 8 flagship public repositories (884,082 stars · 1,340 units · 4,308 files) with reproducible v4.3.0 → v4.4.0 ablation (hardcoded-secret -44.4%, 184+15 tests, 4/4 true patterns retained).",
-      tl2Title: "mcp-runtime-guard v0.3.0",
+        "Static-only audit of 8 flagship public repositories (884,082 stars · 1,340 units · 4,308 files) with 4-release FP calibration (-36.5% security findings, -23.6% BLOCK vs v4.3), 3,600 blind 3-model proxy judgments, clean-room {C,S,U} AST taint, and 405+15 tests.",
+      tl2Title: "mcp-runtime-guard v0.6.0 & agent-audit-kit v2.2.0",
       tl2Desc:
-        "Shipped bidirectional stdio JSON-RPC proxy with Base64 secret detection, non-shell punctuation scoping, defensive-prose & emoji-ZWJ guards, 160 tests, and 85-case adversarial benchmark (55/55 deny · 0/30 false blocks · p50 0.17–0.41ms).",
+        "Bidirectional stdio JSON-RPC & HTTP/1.1 POST/Origin/SSE stream-binding guard (287 passed + 112 subtests, 85/85 adversarial bench: 55/55 deny, 0/30 FP) plus OWASP ASI01–ASI10 virtual archive containment (178 tests; blind holdout100_v24 matched pairs 5/50 → 8/50).",
+      tlCertTitle: "Google AI Professional Certificate (8/8 Courses)",
+      tlCertDesc:
+        "Completed all 8 courses covering AI Fundamentals, Brainstorming & Planning, Research & Insights, Writing & Communicating, Content Creation, Data Analysis, and App Building & Deployment (Coursera · MOEL Korea, 2026-12-27).",
       tl3Title: "Gwangju InfoSec Center Director's Award (광주정보보호지원센터장상)",
       tl3Desc:
         "2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회) · Team 0xDEADBEEF, Chosun University (2026-11-07).",
@@ -177,15 +185,18 @@
       barSecret: "hardcoded-secret 탐지 감소 (99→55)",
       barRetention: "검토 핵심 패턴 BLOCK 유지율",
       rigorNote:
-        '<strong>연구 범위 및 한계 안내:</strong> 대형 모음 저장소 2곳(<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>)은 각 400유닛 상한으로 샘플링했습니다. 82.4% 정책·위생 비중은 오탐률이 아니라 도메인 허용목록이 비어 있는 기본 정책 특성을 뜻합니다. 수동 검토(n=30)는 정성 분석이며 전체 코퍼스 정밀도·재현율로 일반화하지 않습니다. <code>mcp-runtime-guard v0.3.0</code>는 별도 검증(160개 테스트 + 85케이스 적대적 벤치마크: 55/55 차단, 오탐 0/30, p50 0.17–0.41ms)했습니다.',
+        '<strong>연구 범위 및 한계 안내:</strong> 대형 모음 저장소 2곳(<code>ComposioHQ/awesome-claude-skills</code>, <code>github/awesome-copilot</code>)은 각 400유닛 상한으로 샘플링했습니다. 82.4% 정책·위생 비중은 오탐률이 아니라 도메인 허용목록이 비어 있는 기본 정책 특성을 뜻합니다. 수동 검토(n=30)는 정성 분석이며 전체 코퍼스 정밀도·재현율로 일반화하지 않습니다. <code>mcp-runtime-guard v0.6.0</code>은 별도 검증(287개 테스트 + 112 서브테스트 + 85케이스 적대적 벤치마크: 55/55 차단, 오탐 0/30, HTTP/1.1·SSE 전송 가드)했습니다. 다중 모델 블라인드 판정(3,600건)은 인간 정답이 아닌 LLM 보조 프록시 판정입니다.',
       tlTitle: "연혁 & 수상 기록",
       tlSub: "검증된 보안 연구 발표, 오픈소스 릴리스, 대회 수상을 연도별로 쌓아갑니다.",
-      tl1Title: "2027 실증 연구 스냅샷 & skill-audit-guard v4.4.0",
+      tl1Title: "2027 실증 연구 · Paper Draft V2 & skill-audit-guard v4.8.0",
       tl1Desc:
-        "8대 공개 저장소(884,082스타 · 1,340유닛 · 4,308파일) 정적 스캔 및 v4.3.0 → v4.4.0 재현 절제 실험 공개 (hardcoded-secret -44.4%, 184+15 테스트, 핵심 패턴 4/4 유지).",
-      tl2Title: "mcp-runtime-guard v0.3.0 릴리스",
+        "8대 공개 저장소(884,082스타 · 1,340유닛 · 4,308파일) 정적 스캔, 4단계 오탐 보정(v4.3 대비 보안 탐지 -36.5%, BLOCK -23.6%), 3,600건 블라인드 프록시 판정, 클린룸 {C,S,U} AST taint, 405+15 테스트.",
+      tl2Title: "mcp-runtime-guard v0.6.0 & agent-audit-kit v2.2.0",
       tl2Desc:
-        "Base64 시크릿 탐지, 비셸 문장부호 분리, 방어적 부정문·이모지 ZWJ 구분을 반영한 양방향 stdio 보안 프록시 출시 (160개 테스트, 85케이스 적대적 벤치마크 55/55 차단 · 정상 오탐 0/30 · p50 0.17–0.41ms).",
+        "양방향 stdio JSON-RPC 및 HTTP/1.1 POST·Origin·SSE 스트림 바인딩 가드(287+112 테스트, 85케이스 55/55 차단 · 오탐 0/30)와 OWASP ASI01–ASI10 가상 아카이브 격리(178 테스트 · holdout100_v24 매칭페어 5/50 → 8/50).",
+      tlCertTitle: "Google AI 전문 자격증 취득 (8/8 전 강좌 완주)",
+      tlCertDesc:
+        "Coursera · MOEL Korea 공식 8개 강좌(AI 기초, 기획, 리서치, 문서·콘텐츠, 데이터 분석, 앱 빌드·디버깅·배포) 전 과정 수료 (2026-12-27).",
       tl3Title: "광주정보보호지원센터장상 수상",
       tl3Desc:
         "2026 호남지역 정보보호 해커톤 대회 · Team 0xDEADBEEF (조선대학교, 2026-11-07).",
