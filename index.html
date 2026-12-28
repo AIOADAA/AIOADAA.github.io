@@ -215,10 +215,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">SOC DETECTION · MIT · V1.2</span>
+            <span class="tag">SOC DETECTION · MIT · V1.4</span>
             <h3 data-i18n="p9Title">mcp-soc-detection-rules</h3>
-            <p data-i18n="p9Desc">Static and runtime detection rules (4 YARA, 5 Sigma) covering 4 real published MCP CVEs (CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110), with Elastic KQL, Splunk SPL, and Sentinel KQL query translations plus GitHub Actions CI validation.</p>
-            <div class="card-meta">9 Rules (4 YARA · 5 Sigma) · 4 Real MCP CVEs · SIEM Queries · CI Validated</div>
+            <p data-i18n="p9Desc">Static and runtime detection rules (4 YARA, 5 Sigma) covering 4 real published MCP CVEs (CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110), with Elastic KQL, Splunk SPL, and Sentinel KQL query translations plus live pySigma and yara-python CI validation.</p>
+            <div class="card-meta">9 Rules (4 YARA · 5 Sigma) · 4 Real MCP CVEs · pySigma & yara-python CI Green</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-soc-detection-rules" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-soc-detection-rules/tree/main/siem-queries" target="_blank" rel="noopener noreferrer">SIEM Queries ↗</a>
@@ -226,13 +226,24 @@
           </article>
 
           <article class="card">
-            <span class="tag">DEVSECOPS · MIT · V1.0</span>
+            <span class="tag">DEVSECOPS · MIT · V1.2</span>
             <h3 data-i18n="p10Title">fastapi-devsecops-gate-demo</h3>
-            <p data-i18n="p10Desc">FastAPI reference service hardened with non-root Docker and a 4-gate GitHub Actions CI/CD security pipeline (AST SAST, secret scan, dependency pinning, and CycloneDX SBOM) with reproducible FAIL → PATCH → PASS evidence.</p>
-            <div class="card-meta">4-Gate CI/CD · Non-Root Docker · CycloneDX SBOM · 8/8 Tests · FAIL→PATCH→PASS</div>
+            <p data-i18n="p10Desc">FastAPI reference service hardened with non-root Docker (UID 100) and a 4-gate GitHub Actions CI/CD security pipeline (strict PEP 508/440 dependency pinning, AST SAST, secret scan, and OpenAPI==CycloneDX SBOM 1.2.0) with reproducible FAIL → PATCH → PASS evidence.</p>
+            <div class="card-meta">Non-Root Docker UID 100 · OpenAPI==SBOM 1.2.0 · 18/18 Tests · FAIL→PATCH→PASS</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/fastapi-devsecops-gate-demo" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/fastapi-devsecops-gate-demo/blob/main/docs/GATE_PROOF.md" target="_blank" rel="noopener noreferrer">Gate Proof ↗</a>
+            </div>
+          </article>
+
+          <article class="card card-wide">
+            <span class="tag">INTERACTIVE LAB · MIT · V1.1</span>
+            <h3 data-i18n="p11Title">mcp-vuln-lab</h3>
+            <p data-i18n="p11Desc">Five self-contained zero-dependency Python sandboxes pairing vulnerable and patched implementations for real MCP CVEs (CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596) and tool rug-pull poisoning, with loopback-only PoCs, WRITEUP_KR.md walkthroughs, and Ubuntu Linux CI (--strict-symlink).</p>
+            <div class="card-meta">5 Labs · 4 Real MCP CVEs + Rug-Pull · 10/10 Tests · Ubuntu Linux --strict-symlink CI Green · Zero Deps</div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-vuln-lab" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-vuln-lab/blob/main/run_labs.py" target="_blank" rel="noopener noreferrer">Lab Runner ↗</a>
             </div>
           </article>
         </div>

@@ -54,18 +54,20 @@ test("provides Korean translations for project cards, rigor note, and timeline",
   assert.ok(appJs.includes("localStorage.setItem(\"dohyeon_lang\""), "missing language persistence");
 });
 
-test("includes mcp-soc-detection-rules and fastapi-devsecops-gate-demo cards with EN/KO copy", () => {
+test("includes 11 project cards with EN/KO copy and CI details for cards 9–11", () => {
   const grid = html.split('<div class="cards">')[1].split("</section>")[0];
-  const cards = grid.match(/<article class="card"[^>]*>[\s\S]*?<\/article>/g) ?? [];
-  assert.equal(cards.length, 10);
+  const cards = grid.match(/<article class="card(?: card-wide)?"[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(cards.length, 11);
   assert.ok(cards[7].includes("safe-game-compressor"));
   const en = appJs.match(/en: \{([\s\S]*?)\n    \},/)?.[1] ?? "";
   const ko = appJs.match(/ko: \{([\s\S]*?)\n    \}/)?.[1] ?? "";
-  for (const [number, repo, token] of [
-    [9, "mcp-soc-detection-rules", "CVE-2025-53109"],
-    [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM"],
+  for (const [number, repo, token, ...details] of [
+    [9, "mcp-soc-detection-rules", "CVE-2025-53109", "V1.4", "pySigma & yara-python CI Green"],
+    [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM", "V1.2", "OpenAPI==SBOM 1.2.0", "18/18 Tests"],
+    [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.1", "--strict-symlink"],
   ]) {
     const card = cards[number - 1];
+    for (const detail of details) assert.ok(card.includes(detail), `missing ${detail} in ${repo}`);
     const key = `p${number}Desc`;
     assert.ok(card.includes(`>${repo}</h3>`));
     const copy = card.match(new RegExp(`<p data-i18n="${key}">([^<]+)</p>`))?.[1];

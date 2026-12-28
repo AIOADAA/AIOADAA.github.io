@@ -336,6 +336,7 @@ section.band {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(120, 247, 200, 0.14);
 }
+.card-wide { grid-column: 1 / -1; }
 .tag {
   display: inline-block;
   align-self: flex-start;

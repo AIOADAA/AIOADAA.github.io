@@ -104,10 +104,13 @@
         "Hands-on offensive vulnerability analysis across web, crypto, forensics, and AI agent red-teaming. Recipient of the Gwangju Information Security Support Center Director's Award at the 2026 Honam Regional Information Security Hackathon.",
       p9Title: "mcp-soc-detection-rules",
       p9Desc:
-        "Static and runtime detection rules (4 YARA, 5 Sigma) covering 4 real published MCP CVEs (CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110), with Elastic KQL, Splunk SPL, and Sentinel KQL query translations plus GitHub Actions CI validation.",
+        "Static and runtime detection rules (4 YARA, 5 Sigma) covering 4 real published MCP CVEs (CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110), with Elastic KQL, Splunk SPL, and Sentinel KQL query translations plus live pySigma and yara-python CI validation.",
       p10Title: "fastapi-devsecops-gate-demo",
       p10Desc:
-        "FastAPI reference service hardened with non-root Docker and a 4-gate GitHub Actions CI/CD security pipeline (AST SAST, secret scan, dependency pinning, and CycloneDX SBOM) with reproducible FAIL → PATCH → PASS evidence.",
+        "FastAPI reference service hardened with non-root Docker (UID 100) and a 4-gate GitHub Actions CI/CD security pipeline (strict PEP 508/440 dependency pinning, AST SAST, secret scan, and OpenAPI==CycloneDX SBOM 1.2.0) with reproducible FAIL → PATCH → PASS evidence.",
+      p11Title: "mcp-vuln-lab",
+      p11Desc:
+        "Five self-contained zero-dependency Python sandboxes pairing vulnerable and patched implementations for real MCP CVEs (CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596) and tool rug-pull poisoning, with loopback-only PoCs, WRITEUP_KR.md walkthroughs, and Ubuntu Linux CI (--strict-symlink).",
       ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
       ablSub: "Same 8 repositories, identical commit SHAs, 1,340 units, 4,308 files. Zero third-party code executed.",
       tblHead: "8 Flagship Repositories (v4.4.0 Security-Signal View)",
@@ -185,10 +188,13 @@
         "웹·암호·포렌식·AI 에이전트 레드팀 취약점 분석을 실습하는 공간입니다. 2026 호남지역 정보보호 해커톤 대회에서 광주정보보호지원센터장상(Team 0xDEADBEEF)을 수상했습니다.",
       p9Title: "mcp-soc-detection-rules",
       p9Desc:
-        "실제 공개된 MCP CVE 4건(CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110)을 다루는 YARA 4종·Sigma 5종 탐지 규칙 모음입니다. Elastic KQL·Splunk SPL·Sentinel KQL 쿼리 변환 문서와 GitHub Actions 자동 검증을 함께 제공합니다.",
+        "실제 공개된 MCP CVE 4건(CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110)을 다루는 YARA 4종·Sigma 5종 탐지 규칙 모음입니다. Elastic KQL·Splunk SPL·Sentinel KQL 쿼리 변환과 pySigma·yara-python 자동 CI 검증을 함께 제공합니다.",
       p10Title: "fastapi-devsecops-gate-demo",
       p10Desc:
-        "non-root Docker와 GitHub Actions 4중 보안 게이트(AST 정적 분석, 비밀정보 스캔, 의존성 버전 고정, CycloneDX SBOM 생성)를 적용한 FastAPI 데모 저장소입니다. 취약 상태 FAIL → 패치 → PASS 재현 증거를 포함합니다.",
+        "non-root Docker(UID 100)와 GitHub Actions 4중 보안 게이트(PEP 508/440 의존성 버전 고정, AST 정적 분석, 비밀정보 스캔, OpenAPI==CycloneDX SBOM 1.2.0)를 적용한 FastAPI 데모 저장소입니다. 취약 상태 FAIL → 패치 → PASS 재현 증거를 포함합니다.",
+      p11Title: "mcp-vuln-lab",
+      p11Desc:
+        "실제 MCP CVE 4건(CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596)과 도구 러그풀 중독을 취약·패치 코드로 나란히 비교하는 무의존성 Python 샌드박스 5종입니다. 루프백 전용 PoC, 한국어 WRITEUP_KR.md 해설, Ubuntu Linux CI(--strict-symlink) 검증을 포함합니다.",
       ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",
       ablSub: "동일 커밋 해시 · 1,340유닛 · 4,308파일 대상, 외부 코드 무실행 정적 분석.",
       tblHead: "8대 플래그십 저장소 (v4.4.0 보안 시그널 기준)",
