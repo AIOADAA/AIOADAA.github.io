@@ -64,7 +64,7 @@ test("includes 11 project cards with EN/KO copy and CI details for cards 9–11"
   for (const [number, repo, token, ...details] of [
     [9, "mcp-soc-detection-rules", "CVE-2025-53109", "V1.4", "pySigma & yara-python CI Green"],
     [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM", "V1.2", "OpenAPI==SBOM 1.2.0", "18/18 Tests"],
-    [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.1", "--strict-symlink"],
+    [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.2", "15/15 Tests", "--strict-symlink"],
   ]) {
     const card = cards[number - 1];
     for (const detail of details) assert.ok(card.includes(detail), `missing ${detail} in ${repo}`);
