@@ -102,6 +102,12 @@
         "Bidirectional stdio JSON-RPC security proxy for Model Context Protocol servers. Enforces SHA-256 tool-schema rug-pull pinning, batch blocking, Unicode Cf/NFKC spoof defense, UNC/device & realpath symlink containment, v0.6.0 clean-room HTTP/1.1 POST framing/Origin/SSE stream-binding guard, and 85-case benchmark (55/55 deny · 0/30 FP).",
       p4Desc:
         "Hands-on offensive vulnerability analysis across web, crypto, forensics, and AI agent red-teaming. Recipient of the Gwangju Information Security Support Center Director's Award at the 2026 Honam Regional Information Security Hackathon.",
+      p9Title: "mcp-soc-detection-rules",
+      p9Desc:
+        "Static and runtime detection rules (4 YARA, 5 Sigma) covering 4 real published MCP CVEs (CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110), with Elastic KQL, Splunk SPL, and Sentinel KQL query translations plus GitHub Actions CI validation.",
+      p10Title: "fastapi-devsecops-gate-demo",
+      p10Desc:
+        "FastAPI reference service hardened with non-root Docker and a 4-gate GitHub Actions CI/CD security pipeline (AST SAST, secret scan, dependency pinning, and CycloneDX SBOM) with reproducible FAIL → PATCH → PASS evidence.",
       ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
       ablSub: "Same 8 repositories, identical commit SHAs, 1,340 units, 4,308 files. Zero third-party code executed.",
       tblHead: "8 Flagship Repositories (v4.4.0 Security-Signal View)",
@@ -177,6 +183,12 @@
         "Model Context Protocol 서버용 양방향 stdio JSON-RPC 보안 프록시입니다. SHA-256 스키마 고정, 배치 차단, Unicode Cf/NFKC 스푸핑 방어, UNC/디바이스 및 realpath 심볼릭 링크 격리, v0.6.0 HTTP/1.1 POST 프레이밍/Origin/SSE 스트림 바인딩 가드를 지원하며 85케이스 적대적 벤치마크(55/55 차단 · 정상 오탐 0/30)를 통과했습니다.",
       p4Desc:
         "웹·암호·포렌식·AI 에이전트 레드팀 취약점 분석을 실습하는 공간입니다. 2026 호남지역 정보보호 해커톤 대회에서 광주정보보호지원센터장상(Team 0xDEADBEEF)을 수상했습니다.",
+      p9Title: "mcp-soc-detection-rules",
+      p9Desc:
+        "실제 공개된 MCP CVE 4건(CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110)을 다루는 YARA 4종·Sigma 5종 탐지 규칙 모음입니다. Elastic KQL·Splunk SPL·Sentinel KQL 쿼리 변환 문서와 GitHub Actions 자동 검증을 함께 제공합니다.",
+      p10Title: "fastapi-devsecops-gate-demo",
+      p10Desc:
+        "non-root Docker와 GitHub Actions 4중 보안 게이트(AST 정적 분석, 비밀정보 스캔, 의존성 버전 고정, CycloneDX SBOM 생성)를 적용한 FastAPI 데모 저장소입니다. 취약 상태 FAIL → 패치 → PASS 재현 증거를 포함합니다.",
       ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",
       ablSub: "동일 커밋 해시 · 1,340유닛 · 4,308파일 대상, 외부 코드 무실행 정적 분석.",
       tblHead: "8대 플래그십 저장소 (v4.4.0 보안 시그널 기준)",

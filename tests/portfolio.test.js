@@ -54,6 +54,32 @@ test("provides Korean translations for project cards, rigor note, and timeline",
   assert.ok(appJs.includes("localStorage.setItem(\"dohyeon_lang\""), "missing language persistence");
 });
 
+test("includes mcp-soc-detection-rules and fastapi-devsecops-gate-demo cards with EN/KO copy", () => {
+  const grid = html.split('<div class="cards">')[1].split("</section>")[0];
+  const cards = grid.match(/<article class="card"[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(cards.length, 10);
+  assert.ok(cards[7].includes("safe-game-compressor"));
+  const en = appJs.match(/en: \{([\s\S]*?)\n    \},/)?.[1] ?? "";
+  const ko = appJs.match(/ko: \{([\s\S]*?)\n    \}/)?.[1] ?? "";
+  for (const [number, repo, token] of [
+    [9, "mcp-soc-detection-rules", "CVE-2025-53109"],
+    [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM"],
+  ]) {
+    const card = cards[number - 1];
+    const key = `p${number}Desc`;
+    assert.ok(card.includes(`>${repo}</h3>`));
+    const copy = card.match(new RegExp(`<p data-i18n="${key}">([^<]+)</p>`))?.[1];
+    assert.ok(copy?.includes(token), `missing ${token} in HTML ${key}`);
+    for (const [lang, block] of [["en", en], ["ko", ko]]) {
+      assert.ok(block.includes(`p${number}Title: "${repo}"`), `missing ${repo} in ${lang}`);
+      const desc = block.match(new RegExp(`${key}:\\s*"([^"]+)"`))?.[1];
+      assert.ok(desc?.includes(token), `missing ${token} in ${lang}.${key}`);
+      if (lang === "en") assert.equal(desc, copy);
+      else assert.match(desc, /[가-힣]/);
+    }
+  }
+});
+
 test("bundled empirical JSON data parses and totals match", () => {
   const summary = JSON.parse(fs.readFileSync(path.join(ROOT, "data/summary.json"), "utf8"));
   const ablation = JSON.parse(fs.readFileSync(path.join(ROOT, "data/ablation_v430_vs_v440.json"), "utf8"));

@@ -417,6 +417,7 @@ section.band {
   background: var(--bg-elev);
   border-radius: 12px;
   padding: 20px;
+  min-width: 0;
 }
 .panel h3 { margin: 0 0 12px; font-size: 16.5px; }
 .tbl-wrap { overflow-x: auto; }
