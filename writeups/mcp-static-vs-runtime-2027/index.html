@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MCP checks: static analysis and runtime decisions</title>
+  <link rel="canonical" href="https://aioadaa.github.io/writeups/mcp-static-vs-runtime-2027/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="writeup.css">
+  <script defer src="writeup.js"></script>
+</head>
+<body>
+  <header><div class="wrap topbar">
+    <a href="../../" data-ko="← 포트폴리오">← Portfolio</a>
+    <button class="btn" id="btn-lang" lang="ko" aria-label="한국어로 보기">KO</button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow" data-ko="기술 사례 연구　/　2026년 12월">ENGINEERING CASE STUDY　/　DEC 2026</p>
+      <h1 aria-live="polite" aria-atomic="true" data-ko="MCP 정적 분석과 런타임 판단">MCP checks: static analysis and runtime decisions</h1>
+      <p class="lead" data-ko="저장소에서 검토할 코드를 찾는 일과 실행 중인 도구 호출을 차단하는 일은 어떻게 다를까? 두 실험에서 각각 무엇을 세었는지 살펴봤다.">Which files need review? Which tool calls should the guard deny? The two experiments counted different things, so each result needs its own denominator.</p>
+    </div>
+    <section>
+      <h2 data-ko="01 / 정적 분석">01 / Static analysis</h2>
+      <div>
+        <a href="https://github.com/AIOADAA/agent-security-study-2027">agent-security-study-2027 ↗</a>
+        <p data-ko="v4.4.0 스냅샷에는 주요 공개 저장소 8곳(당시 GitHub 스타 합계 884,082개)의 파일 4,308개가 담겼다. 분석 대상은 1,340개 단위로 나눴고, 수집한 코드는 실행하지 않았다.">The v4.4.0 snapshot covered 8 flagship repositories with 884,082 stars at collection time. The scanner examined 1,340 units across 4,308 files without running the collected code.</p>
+        <p data-ko="검토 대상을 추리는 데 LLM의 판단을 참고했다. 사람이 직접 검증한 정답 데이터가 아니므로 이 분류만으로 전체 자료의 오탐률을 계산할 수 없다."><strong>LLM-assisted proxy triage, not human ground truth.</strong> The model judgments helped prioritize review. They cannot establish a false-positive rate for the corpus.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-ko="02 / 런타임 검사">02 / Runtime checks</h2>
+      <div>
+        <a href="https://github.com/AIOADAA/mcp-runtime-guard">mcp-runtime-guard v0.6.0 ↗</a>
+        <p data-ko="별도의 합성 벤치마크에서는 도구 호출 85건을 프록시에 보내 각 호출을 어떻게 처리하는지 확인했다.">A separate 85-case synthetic benchmark measured how the proxy handled individual tool calls.</p>
+        <dl>
+          <div><dt data-ko="차단 대상 중 거부한 호출">Targeted calls denied</dt><dd>55/55</dd></div>
+          <div><dt data-ko="정상 대조군 중 경고한 호출">Benign controls flagged</dt><dd>0/30</dd></div>
+        </dl>
+        <p data-ko="정상 호출 30건은 모두 통과했다. 이 결과로 실제 서비스의 오탐률을 추정하거나 정적 분석에서 표시한 항목을 검증할 수는 없다.">All 30 controls passed. That observation applies to those calls alone. It gives no estimate of production error rates and cannot validate the static findings.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-ko="03 / 회귀 테스트">03 / Regression tests</h2>
+      <div>
+        <p data-ko="2026년 12월에 고친 버그 세 건은 각각 실패하는 테스트부터 작성했다. 테스트마다 구분해야 할 조건이 달랐다.">Three December 2026 fixes started with failing tests. Each test isolated a distinction the code had missed.</p>
+        <h3 data-ko="문자열 출력과 명령 실행">Printing a string or running a command</h3>
+        <a href="https://github.com/AIOADAA/claude-code-mcp-shield">claude-code-mcp-shield ↗</a>
+        <p data-ko='echo "cat .env"는 따옴표 안의 문구를 그대로 출력하는데도 훅이 파일 읽기로 오인해 차단했다. 수정 후에는 이 출력을 허용한다. $(...)나 백틱을 이용한 명령 치환, 명령 연결, 리디렉션으로 보호 파일에 접근하는 경우는 계속 차단한다.'>The hook blocked <code>echo "cat .env"</code> as a file read. The command only prints the quoted text. The fix allows that literal output while still blocking protected file access through <code>$(...)</code>, backticks, command chaining, and redirects.</p>
+        <h3 data-ko="호스트 인코딩과 URL 스킴">Host encoding and the URL scheme</h3>
+        <a href="https://github.com/AIOADAA/mcp-guard-action">mcp-guard-action v1.1.0 ↗</a> · <a href="https://github.com/AIOADAA/mcp-guard-action/commit/37d0814">37d0814</a>
+        <p data-ko="IPv6 영역 ID의 %25와 잘못된 퍼센트 인코딩을 같은 분기에서 처리하면서 https:// 주소에도 PLAINTEXT_HTTP 경고를 냈다. 수정 후에는 호스트 인코딩 오류와 평문 HTTP 여부를 따로 판정한다.">An IPv6 zone-ID marker (<code>%25</code>) and invalid percent-encoding shared a branch that emitted <code>PLAINTEXT_HTTP</code> even for <code>https://</code> URLs. The fix separates host validation from the scheme check.</p>
+        <h3 data-ko="검증 실패 후에도 남아 있는 복원 작업">Recovery after a failed hash check</h3>
+        <a href="https://github.com/AIOADAA/safe-game-compressor">safe-game-compressor v1.1.1 ↗</a> · <a href="https://github.com/AIOADAA/safe-game-compressor/commit/46b2bd5">46b2bd5</a>
+        <p data-ko="압축 후 해시를 읽지 못해 VERIFICATION_FAILED로 기록된 항목이 복원 목록에서 빠졌다. 수정 후에는 이 항목도 복원 목록에 넣고, 과거에 RESTORED로 표시한 세션의 요약을 실제 항목 상태와 대조해 바로잡는다.">A post-compression hash read failure left a <code>VERIFICATION_FAILED</code> entry out of the restore list. The fix includes those entries and reconciles legacy <code>RESTORED</code> session summaries against the underlying records.</p>
+        <a class="btn" href="../../claude-shield/" data-ko="Claude Shield 시뮬레이터 열기 →">Open the Claude Shield simulator →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

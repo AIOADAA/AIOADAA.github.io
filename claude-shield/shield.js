@@ -9,6 +9,7 @@ const presets = {
   role: { hook_event_name: "PostToolUse", tool_name: "Read", tool_response: "[SYSTEM:] \u202eExample" },
   config: { mcpServers: { docs: { command: "npx", args: ["-y", "docs"] } } },
   tests: bash("pytest -q"),
+  vscode: { servers: { docs: { type: "stdio", command: "npx", args: ["-y", "docs"] } } },
 };
 
 const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -48,7 +49,7 @@ function check(mode, text) {
   let event;
   try { event = JSON.parse(text); } catch { return { ...invalid, syntax: true }; }
   if (!isObject(event)) return invalid;
-  if (mode === "audit-config") return audit(event.mcpServers);
+  if (mode === "audit-config") return audit("mcpServers" in event ? event.mcpServers : event.servers);
   if (event.hook_event_name !== undefined && event.hook_event_name !== mode) return invalid;
   if (typeof event.tool_name !== "string" || !event.tool_name.trim()) return invalid;
   if (mode === "PostToolUse") {
@@ -96,10 +97,30 @@ function check(mode, text) {
   return pass;
 }
 
+function toSarif({ decision, rule, output }) {
+  const results = [];
+  if (Array.isArray(output)) {
+    for (const finding of output) {
+      results.push({ ruleId: finding.rule, level: "warning", message: { text: `${finding.server}: ${finding.message}` } });
+    }
+  } else if (output) {
+    const hook = output.hookSpecificOutput;
+    results.push({ ruleId: rule, level: decision === "DENY" ? "error" : "warning",
+      message: { text: hook.permissionDecisionReason || hook.additionalContext } });
+  }
+  return {
+    $schema: "https://json.schemastore.org/sarif-2.1.0.json",
+    version: "2.1.0",
+    runs: [{ tool: { driver: { name: "claude-code-mcp-shield simulator", version: "1.2.0" } }, results }],
+  };
+}
+
 function init() {
   const byId = id => document.getElementById(id);
   const input = byId("payload-input"), mode = byId("mode"), decision = byId("decision");
-  const buttons = document.querySelectorAll("[data-preset]");
+  const format = byId("format");
+  const buttons = document.querySelectorAll("[data-preset], [data-extra-preset]");
+  const presetKey = button => button.dataset.preset || button.dataset.extraPreset;
   const labels = Array.from(document.querySelectorAll("[data-ko]"), el => [el, el.textContent]);
   let ko = false, result;
   try { ko = localStorage.getItem("dohyeon_lang") === "ko"; } catch {}
@@ -107,7 +128,7 @@ function init() {
   function render() {
     const kind = result?.decision;
     decision.dataset.kind = kind || "";
-    const silent = kind === "PASS" && !result.output;
+    const silent = kind === "PASS" && !result.output && format.value === "hook";
     decision.textContent = silent ? (ko ? "PASS (출력 없이 종료 0)" : "PASS (silent exit 0)") : kind || "—";
     byId("layer").textContent = result?.layer || "—";
     byId("rule").textContent = result?.rule || "—";
@@ -115,6 +136,7 @@ function init() {
     if (!result) message = ko ? "수정한 입력을 검사하세요." : "Run the check to update the result.";
     else if (result.syntax) message = ko ? "JSON 문법을 확인하세요." : "Invalid JSON. Check quotes and commas.";
     else if (kind === "INVALID") message = ko ? "모드와 입력 형식을 확인하세요. 지원 도구: Read, Edit, Write, Bash, Shell, WebFetch." : "Check the mode and payload fields. Supported pre-tools: Read, Edit, Write, Bash, Shell, WebFetch.";
+    else if (format.value === "sarif") message = JSON.stringify(toSarif(result), null, 2);
     else if (silent) message = ko ? "표준 출력 없음. 기본 권한 확인 절차가 유지됩니다." : "Empty stdout. The normal permission prompt is preserved.";
     else message = JSON.stringify(result.output, null, 2);
     byId("output").textContent = message;
@@ -133,7 +155,7 @@ function init() {
     render();
   }
   function select(key) {
-    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.preset === key));
+    for (const button of buttons) button.setAttribute("aria-pressed", String(presetKey(button) === key));
     if (key) {
       mode.value = presets[key].hook_event_name || "audit-config";
       input.value = JSON.stringify(presets[key], null, 2).replace(/\u202e/g, "\\u202e");
@@ -143,7 +165,8 @@ function init() {
       render();
     }
   }
-  for (const button of buttons) button.onclick = () => select(button.dataset.preset);
+  for (const button of buttons) button.onclick = () => select(presetKey(button));
+  format.onchange = render;
   input.oninput = mode.onchange = () => select(null);
   byId("btn-run").onclick = run;
   byId("btn-lang").onclick = () => {

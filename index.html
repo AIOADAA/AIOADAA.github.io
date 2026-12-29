@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>dohyeon2233 — Dohyeon Kim | AI Agent &amp; MCP Security Research</title>
   <meta name="description" content="Dohyeon Kim (dohyeon2233, @AIOADAA) — Dept. of Information Security, Chosun University. Static &amp; runtime AI agent security tooling, empirical ecosystem study (884k stars, 1,340 units), and offensive CTF engineering." />
@@ -112,7 +113,7 @@
               <button type="button" class="term-tab" data-tab="mrg">mcp-runtime-guard v0.6.0</button>
               <button type="button" class="term-tab" data-tab="abl">empirical-ablation</button>
             </div>
-            <span class="mono" style="font-size:12px;color:var(--mute);">offline · static · MIT</span>
+            <span class="mono term-meta">offline · static · MIT</span>
           </div>
           <pre class="term-pre" id="term-output"></pre>
         </div>
@@ -173,10 +174,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">OPEN SOURCE · MIT · V2.2.0</span>
+            <span class="tag">OPEN SOURCE · MIT · V2.3.0</span>
             <h3>agent-audit-kit</h3>
-            <p>Zero-dependency offline security audit CLI mapping findings to OWASP Agentic Top 10 (ASI01–ASI10) with v2.2.0 clean-room virtual archive containment &amp; config overlay/pin checking, strict proxy/npx/Docker checks, --fail-on CI gates, --baseline diff mode, KO/EN print-to-PDF HTML, and SARIF 2.1.0.</p>
-            <div class="card-meta">v2.2.0 · OWASP ASI01–10 · Trie Inventory/Overlay · 178 Tests · Ruff 0</div>
+            <p>Zero-dependency offline security audit CLI mapping findings to OWASP Agentic Top 10 (ASI01–ASI10) with v2.3.0 wheel-verified virtual inventory, unified probe coverage (mcpServers + servers), metadata.goog/169.254.170.2 checks, baseline diff + coverage warnings, strict JSON parsing, KO/EN HTML, and SARIF 2.1.0.</p>
+            <div class="card-meta">v2.3.0 · OWASP ASI01–10 · 210 Tests · Win + Ubuntu CI (3.11–3.13) · Wheel Verified</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/agent-audit-kit" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./audit-kit/">Live Grader ↗</a>
@@ -249,10 +250,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">CLAUDE CODE HOOK · MIT · V1.1.0</span>
+            <span class="tag">CLAUDE CODE HOOK · MIT · V1.2.0</span>
             <h3 data-i18n="p12Title">claude-code-mcp-shield</h3>
             <p data-i18n="p12Desc">Zero-dependency PreToolUse/PostToolUse security hook and MCP config auditor for Claude Code, VS Code, and Cursor. Blocks sensitive files, exfil shell chains, obfuscated IP/IMDS egress, and BiDi/role-override outputs with SARIF 2.1.0, --fail-on, --policy, and Windows/Ubuntu CI.</p>
-            <div class="card-meta">5 Guard Layers · SARIF 2.1.0 · VS Code/Cursor · --policy · 97/97 Tests · Win + Ubuntu CI</div>
+            <div class="card-meta">5 Guard Layers · action.yml · rules/explain · SARIF 2.1.0 · 107/107 Tests · Win + Ubuntu CI</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/claude-code-mcp-shield" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./claude-shield/" data-i18n="shieldDemo">Try Simulator ↗</a>
@@ -269,6 +270,7 @@
             <h2 data-i18n="ablTitle">Empirical Corpus &amp; v4.3.0 → v4.4.0 Ablation</h2>
             <p data-i18n="ablSub">Same 8 repositories, identical commit SHAs, 1,340 units, 4,308 files. Zero third-party code executed.</p>
           </div>
+          <a class="btn btn-sm" href="./writeups/mcp-static-vs-runtime-2027/" data-i18n="caseStudy">Case study: Static vs. runtime MCP checks →</a>
           <a class="btn btn-sm" href="https://github.com/AIOADAA/agent-security-study-2027/blob/main/REPORT_EN.md" target="_blank" rel="noopener noreferrer">Read Full Report ↗</a>
         </div>
 
@@ -372,7 +374,7 @@
       </div>
     </section>
 
-    <section class="band" id="about" style="border-bottom:0;">
+    <section class="band" id="about">
       <div class="wrap">
         <div class="sec-head">
           <div>

@@ -18,7 +18,6 @@
 
   let lang = readSavedLang();
   let currentTab = "sag";
-  let latestAblation = null;
 
   const SNIPPETS = {
     sag: `$ skill-audit-guard audit ./untrusted-skill --format json
@@ -56,7 +55,8 @@
   holdout100_v24    : pairs 5/50 -> 8/50 (TP 18->21, FP 13->13, 0 added FP, FPR 26.0%)`,
   };
 
-  const FALLBACK_REPOS = [
+  // Keep the snapshot available under connect-src 'none'. Tests compare it with data/summary.json.
+  const REPOS = [
     { repo: "obra/superpowers", stars: 341057, units_scanned: 15, sec_pass_count: 10, sec_block_count: 3 },
     { repo: "anthropics/skills", stars: 210024, units_scanned: 20, sec_pass_count: 8, sec_block_count: 7 },
     { repo: "modelcontextprotocol/servers", stars: 93021, units_scanned: 18, sec_pass_count: 8, sec_block_count: 10 },
@@ -71,6 +71,7 @@
     en: {
       ctaShield: "Try Claude Shield ↗",
       shieldDemo: "Try Simulator ↗",
+      caseStudy: "Case study: Static vs. runtime MCP checks →",
       p12Title: "claude-code-mcp-shield",
       p12Desc: "Zero-dependency PreToolUse/PostToolUse security hook and MCP config auditor for Claude Code, VS Code, and Cursor. Blocks sensitive files, exfil shell chains, obfuscated IP/IMDS egress, and BiDi/role-override outputs with SARIF 2.1.0, --fail-on, --policy, and Windows/Ubuntu CI.",
       btnLang: "KR",
@@ -159,6 +160,7 @@
     ko: {
       ctaShield: "Claude Shield 체험 ↗",
       shieldDemo: "시뮬레이터 체험 ↗",
+      caseStudy: "사례 연구: MCP 정적 분석과 런타임 검사 →",
       p12Title: "claude-code-mcp-shield",
       p12Desc: "Claude Code·VS Code·Cursor용 무의존성 PreToolUse·PostToolUse 보안 훅 및 MCP 설정 점검 도구입니다. 민감 파일, 위험 셸·유출 체인, 난독화 IP·IMDS, 비가시 BiDi·역할 덮어쓰기를 차단·경고하며 SARIF 2.1.0, --fail-on, --policy와 Windows·Ubuntu CI(97/97 테스트)를 제공합니다.",
       btnLang: "EN",
@@ -275,7 +277,7 @@
     });
   }
 
-  function renderBars(ablation) {
+  function renderBars() {
     const wrap = document.getElementById("ablation-bars");
     if (!wrap) return;
     const dict = I18N[lang];
@@ -288,9 +290,6 @@
       { label: dict.barSecret, val: "-44.4% (99→55)", pct: 44.4, cls: "" },
       { label: dict.barRetention, val: "4/4 (100%)", pct: 100, cls: "" },
     ];
-    if (ablation && ablation.after_v440) {
-      rows[3].val = `${ablation.after_v440.sec_rates.BLOCK}% (${ablation.after_v440.sec_verdicts.BLOCK})`;
-    }
     rows.forEach((item) => {
       const box = document.createElement("div");
       box.className = "bar-item";
@@ -336,7 +335,7 @@
     const btn = document.getElementById("btn-lang");
     if (btn) btn.textContent = dict.btnLang;
     document.documentElement.lang = lang;
-    renderBars(latestAblation);
+    renderBars();
   }
 
   document.getElementById("btn-lang")?.addEventListener("click", () => {
@@ -363,19 +362,6 @@
   });
 
   renderTerminal();
-  renderTable(FALLBACK_REPOS);
+  renderTable(REPOS);
   applyLang();
-
-  Promise.all([
-    fetch("./data/summary.json").then((r) => (r.ok ? r.json() : null)),
-    fetch("./data/ablation_v430_vs_v440.json").then((r) => (r.ok ? r.json() : null)),
-  ])
-    .then(([sum, abl]) => {
-      if (sum && Array.isArray(sum.repositories)) renderTable(sum.repositories);
-      if (abl) {
-        latestAblation = abl;
-        renderBars(abl);
-      }
-    })
-    .catch(() => {});
 })();

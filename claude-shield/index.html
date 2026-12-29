@@ -21,7 +21,7 @@
   </div></header>
   <main class="wrap">
     <div class="intro">
-      <div class="eyebrow" data-ko="보안 실험실　/　훅 시뮬레이터　 v1.1.0">SECURITY LAB　/　HOOK SIMULATOR　 v1.1.0</div>
+      <div class="eyebrow" data-ko="보안 실험실　/　훅 시뮬레이터　 v1.2.0">SECURITY LAB　/　HOOK SIMULATOR　 v1.2.0</div>
       <h1>Claude Shield<span>.</span></h1>
       <p data-ko="모든 검사는 브라우저에서만 실행합니다. 명령을 실행하거나 입력을 전송하지 않습니다.">Checks run 100% locally in your browser. No commands run and no input leaves this page.</p>
       <p data-ko="Claude Code 공식 PreToolUse·PostToolUse JSON 규격에 따라 hookSpecificOutput 응답을 모의 생성합니다.">Simulate Claude Code’s official PreToolUse and PostToolUse JSON contract with hookSpecificOutput.</p>
@@ -33,6 +33,11 @@
       <button data-preset="role" data-ko="도구 응답 [SYSTEM:] + BiDi">PostToolUse [SYSTEM:] + BiDi</button>
       <button data-preset="config" data-ko="버전 미고정 npx -y .mcp.json">Unpinned npx -y .mcp.json</button>
       <button data-preset="tests" data-ko="정상 명령 pytest -q">Benign pytest -q</button>
+    </div>
+    <div class="options">
+      <button class="btn btn-sm" data-extra-preset="vscode" data-ko='VS Code "servers" 설정'>VS Code "servers" Config</button>
+      <label for="format" data-ko="출력 형식">Output Format</label>
+      <select id="format"><option value="hook">Hook JSON</option><option value="sarif">SARIF 2.1.0</option></select>
     </div>
     <div class="workspace">
       <section class="panel editor">
@@ -48,6 +53,12 @@
         <div class="match"><span data-ko="보호 계층">Layer</span><code id="layer"></code><span data-ko="규칙 ID">Rule ID</span><code id="rule"></code></div>
         <pre id="output" tabindex="0"></pre>
       </section>
+    </div>
+    <div class="cli">
+      <strong>CLI v1.2.0</strong>
+      <code>claude-code-mcp-shield rules</code>
+      <code>claude-code-mcp-shield explain &lt;rule-id&gt;</code>
+      <code>action.yml</code>
     </div>
     <details>
       <summary>.claude/settings.json</summary>

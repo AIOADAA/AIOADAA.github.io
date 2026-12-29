@@ -15,6 +15,12 @@ p, small, .match { margin: 0; color: var(--mute); }
 .presets button::before { counter-increment: preset; content: '0' counter(preset); margin-right: 12px; color: var(--mute); }
 .presets button:hover, .presets [aria-pressed=true] { border-color: var(--mint); }
 .presets [aria-pressed=true], .presets [aria-pressed=true]::before { color: var(--mint); background: var(--mint-dim); }
+.options, .cli { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0; }
+.options label { margin-left: auto; color: var(--mute); font-size: 14px; }
+.options > :is(button, select) { min-height: 44px; }
+.options [aria-pressed=true] { color: var(--mint); border-color: var(--mint); background: var(--mint-dim); }
+.cli { font-size: 13px; padding: 12px 0; border-top: 1px solid var(--line); }
+.cli strong { color: var(--mint); }
 .workspace { grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
 .editor { display: flex; flex-direction: column; }
 .bar { justify-content: space-between; background: var(--bg-elev); padding: 10px 16px; min-height: 60px; }
@@ -40,6 +46,8 @@ aside h2 { margin-bottom: 6px; }
   .workspace { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .options button { width: 100%; }
+  .options label { margin: 0 auto 0 0; }
   .intro { margin: 20px 0; font-size: 14px; }
   .presets button { padding: 8px; font-size: 12px; }
   .presets button::before { display: none; }
