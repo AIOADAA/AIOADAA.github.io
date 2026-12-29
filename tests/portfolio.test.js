@@ -62,7 +62,7 @@ test("includes 11 project cards with EN/KO copy and CI details for cards 9–11"
   const en = appJs.match(/en: \{([\s\S]*?)\n    \},/)?.[1] ?? "";
   const ko = appJs.match(/ko: \{([\s\S]*?)\n    \}/)?.[1] ?? "";
   for (const [number, repo, token, ...details] of [
-    [9, "mcp-soc-detection-rules", "CVE-2025-53109", "V1.4", "pySigma & yara-python CI Green"],
+    [9, "mcp-soc-detection-rules", "CVE-2025-53109", "V1.5", "11 Rules (5 YARA · 6 Sigma)", "pySigma & yara-python CI Green"],
     [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM", "V1.2", "OpenAPI==SBOM 1.2.0", "18/18 Tests"],
     [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.2", "15/15 Tests", "--strict-symlink"],
   ]) {

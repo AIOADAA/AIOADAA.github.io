@@ -104,7 +104,7 @@
         "Hands-on offensive vulnerability analysis across web, crypto, forensics, and AI agent red-teaming. Recipient of the Gwangju Information Security Support Center Director's Award at the 2026 Honam Regional Information Security Hackathon.",
       p9Title: "mcp-soc-detection-rules",
       p9Desc:
-        "Static and runtime detection rules (4 YARA, 5 Sigma) covering 4 real published MCP CVEs (CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110), with Elastic KQL, Splunk SPL, and Sentinel KQL query translations plus live pySigma and yara-python CI validation.",
+        "Static and runtime detection rules (5 YARA, 6 Sigma) covering 4 real published MCP CVEs (CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110) and obfuscated indirect-prompt egress, with Elastic KQL, Splunk SPL, and Sentinel KQL query translations plus live pySigma and yara-python CI validation.",
       p10Title: "fastapi-devsecops-gate-demo",
       p10Desc:
         "FastAPI reference service hardened with non-root Docker (UID 100) and a 4-gate GitHub Actions CI/CD security pipeline (strict PEP 508/440 dependency pinning, AST SAST, secret scan, and OpenAPI==CycloneDX SBOM 1.2.0) with reproducible FAIL → PATCH → PASS evidence.",
@@ -188,7 +188,7 @@
         "웹·암호·포렌식·AI 에이전트 레드팀 취약점 분석을 실습하는 공간입니다. 2026 호남지역 정보보호 해커톤 대회에서 광주정보보호지원센터장상(Team 0xDEADBEEF)을 수상했습니다.",
       p9Title: "mcp-soc-detection-rules",
       p9Desc:
-        "실제 공개된 MCP CVE 4건(CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110)을 다루는 YARA 4종·Sigma 5종 탐지 규칙 모음입니다. Elastic KQL·Splunk SPL·Sentinel KQL 쿼리 변환과 pySigma·yara-python 자동 CI 검증을 함께 제공합니다.",
+        "실제 공개된 MCP CVE 4건(CVE-2025-6514, CVE-2025-49596, CVE-2025-53109, CVE-2025-53110)과 간접 프롬프트 우회 아웃바운드를 다루는 YARA 5종·Sigma 6종(총 11개) 탐지 규칙 모음입니다. Elastic KQL·Splunk SPL·Sentinel KQL 쿼리 변환과 pySigma·yara-python 자동 CI 검증을 제공합니다.",
       p10Title: "fastapi-devsecops-gate-demo",
       p10Desc:
         "non-root Docker(UID 100)와 GitHub Actions 4중 보안 게이트(PEP 508/440 의존성 버전 고정, AST 정적 분석, 비밀정보 스캔, OpenAPI==CycloneDX SBOM 1.2.0)를 적용한 FastAPI 데모 저장소입니다. 취약 상태 FAIL → 패치 → PASS 재현 증거를 포함합니다.",
