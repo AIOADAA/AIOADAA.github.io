@@ -72,8 +72,8 @@ test("includes 12 equal-width project cards with EN/KO copy and CI details for c
     [9, "mcp-soc-detection-rules", "CVE-2025-53109", "V1.5", "11 Rules (5 YARA · 6 Sigma)", "pySigma & yara-python CI Green"],
     [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM", "V1.2", "OpenAPI==SBOM 1.2.0", "18/18 Tests"],
     [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.2", "15/15 Tests", "--strict-symlink"],
-    [12, "claude-code-mcp-shield", "PreToolUse", "CLAUDE CODE HOOK · MIT · V1.0.0", "hookSpecificOutput",
-      "Win + Ubuntu CI Green", 'data-i18n="p12Title"', 'href="./claude-shield/"', "https://github.com/AIOADAA/claude-code-mcp-shield"],
+    [12, "claude-code-mcp-shield", "PreToolUse", "CLAUDE CODE HOOK · MIT · V1.1.0", "SARIF 2.1.0",
+      "97/97 Tests", 'data-i18n="p12Title"', 'href="./claude-shield/"', "https://github.com/AIOADAA/claude-code-mcp-shield"],
   ]) {
     const card = cards[number - 1];
     for (const detail of details) assert.ok(card.includes(detail), `missing ${detail} in ${repo}`);
