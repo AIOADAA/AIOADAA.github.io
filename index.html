@@ -50,6 +50,7 @@
           <a href="./scanner/" class="btn" data-i18n="ctaScanner">Try Static Scanner ↗</a>
           <a href="./mcp-runtime/" class="btn" data-i18n="ctaRuntime">Try MCP Guard ↗</a>
           <a href="./audit-kit/" class="btn">Try Audit Kit ↗</a>
+          <a href="./claude-shield/" class="btn" data-i18n="ctaShield">Try Claude Shield ↗</a>
           <a href="./research/empirical-study-2027/#paired-results" class="btn">Matched-Pair Results ↗</a>
           <a href="#about" class="btn" data-i18n="ctaContact">Contact &amp; Bio</a>
         </div>
@@ -236,7 +237,7 @@
             </div>
           </article>
 
-          <article class="card card-wide">
+          <article class="card">
             <span class="tag">INTERACTIVE LAB · MIT · V1.2</span>
             <h3 data-i18n="p11Title">mcp-vuln-lab</h3>
             <p data-i18n="p11Desc">Six zero-dependency Python modules: 5 vulnerable-vs-patched sandboxes for real MCP CVEs (CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596) and tool rug-pull poisoning, plus a defensive untrusted-URL egress guard and directive isolator (Lab 06), WRITEUP_KR.md guides, and Ubuntu Linux CI (--strict-symlink, $GITHUB_STEP_SUMMARY).</p>
@@ -244,6 +245,17 @@
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-vuln-lab" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="https://github.com/AIOADAA/mcp-vuln-lab/blob/main/run_labs.py" target="_blank" rel="noopener noreferrer">Lab Runner ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="tag">CLAUDE CODE HOOK · MIT · V1.0.0</span>
+            <h3 data-i18n="p12Title">claude-code-mcp-shield</h3>
+            <p data-i18n="p12Desc">Zero-dependency PreToolUse/PostToolUse security hook and MCP config auditor for Claude Code. Blocks sensitive file reads, destructive/exfil shell chains, obfuscated IP/IMDS egress, invisible BiDi/role-override outputs, and unpinned npx/uvx configs with Windows and Ubuntu CI.</p>
+            <div class="card-meta">5 Guard Layers · Official hookSpecificOutput · Win + Ubuntu CI Green · Zero Deps</div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/claude-code-mcp-shield" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+              <a class="btn btn-sm" href="./claude-shield/" data-i18n="shieldDemo">Try Simulator ↗</a>
             </div>
           </article>
         </div>

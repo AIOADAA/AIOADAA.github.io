@@ -69,6 +69,10 @@
 
   const I18N = {
     en: {
+      ctaShield: "Try Claude Shield ↗",
+      shieldDemo: "Try Simulator ↗",
+      p12Title: "claude-code-mcp-shield",
+      p12Desc: "Zero-dependency PreToolUse/PostToolUse security hook and MCP config auditor for Claude Code. Blocks sensitive file reads, destructive/exfil shell chains, obfuscated IP/IMDS egress, invisible BiDi/role-override outputs, and unpinned npx/uvx configs with Windows and Ubuntu CI.",
       btnLang: "KR",
       btnCopy: "Copy snippet",
       btnCopied: "Copied",
@@ -153,6 +157,10 @@
         'GitHub: <a href="https://github.com/AIOADAA" target="_blank" rel="noopener noreferrer">github.com/AIOADAA</a><br/>Research focus: AI Agent Security · MCP Supply Chain · Static/Runtime Analysis · CTF',
     },
     ko: {
+      ctaShield: "Claude Shield 체험 ↗",
+      shieldDemo: "시뮬레이터 체험 ↗",
+      p12Title: "claude-code-mcp-shield",
+      p12Desc: "Claude Code용 무의존성 PreToolUse·PostToolUse 보안 훅 및 MCP 설정 점검 도구입니다. 민감 파일 접근, 위험 셸·유출 체인, 난독화 IP·IMDS 아웃바운드, 비가시 BiDi·역할 덮어쓰기 응답, 버전 미고정 npx·uvx 설정을 오프라인으로 차단·경고하며 Windows·Ubuntu CI로 검증했습니다.",
       btnLang: "EN",
       btnCopy: "코드 복사",
       btnCopied: "복사됨",

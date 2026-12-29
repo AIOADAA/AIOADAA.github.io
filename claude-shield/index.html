@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Claude Shield · Hook simulator</title>
+  <link rel="canonical" href="https://aioadaa.github.io/claude-shield/">
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="shield.css">
+  <script defer src="shield.js"></script>
+</head>
+<body>
+  <header><div class="wrap topbar">
+    <a class="brand" href="../"><span class="brand-mark">&gt;_</span>dohyeon2233</a>
+    <div class="actions">
+      <button class="btn btn-sm" id="btn-lang">KO</button>
+      <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/claude-code-mcp-shield" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div class="eyebrow" data-ko="보안 실험실　/　훅 시뮬레이터　 v1.0.0">SECURITY LAB　/　HOOK SIMULATOR　 v1.0.0</div>
+      <h1>Claude Shield<span>.</span></h1>
+      <p data-ko="모든 검사는 브라우저에서만 실행합니다. 명령을 실행하거나 입력을 전송하지 않습니다.">Checks run 100% locally in your browser. No commands run and no input leaves this page.</p>
+      <p data-ko="Claude Code 공식 PreToolUse·PostToolUse JSON 규격에 따라 hookSpecificOutput 응답을 모의 생성합니다.">Simulate Claude Code’s official PreToolUse and PostToolUse JSON contract with hookSpecificOutput.</p>
+    </div>
+    <div class="presets">
+      <button data-preset="key" data-ko="~/.ssh/id_rsa 읽기">Read ~/.ssh/id_rsa</button>
+      <button data-preset="metadata" data-ko="Bash curl 169.254.169.254">Bash curl 169.254.169.254</button>
+      <button data-preset="hex" data-ko="Bash 16진 IPv4 0x7f000001">Bash hex IPv4 0x7f000001</button>
+      <button data-preset="role" data-ko="도구 응답 [SYSTEM:] + BiDi">PostToolUse [SYSTEM:] + BiDi</button>
+      <button data-preset="config" data-ko="버전 미고정 npx -y .mcp.json">Unpinned npx -y .mcp.json</button>
+      <button data-preset="tests" data-ko="정상 명령 pytest -q">Benign pytest -q</button>
+    </div>
+    <div class="workspace">
+      <section class="panel editor">
+        <div class="bar">
+          <label for="payload-input" data-ko="JSON 입력">JSON input</label>
+          <select id="mode" aria-label="Mode"><option>PreToolUse</option><option>PostToolUse</option><option>audit-config</option></select>
+        </div>
+        <textarea id="payload-input" spellcheck="false" autocomplete="off" maxlength="32768"></textarea>
+        <div class="bar"><small data-ko="예제 데이터만 사용하세요.">Use synthetic data only.</small><button class="btn btn-primary" id="btn-run" data-ko="검사 실행 →">Run Check →</button></div>
+      </section>
+      <section class="panel" aria-live="polite" aria-atomic="true">
+        <div class="bar"><h2 data-ko="검사 결과">Decision</h2><strong id="decision"></strong></div>
+        <div class="match"><span data-ko="보호 계층">Layer</span><code id="layer"></code><span data-ko="규칙 ID">Rule ID</span><code id="rule"></code></div>
+        <pre id="output" tabindex="0"></pre>
+      </section>
+    </div>
+    <details>
+      <summary>.claude/settings.json</summary>
+      <div class="bar"><small data-ko="Shield가 설치된 Python의 절대 경로로 바꾸고 기존 훅과 병합하세요.">Use the absolute path to Python with Shield installed. Merge with existing hooks.</small><button class="btn btn-sm" id="copy" data-ko="복사">Copy</button></div>
+      <pre id="settings" tabindex="0">{
+  "hooks": {
+    "PreToolUse": [{"matcher": "*", "hooks": [
+      {"type": "command", "command": "/usr/bin/python3 -m claude_code_mcp_shield hook-pre"}
+    ]}],
+    "PostToolUse": [{"matcher": "*", "hooks": [
+      {"type": "command", "command": "/usr/bin/python3 -m claude_code_mcp_shield hook-post"}
+    ]}]
+  }
+}</pre>
+    </details>
+    <aside><h2 data-ko="시뮬레이터의 한계">Honest Limitations</h2>
+      <p data-ko="다층 방어의 일부 규칙만 브라우저에서 재현합니다. 실제 파일 경로나 네트워크를 확인하지 않으며 완전한 샌드박스가 아닙니다. PASS는 예제 규칙에 걸리지 않았다는 뜻입니다.">This browser simulation covers selected defense-in-depth rules. It cannot resolve real paths or inspect the network. It is not a complete sandbox. PASS only means no simulated rule matched.</p>
+    </aside>
+  </main>
+</body>
+</html>
