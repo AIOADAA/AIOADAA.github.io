@@ -75,8 +75,8 @@ test("includes 13 equal-width project cards with EN/KO copy and CI details for c
     p12Tag: ["v1.3.0"],
     p12Meta: ["118/118", "3/3"],
     p12Desc: ["<5ms", "strict-enterprise", "startup-balanced", "ci-readonly", "XSS", "SARIF 2.1.0"],
-    p13Tag: ["v0.2.0"],
-    p13Meta: ["71/71", "6/6", "Ubuntu/Windows × Python 3.11/3.12/3.13"],
+    p13Tag: ["v0.3.0"],
+    p13Meta: ["76/76", "6/6", "Ubuntu/Windows × Python 3.11/3.12/3.13"],
     p13Results: ["live-bench", "F1 1.0000", "holdout-eval", "F1 0.7333 [Wilson 95% CI 0.5324–0.8691]", "TP 11 · FP 4 · TN 11 · FN 4"],
   })) {
     const fallback = grid.match(new RegExp(`data-i18n="${key}">([^<]+)<`))?.[1];
@@ -92,7 +92,7 @@ test("includes 13 equal-width project cards with EN/KO copy and CI details for c
     [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.2", "15/15 Tests", "--strict-symlink"],
     [12, "claude-code-mcp-shield", "PreToolUse", "CLAUDE CODE HOOK · MIT · v1.3.0", "SARIF 2.1.0",
       "118/118 Tests", "CI 3/3", 'data-i18n="p12Title"', 'href="./claude-shield/"', "https://github.com/AIOADAA/claude-code-mcp-shield"],
-    [13, "mcp-sec-coscientist", "Nebius", "v0.2.0", "71/71 Tests", "CI 6/6", "https://github.com/AIOADAA/mcp-sec-coscientist"],
+    [13, "mcp-sec-coscientist", "Nebius", "v0.3.0", "76/76 Tests", "CI 6/6", "https://github.com/AIOADAA/mcp-sec-coscientist"],
   ]) {
     const card = cards[number - 1];
     for (const detail of details) assert.ok(card.includes(detail), `missing ${detail} in ${repo}`);
@@ -270,8 +270,8 @@ test("no stale version contradictions remain and Google AI cert + study EN trans
   const runtimeHtml = fs.readFileSync(path.join(ROOT, "mcp-runtime/index.html"), "utf8");
 
   for (const [label, text] of [
-    ["index.html", html.replace('data-i18n="p13Tag">MCP RESEARCH · v0.2.0', '')],
-    ["app.js", appJs.replace(/p13Tag: "MCP (?:RESEARCH|연구) · v0\.2\.0"/g, '')],
+    ["index.html", html.replace('data-i18n="p13Tag">MCP RESEARCH · v0.3.0', '')],
+    ["app.js", appJs.replace(/p13Tag: "MCP (?:RESEARCH|연구) · v0\.3\.0"/g, '')],
     ["studyHtml", studyHtml],
     ["auditKitHtml", auditKitHtml],
     ["runtimeHtml", runtimeHtml],
