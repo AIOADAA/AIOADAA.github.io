@@ -11,6 +11,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="dohyeon2233 — Dohyeon Kim | Information Security &amp; AI Agent Security" />
   <meta property="og:description" content="Empirical static analysis across 1,340 AI agent &amp; MCP units (884k stars), skill-audit-guard v4.8.0 (-36.5% security findings, -23.6% BLOCK vs v4.3), 3,600 blind 3-model proxy judgments (v4.6 n=600 κ=0.6113, v4.7 n=600 κ=0.5905 / bin κ=0.6643), Dual-Key Audits 220 confirmed defects (Waves 1–6), 8 public MIT repos." />
+  <link rel="preload" href="./assets/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -250,13 +251,24 @@
           </article>
 
           <article class="card">
-            <span class="tag">CLAUDE CODE HOOK · MIT · V1.2.0</span>
+            <span class="tag" data-i18n="p12Tag">CLAUDE CODE HOOK · MIT · v1.3.0</span>
             <h3 data-i18n="p12Title">claude-code-mcp-shield</h3>
-            <p data-i18n="p12Desc">Zero-dependency PreToolUse/PostToolUse security hook and MCP config auditor for Claude Code, VS Code, and Cursor. Blocks sensitive files, exfil shell chains, obfuscated IP/IMDS egress, and BiDi/role-override outputs with SARIF 2.1.0, --fail-on, --policy, and Windows/Ubuntu CI.</p>
-            <div class="card-meta">5 Guard Layers · action.yml · rules/explain · SARIF 2.1.0 · 107/107 Tests · Win + Ubuntu CI</div>
+            <p data-i18n="p12Desc">Offline PreToolUse and PostToolUse hooks (&lt;5ms) enforce three built-in team policies: strict-enterprise, startup-balanced and ci-readonly. The zero-dependency auditor generates an executive HTML security report with inline CSS, escapes untrusted text to prevent XSS and redacts detected secrets. The composite GitHub Action exports SARIF 2.1.0.</p>
+            <div class="card-meta" data-i18n="p12Meta">118/118 Tests passed · CI 3/3</div>
             <div class="card-links">
               <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/claude-code-mcp-shield" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
               <a class="btn btn-sm" href="./claude-shield/" data-i18n="shieldDemo">Try Simulator ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="tag" data-i18n="p13Tag">MCP RESEARCH · v0.2.0</span>
+            <h3 data-i18n="p13Title">mcp-sec-coscientist</h3>
+            <p data-i18n="p13Desc">Runs an offline hypothesis, experiment and verification loop with no external runtime dependencies. Exports SARIF 2.1.0, Markdown and JSON. Optional Nebius and Upstage adapters receive only aggregate counts.</p>
+            <p data-i18n="p13Results">live-bench (40 synthetic cases): F1 1.0000. With no retuning, holdout-eval (30 synthetic cases): F1 0.7333 [Wilson 95% CI 0.5324–0.8691]. TP 11 · FP 4 · TN 11 · FN 4. The failure taxonomy covers all eight errors. The authors knew the rules when writing the cases, so the evaluation was not independently blinded.</p>
+            <div class="card-meta" data-i18n="p13Meta">71/71 Tests passed · CI 6/6 · Ubuntu/Windows × Python 3.11/3.12/3.13</div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/AIOADAA/mcp-sec-coscientist" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
             </div>
           </article>
         </div>

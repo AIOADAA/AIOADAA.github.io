@@ -135,7 +135,7 @@
                 <button type="button" class="btn-link mono" id="btn-copy-output">복사</button>
               </div>
             </div>
-            <p class="status-banner" id="pipe-status" hidden></p>
+            <div class="status-banner" id="pipe-status" role="status" hidden></div>
             <pre class="code-out mono" id="pipe-output" tabindex="0"></pre>
           </div>
         </div>
@@ -293,7 +293,7 @@
           <span class="mono panel-tag">01 / CATEGORY ANALYSIS CHECKLIST</span>
           <div class="seg-group" role="group" aria-label="취약점 카테고리 선택" id="checklist-tabs"></div>
         </div>
-        <p class="checklist-summary" id="checklist-summary"></p>
+        <div class="checklist-summary" id="checklist-summary" role="status"></div>
         <ul class="checklist-items" id="checklist-items"></ul>
         <div class="inline-actions">
           <button type="button" class="btn btn-sm btn-outline" id="btn-apply-template">이 카테고리 원리 템플릿을 오답노트에 적용</button>
@@ -426,7 +426,7 @@
           </div>
 
           <h2 class="wg-ch-title" id="wg-ch-title">문제를 선택하세요</h2>
-          <p class="wg-ch-prompt" id="wg-ch-prompt"></p>
+          <div class="wg-ch-prompt" id="wg-ch-prompt"></div>
 
           <div class="wg-artifact-head">
             <span class="field-label mono">CHALLENGE ARTIFACT</span>
@@ -451,7 +451,7 @@
               />
               <button type="submit" class="btn btn-primary" id="btn-wg-submit">플래그 제출</button>
             </div>
-            <p class="wg-feedback mono" id="wg-feedback" aria-live="polite"></p>
+            <div class="wg-feedback mono" id="wg-feedback" aria-live="polite"></div>
           </form>
 
           <div class="wg-hints">
@@ -459,12 +459,12 @@
               <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-hint1">힌트 1 보기</button>
               <button type="button" class="btn btn-sm btn-outline mono" id="btn-wg-hint2">힌트 2 보기</button>
             </div>
-            <p class="wg-hint-box" id="wg-hint-box" hidden></p>
+            <div class="wg-hint-box" id="wg-hint-box" hidden></div>
           </div>
 
           <div class="wg-writeup" id="wg-writeup" hidden>
             <span class="mono panel-tag">SECURITY WRITEUP (SOLVED UNLOCKED)</span>
-            <p id="wg-writeup-text"></p>
+            <p id="wg-writeup-text">문제를 해결하면 해설을 확인할 수 있습니다.</p>
           </div>
         </div>
       </div>

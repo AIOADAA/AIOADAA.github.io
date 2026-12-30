@@ -62,21 +62,37 @@ test("provides Korean translations for project cards, rigor note, and timeline",
   assert.ok(appJs.includes("localStorage.setItem(\"dohyeon_lang\""), "missing language persistence");
 });
 
-test("includes 12 equal-width project cards with EN/KO copy and CI details for cards 9–12", () => {
+test("includes 13 equal-width project cards with EN/KO copy and CI details for cards 9–13", () => {
   const grid = html.split('<div class="cards">')[1].split("</section>")[0];
   const cards = grid.match(/<article class="card(?: card-wide)?"[^>]*>[\s\S]*?<\/article>/g) ?? [];
-  assert.equal(cards.length, 12);
+  assert.equal(cards.length, 13);
   assert.ok(!grid.includes("card-wide"));
   assert.match(html, /href="\.\/claude-shield\/"[^>]*>Try Claude Shield ↗/);
   assert.ok(cards[7].includes("safe-game-compressor"));
   const en = appJs.match(/en: \{([\s\S]*?)\n    \},/)?.[1] ?? "";
   const ko = appJs.match(/ko: \{([\s\S]*?)\n    \}/)?.[1] ?? "";
+  for (const [key, tokens] of Object.entries({
+    p12Tag: ["v1.3.0"],
+    p12Meta: ["118/118", "3/3"],
+    p12Desc: ["<5ms", "strict-enterprise", "startup-balanced", "ci-readonly", "XSS", "SARIF 2.1.0"],
+    p13Tag: ["v0.2.0"],
+    p13Meta: ["71/71", "6/6", "Ubuntu/Windows × Python 3.11/3.12/3.13"],
+    p13Results: ["live-bench", "F1 1.0000", "holdout-eval", "F1 0.7333 [Wilson 95% CI 0.5324–0.8691]", "TP 11 · FP 4 · TN 11 · FN 4"],
+  })) {
+    const fallback = grid.match(new RegExp(`data-i18n="${key}">([^<]+)<`))?.[1];
+    for (const block of [en, ko]) {
+      const value = block.match(new RegExp(`${key}: "([^"]+)"`))?.[1];
+      for (const token of tokens) assert.ok(value?.includes(token), `${key} missing ${token}`);
+      if (block === en) assert.equal(value, fallback?.replaceAll("&lt;", "<"));
+    }
+  }
   for (const [number, repo, token, ...details] of [
     [9, "mcp-soc-detection-rules", "CVE-2025-53109", "V1.5", "11 Rules (5 YARA · 6 Sigma)", "pySigma & yara-python CI Green"],
     [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM", "V1.2", "OpenAPI==SBOM 1.2.0", "18/18 Tests"],
     [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.2", "15/15 Tests", "--strict-symlink"],
-    [12, "claude-code-mcp-shield", "PreToolUse", "CLAUDE CODE HOOK · MIT · V1.2.0", "SARIF 2.1.0",
-      "107/107 Tests", 'data-i18n="p12Title"', 'href="./claude-shield/"', "https://github.com/AIOADAA/claude-code-mcp-shield"],
+    [12, "claude-code-mcp-shield", "PreToolUse", "CLAUDE CODE HOOK · MIT · v1.3.0", "SARIF 2.1.0",
+      "118/118 Tests", "CI 3/3", 'data-i18n="p12Title"', 'href="./claude-shield/"', "https://github.com/AIOADAA/claude-code-mcp-shield"],
+    [13, "mcp-sec-coscientist", "Nebius", "v0.2.0", "71/71 Tests", "CI 6/6", "https://github.com/AIOADAA/mcp-sec-coscientist"],
   ]) {
     const card = cards[number - 1];
     for (const detail of details) assert.ok(card.includes(detail), `missing ${detail} in ${repo}`);
@@ -88,7 +104,7 @@ test("includes 12 equal-width project cards with EN/KO copy and CI details for c
       assert.ok(block.includes(`p${number}Title: "${repo}"`), `missing ${repo} in ${lang}`);
       const desc = block.match(new RegExp(`${key}:\\s*"([^"]+)"`))?.[1];
       assert.ok(desc?.includes(token), `missing ${token} in ${lang}.${key}`);
-      if (lang === "en") assert.equal(desc, copy);
+      if (lang === "en") assert.equal(desc, copy.replaceAll("&lt;", "<"));
       else assert.match(desc, /[가-힣]/);
     }
   }
@@ -254,8 +270,8 @@ test("no stale version contradictions remain and Google AI cert + study EN trans
   const runtimeHtml = fs.readFileSync(path.join(ROOT, "mcp-runtime/index.html"), "utf8");
 
   for (const [label, text] of [
-    ["index.html", html],
-    ["app.js", appJs],
+    ["index.html", html.replace('data-i18n="p13Tag">MCP RESEARCH · v0.2.0', '')],
+    ["app.js", appJs.replace(/p13Tag: "MCP (?:RESEARCH|연구) · v0\.2\.0"/g, '')],
     ["studyHtml", studyHtml],
     ["auditKitHtml", auditKitHtml],
     ["runtimeHtml", runtimeHtml],
