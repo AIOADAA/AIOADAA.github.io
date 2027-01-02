@@ -89,7 +89,7 @@ test("includes 13 equal-width project cards with EN/KO copy and CI details for c
   for (const [number, repo, token, ...details] of [
     [9, "mcp-soc-detection-rules", "CVE-2025-53109", "V1.5", "11 Rules (5 YARA · 6 Sigma)", "pySigma & yara-python CI Green"],
     [10, "fastapi-devsecops-gate-demo", "CycloneDX SBOM", "V1.2", "OpenAPI==SBOM 1.2.0", "18/18 Tests"],
-    [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.3", "19/19 Tests", "--strict-symlink"],
+    [11, "mcp-vuln-lab", "CVE-2025-6514", "V1.4", "23/23 Tests", "--strict-symlink"],
     [12, "claude-code-mcp-shield", "PreToolUse", "CLAUDE CODE HOOK · MIT · v1.3.0", "SARIF 2.1.0",
       "118/118 Tests", "CI 3/3", 'data-i18n="p12Title"', 'href="./claude-shield/"', "https://github.com/AIOADAA/claude-code-mcp-shield"],
     [13, "mcp-sec-coscientist", "Nebius", "v0.3.0", "76/76 Tests", "CI 6/6", "https://github.com/AIOADAA/mcp-sec-coscientist"],
@@ -282,13 +282,14 @@ test("no stale version contradictions remain and Google AI cert + study EN trans
   }
   assert.ok(html.includes("Google AI Professional Certificate"), "missing Google AI cert in index.html");
   assert.ok(appJs.includes("Google AI Professional Certificate"), "missing Google AI cert in app.js");
-  for (const key of ["tlDaconTitle", "tlDaconDesc"]) {
+  for (const key of ["tlDaconTitle", "tlDaconDesc", "archTitle", "archT1Title", "archB1Title", "archB2Title", "archB3Title", "archB4Title"]) {
     assert.ok(html.includes(`data-i18n="${key}"`), `missing data-i18n="${key}" in index.html`);
     const enBlock = appJs.match(/en: \{([\s\S]*?)\n    \},/)?.[1] ?? "";
     const koBlock = appJs.match(/ko: \{([\s\S]*?)\n    \}/)?.[1] ?? "";
     assert.ok(enBlock.includes(`${key}:`), `missing ${key} in en translations`);
     assert.ok(koBlock.includes(`${key}:`), `missing ${key} in ko translations`);
   }
+  assert.ok(html.includes('id="architecture"'), 'missing id="architecture" section');
   for (const certId of [
     "T7JMMKEERCW2",
     "8CHT8BW7GHVA",

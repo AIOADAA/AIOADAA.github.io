@@ -85,6 +85,7 @@
       btnCopy: "Copy snippet",
       btnCopied: "Copied",
       navResearch: "Research",
+      navArch: "Architecture",
       navTools: "Tools",
       navAblation: "Ablation",
       navTimeline: "Timeline",
@@ -104,6 +105,23 @@
       kpi4: "Gwangju InfoSec Center Director's Award (Honam Hackathon · Team 0xDEADBEEF)",
       termTitle: "Interactive Verification Console",
       termSub: "Inspect exact reproducible CLI outputs from the live MIT repositories.",
+      archTitle: "2-Tier Verification & 5-Model Consensus Architecture",
+      archSub: "Deterministic zero-token policy gates sit above isolated verification sandboxes and a 5-family cross-check panel.",
+      archT1Tag: "TIER 1 · DETERMINISTIC POLICY & VERIFICATION COORDINATOR",
+      archT1Title: "Static AST Gate · Runtime JSON-RPC Proxy · Zero-Token Evidence Critic",
+      archT1Desc: "Enforces fail-closed SHA-256 manifest locks, secret-leak scrubbing, and reproducible exit gates before any agent or tool output is accepted.",
+      archB1Tag: "TIER 2A · ISOLATED SANDBOX",
+      archB1Title: "Ephemeral --network none Lab",
+      archB1Desc: "Read-only container verification for cryptography, TLS 1.3 DFIR, and static analysis backed by 11 reusable playbooks.",
+      archB2Tag: "TIER 2B · 5-MODEL CONSENSUS",
+      archB2Title: "Cross-Family Blind Triage Panel",
+      archB2Desc: "5 independent model families concurrently cross-check static alerts and holdout cases (3,600 blind proxy judgments).",
+      archB3Tag: "TIER 2C · 24/7 OSS TELEMETRY",
+      archB3Title: "Continuous CVE & Drift Radar",
+      archB3Desc: "Automated daily static regression scans across 12 public MCP packages with YARA, Sigma, and SARIF 2.1.0 validation.",
+      archB4Tag: "TIER 2D · REPRODUCIBLE CI",
+      archB4Title: "Multi-OS Release & Quality Gate",
+      archB4Desc: "1,620+ automated tests across Ubuntu and Windows (Python 3.11–3.13), 4-viewport WCAG AA checks, and strict CSP.",
       projectsTitle: "Security Research & Open-Source Tooling",
       projectsSub: "Pure security engineering — zero commercial product clutter.",
       p1Desc:
@@ -122,7 +140,7 @@
         "FastAPI reference service hardened with non-root Docker (UID 100) and a 4-gate GitHub Actions CI/CD security pipeline (strict PEP 508/440 dependency pinning, AST SAST, secret scan, and OpenAPI==CycloneDX SBOM 1.2.0) with reproducible FAIL → PATCH → PASS evidence.",
       p11Title: "mcp-vuln-lab",
       p11Desc:
-        "Seven zero-dependency Python modules: 5 vulnerable-vs-patched sandboxes for real MCP CVEs (CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596) and tool rug-pull poisoning, plus defensive untrusted-URL egress isolation (Lab 06) and single-parse URL parser-differential with auth-header scoping guard (Lab 07), WRITEUP_KR.md guides, and Ubuntu Linux CI (--strict-symlink, $GITHUB_STEP_SUMMARY).",
+        "Eight zero-dependency Python modules: 5 vulnerable-vs-patched sandboxes for real MCP CVEs (CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596) and tool rug-pull poisoning, plus 3 defensive static guards for untrusted-URL egress (Lab 06), URL parser differentials (Lab 07), and JSON duplicate-key signature envelopes (Lab 08), with WRITEUP_KR.md guides and Ubuntu Linux CI (--strict-symlink, $GITHUB_STEP_SUMMARY).",
       ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
       ablSub: "Same 8 repositories, identical commit SHAs, 1,340 units, 4,308 files. Zero third-party code executed.",
       tblHead: "8 Flagship Repositories (v4.4.0 Security-Signal View)",
@@ -185,6 +203,7 @@
       btnCopy: "코드 복사",
       btnCopied: "복사됨",
       navResearch: "연구 콘솔",
+      navArch: "아키텍처",
       navTools: "보안 도구",
       navAblation: "절제 실험",
       navTimeline: "연혁·수상",
@@ -204,6 +223,23 @@
       kpi4: "2026 호남지역 정보보호 해커톤 광주정보보호지원센터장상 (Team 0xDEADBEEF)",
       termTitle: "실측 검증 콘솔",
       termSub: "실제 공개 저장소 CLI 실행·검증 출력을 그대로 확인할 수 있습니다.",
+      archTitle: "2단 자율 검증 & 5-모델 교차 합의 아키텍처",
+      archSub: "결정론적 0토큰 정책 게이트 아래 격리 검증 샌드박스와 5종 이종 모델 교차 검증 패널을 배치한 트리 구조입니다.",
+      archT1Tag: "TIER 1 · 결정론적 정책 & 검증 코디네이터",
+      archT1Title: "정적 AST 게이트 · 런타임 JSON-RPC 프록시 · 0토큰 증빙 비평기",
+      archT1Desc: "모든 에이전트·도구 출력을 승인하기 전 SHA-256 매니페스트 잠금, 시크릿 유출 차단, 재현 가능한 테스트 종료 코드를 강제합니다.",
+      archB1Tag: "TIER 2A · 격리 샌드박스",
+      archB1Title: "일회용 --network none 검증 랩",
+      archB1Desc: "외부 통신이 차단된 읽기 전용 컨테이너에서 암호학·TLS 1.3 포렌식·정적 분석을 검증하고 재사용 플레이북 11종을 축적합니다.",
+      archB2Tag: "TIER 2B · 5-모델 교차 합의",
+      archB2Title: "이종 5대 모델 블라인드 판정 패널",
+      archB2Desc: "서로 다른 5개 모델 계열이 정적 탐지 시그널과 홀드아웃 케이스를 동시 교차 검증해 단일 모델 편향을 줄입니다(3,600건 판정).",
+      archB3Tag: "TIER 2C · 24시간 OSS 레이더",
+      archB3Title: "상시 CVE & 스키마 드리프트 관제",
+      archB3Desc: "공개 MCP 패키지 12종 대상 일간 정적 회귀 스캔과 YARA·Sigma·SARIF 2.1.0 탐지 규칙 검증을 자동 수행합니다.",
+      archB4Tag: "TIER 2D · 재현성 CI 게이트",
+      archB4Title: "멀티 OS 릴리스 & 웹 품질 검증",
+      archB4Desc: "Ubuntu·Windows(Python 3.11–3.13) 1,620+ 자동 테스트, 4개 해상도 WCAG AA 대비·넘침 검사, 엄격 CSP를 상시 강제합니다.",
       projectsTitle: "보안 연구 & 오픈소스 도구",
       projectsSub: "판매용 앱·외주 견적 없이 순수 보안·연구 결과물만 전시합니다.",
       p1Desc:
@@ -222,7 +258,7 @@
         "non-root Docker(UID 100)와 GitHub Actions 4중 보안 게이트(PEP 508/440 의존성 버전 고정, AST 정적 분석, 비밀정보 스캔, OpenAPI==CycloneDX SBOM 1.2.0)를 적용한 FastAPI 데모 저장소입니다. 취약 상태 FAIL → 패치 → PASS 재현 증거를 포함합니다.",
       p11Title: "mcp-vuln-lab",
       p11Desc:
-        "실제 MCP CVE 4건(CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596)과 도구 러그풀 중독 샌드박스 5종, 비신뢰 URL 아웃바운드·지시문 분리 가드(Lab 06), 단일 파싱 URL 파서 차분·인증 헤더 스코핑 가드(Lab 07)까지 담은 무의존성 Python 7종 모음입니다. 한국어 WRITEUP_KR.md 해설과 Ubuntu Linux CI(--strict-symlink, $GITHUB_STEP_SUMMARY) 검증을 포함합니다.",
+        "실제 MCP CVE 4건(CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596)과 도구 러그풀 중독 샌드박스 5종, 그리고 비신뢰 URL 아웃바운드(Lab 06)·단일 파싱 URL 파서 차분(Lab 07)·JSON 중복 키 HMAC 서명 검증(Lab 08) 정적 방어 모듈 3종까지 담은 무의존성 Python 8종 모음입니다. 한국어 WRITEUP_KR.md 해설과 Ubuntu Linux CI(--strict-symlink, $GITHUB_STEP_SUMMARY) 검증을 포함합니다.",
       ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",
       ablSub: "동일 커밋 해시 · 1,340유닛 · 4,308파일 대상, 외부 코드 무실행 정적 분석.",
       tblHead: "8대 플래그십 저장소 (v4.4.0 보안 시그널 기준)",
@@ -385,7 +421,7 @@
 
   function initReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const targets = document.querySelectorAll(".card, .panel, .tl-item, .about-card");
+    const targets = document.querySelectorAll(".card, .panel, .tl-item, .about-card, .arch-root, .arch-node");
     if (!targets.length) return;
     targets.forEach((el) => el.classList.add("reveal"));
     document.documentElement.classList.add("has-reveal");
