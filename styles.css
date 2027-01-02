@@ -205,8 +205,18 @@ h1 span { color: var(--mint); }
   50% { left: calc(100% - 10px); opacity: 1; }
   100% { left: 0; opacity: 0.9; }
 }
+.has-reveal .reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.has-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 @media (prefers-reduced-motion: reduce) {
   .wire::after { animation: none; left: calc(50% - 5px); }
+  .has-reveal .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 /* KPI Strip */

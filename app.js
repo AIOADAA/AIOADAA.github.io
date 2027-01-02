@@ -375,7 +375,25 @@
     }).catch(() => {});
   });
 
+  function initReveal() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const targets = document.querySelectorAll(".card, .panel, .tl-item, .about-card");
+    if (!targets.length) return;
+    targets.forEach((el) => el.classList.add("reveal"));
+    document.documentElement.classList.add("has-reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    targets.forEach((el) => io.observe(el));
+  }
+
   renderTerminal();
   renderTable(REPOS);
   applyLang();
+  initReveal();
 })();
