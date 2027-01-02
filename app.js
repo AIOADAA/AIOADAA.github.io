@@ -122,7 +122,7 @@
         "FastAPI reference service hardened with non-root Docker (UID 100) and a 4-gate GitHub Actions CI/CD security pipeline (strict PEP 508/440 dependency pinning, AST SAST, secret scan, and OpenAPI==CycloneDX SBOM 1.2.0) with reproducible FAIL → PATCH → PASS evidence.",
       p11Title: "mcp-vuln-lab",
       p11Desc:
-        "Six zero-dependency Python modules: 5 vulnerable-vs-patched sandboxes for real MCP CVEs (CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596) and tool rug-pull poisoning, plus a defensive untrusted-URL egress guard and directive isolator (Lab 06), WRITEUP_KR.md guides, and Ubuntu Linux CI (--strict-symlink, $GITHUB_STEP_SUMMARY).",
+        "Seven zero-dependency Python modules: 5 vulnerable-vs-patched sandboxes for real MCP CVEs (CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596) and tool rug-pull poisoning, plus defensive untrusted-URL egress isolation (Lab 06) and single-parse URL parser-differential with auth-header scoping guard (Lab 07), WRITEUP_KR.md guides, and Ubuntu Linux CI (--strict-symlink, $GITHUB_STEP_SUMMARY).",
       ablTitle: "Empirical Corpus & v4.3.0 → v4.4.0 Ablation",
       ablSub: "Same 8 repositories, identical commit SHAs, 1,340 units, 4,308 files. Zero third-party code executed.",
       tblHead: "8 Flagship Repositories (v4.4.0 Security-Signal View)",
@@ -149,6 +149,10 @@
       tlCertVerify: "Verify Professional Certificate (T7JMMKEERCW2) ↗",
       tlCredlyBadge: "Credly Digital Badge ↗",
       tlCertDrawer: "View all 8 verified Coursera course certificates",
+      tlDaconTag: "TRAINING · DACON",
+      tlDaconTitle: "2026 Honam InfoSec Hackathon Pre-Training (3/3 Certificates)",
+      tlDaconDesc:
+        "Completed all 3 official DACON pre-training tracks for the 2026 Honam Regional Information Security Hackathon: CTF Pre-Training (Web, System, Forensics, Reversing, Crypto), Agentic AI Basics (Beginner), and Agentic AI Basics (Intermediate) · Team 0xDEADBEEF (2026-12-01).",
       tl3Title: "Gwangju InfoSec Center Director's Award (광주정보보호지원센터장상)",
       tl3Desc:
         "2026 Honam Regional Information Security Hackathon (2026 호남지역 정보보호 해커톤 대회) · Team 0xDEADBEEF, Chosun University (2026-11-07).",
@@ -218,7 +222,7 @@
         "non-root Docker(UID 100)와 GitHub Actions 4중 보안 게이트(PEP 508/440 의존성 버전 고정, AST 정적 분석, 비밀정보 스캔, OpenAPI==CycloneDX SBOM 1.2.0)를 적용한 FastAPI 데모 저장소입니다. 취약 상태 FAIL → 패치 → PASS 재현 증거를 포함합니다.",
       p11Title: "mcp-vuln-lab",
       p11Desc:
-        "실제 MCP CVE 4건(CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596)과 도구 러그풀 중독 샌드박스 5종, 그리고 비신뢰 URL 아웃바운드 가드·지시문 분리 방어 모듈(Lab 06)까지 담은 무의존성 Python 6종 모음입니다. 한국어 WRITEUP_KR.md 해설과 Ubuntu Linux CI(--strict-symlink, $GITHUB_STEP_SUMMARY) 검증을 포함합니다.",
+        "실제 MCP CVE 4건(CVE-2025-53110, CVE-2025-53109, CVE-2025-6514, CVE-2025-49596)과 도구 러그풀 중독 샌드박스 5종, 비신뢰 URL 아웃바운드·지시문 분리 가드(Lab 06), 단일 파싱 URL 파서 차분·인증 헤더 스코핑 가드(Lab 07)까지 담은 무의존성 Python 7종 모음입니다. 한국어 WRITEUP_KR.md 해설과 Ubuntu Linux CI(--strict-symlink, $GITHUB_STEP_SUMMARY) 검증을 포함합니다.",
       ablTitle: "8대 저장소 실측 & v4.3.0 → v4.4.0 절제 실험",
       ablSub: "동일 커밋 해시 · 1,340유닛 · 4,308파일 대상, 외부 코드 무실행 정적 분석.",
       tblHead: "8대 플래그십 저장소 (v4.4.0 보안 시그널 기준)",
@@ -245,6 +249,10 @@
       tlCertVerify: "통합 전문 자격증 공식 검증 (T7JMMKEERCW2) ↗",
       tlCredlyBadge: "Credly 디지털 배지 확인 ↗",
       tlCertDrawer: "개별 8개 수료증 검증 링크 펼치기",
+      tlDaconTag: "사전교육 수료 · DACON",
+      tlDaconTitle: "2026 호남지역 정보보호 해커톤 사전교육 수료 (3/3 과정)",
+      tlDaconDesc:
+        "DACON 주관 2026 호남지역 정보보호 해커톤 공식 사전교육 3개 과정 전량 수료: CTF 해커톤 사전 교육(웹·시스템·포렌식·리버싱·암호), 에이전틱 기초 초급, 에이전틱 기초 중급 · Team 0xDEADBEEF (2026-12-01).",
       tl3Title: "광주정보보호지원센터장상 수상",
       tl3Desc:
         "2026 호남지역 정보보호 해커톤 대회 · Team 0xDEADBEEF (조선대학교, 2026-11-07).",
